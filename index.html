@@ -446,9 +446,9 @@ details.card[open] summary{
 [data-t=dark] .tag.b3,[data-t=oled] .tag.b3,[data-t=ink] .tag.b3{color:#93c5fd}
 [data-t=dark] .tag.b4,[data-t=oled] .tag.b4,[data-t=ink] .tag.b4,[data-t=dark] .tag.b5,[data-t=oled] .tag.b5,[data-t=ink] .tag.b5{color:#86efac}
 
-#lst.dens-compact .card{padding:11px 15px;margin:8px 0;border-radius:13px}
-#lst.dens-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#lst.dens-grid .card{margin:0}
+#lst.dens-compact .card,#dlst.dens-compact .card{padding:11px 15px;margin:8px 0;border-radius:13px}
+#lst.dens-grid,#dlst.dens-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#lst.dens-grid .card,#dlst.dens-grid .card{margin:0}
 .az-hdr{
   position:sticky;top:60px;z-index:6;
   background:color-mix(in srgb,var(--bg) 92%,transparent);
@@ -584,6 +584,11 @@ button.tag:hover{filter:brightness(.95)}
 .bubble.right .bmsg{background:color-mix(in srgb,var(--ps) 55%,var(--c));border-color:color-mix(in srgb,var(--p) 30%,var(--b))}
 .bubble.karaoke .bmsg{outline:2px solid var(--acc);background:var(--accs)}
 .wlink{background:none;border:none;padding:0 2px;color:var(--p);font-weight:700;text-decoration:underline dotted;cursor:pointer;border-radius:4px}
+.mob-only{display:none}
+.qmenu-list{display:grid;gap:8px;margin-top:12px}
+.qmenu-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px 14px;min-height:46px;border-radius:12px;text-align:left;background:var(--c2);font-weight:600}
+.reading-prose{font-size:1.05em;line-height:1.78;max-width:68ch;margin:10px 0}
+.reading-prose p{margin:0 0 12px}
 
 .extract-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--b);border-radius:10px;background:var(--c2);margin:6px 0}
 .edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -649,7 +654,7 @@ h2,h3,h4{margin:.35em 0;letter-spacing:-.015em}
 }
 @media (min-width:1025px){
   main{max-width:1180px;padding:22px 24px 84px}
-  #lst.dens-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #lst.dens-grid,#dlst.dens-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   #bk_list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
   #bk_list>.empty-svg{grid-column:1/-1}
 }
@@ -670,23 +675,26 @@ h2,h3,h4{margin:.35em 0;letter-spacing:-.015em}
   .fcast{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:680px){
+  .mob-only{display:inline-flex}
+  .desk-only{display:none!important}
+  .tmr-goal{display:none}
   header{padding:8px 10px;gap:6px;flex-wrap:nowrap}
-  .brand{padding-right:2px}
-  .brand span{display:none}
-  .hactions{flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
-  .hactions::-webkit-scrollbar{display:none}
-  .hactions button.sm{padding:6px 8px}
+  .brand{gap:7px;font-size:.96em;white-space:nowrap;flex-shrink:0;padding-right:0}
+  .brand .logo-svg{width:28px;height:28px;border-radius:8px}
+  .brand span{display:inline}
+  .hactions{flex-wrap:nowrap;gap:4px;margin-left:auto;overflow:visible}
+  .hactions button.sm,.hactions .badge{padding:5px 8px;font-size:.82em;white-space:nowrap}
   nav{
     display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
     position:fixed;bottom:0;left:0;right:0;
     background:color-mix(in srgb,var(--c) 96%,transparent);backdrop-filter:blur(14px);
     border-top:1px solid var(--b);
-    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
-    z-index:25;gap:3px
+    padding:6px 5px calc(6px + env(safe-area-inset-bottom));
+    z-index:25;gap:2px
   }
   nav button{
     flex-direction:column;justify-content:center;gap:2px;
-    padding:5px 2px;font-size:.68em;text-align:center;border-radius:10px;
+    padding:5px 1px;font-size:.64em;letter-spacing:-.01em;text-align:center;border-radius:10px;
     min-width:0;min-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
   }
   nav button .nico{font-size:1.25em;line-height:1.1}
@@ -696,7 +704,7 @@ h2,h3,h4{margin:.35em 0;letter-spacing:-.015em}
   .fab{bottom:calc(82px + env(safe-area-inset-bottom));right:14px}
   .totop{bottom:calc(144px + env(safe-area-inset-bottom));right:18px}
   .card{padding:14px 15px;border-radius:15px}
-  #lst.dens-grid,#bk_list,.tgrid,.pc,.edit-grid,.charts2{grid-template-columns:1fr}
+  #lst.dens-grid,#dlst.dens-grid,#bk_list,.tgrid,.pc,.edit-grid,.charts2{grid-template-columns:1fr}
 }
 @media print{
   body>*:not(#print){display:none!important}
@@ -710,7 +718,7 @@ h2,h3,h4{margin:.35em 0;letter-spacing:-.015em}
   .card{break-inside:avoid}
 }
 </style>
-</head>
+<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -773,13 +781,15 @@ h2,h3,h4{margin:.35em 0;letter-spacing:-.015em}
   </span>
   <nav id="nav"></nav>
   <div class="hactions">
-    <button id="instBtn" class="sm p" data-a="installPwa" type="button" title="Installer sur cet appareil" hidden>📲</button>
+    <button id="instBtn" class="sm p desk-only" data-a="installPwa" type="button" title="Installer sur cet appareil" hidden>📲</button>
     <button id="gSearchBtn" class="sm" data-a="gsearch" type="button" title="Recherche globale (Ctrl+K)">🔍</button>
     <button id="tmr" class="badge" data-a="ptimer" type="button" title="Minuteur actif (cliquer pour pause/reprendre)">⏱ 00:00</button>
     <span id="sk" class="badge acc" title="Jours consécutifs">🔥 0</span>
-    <button id="syncBtn" class="sm" data-a="sync" type="button" title="Synchroniser avec GitHub">🔄<span id="syncDot" class="sync-dot" hidden></span></button>
-    <button id="thmBtn" class="sm" data-a="td" type="button" title="Changer d'ambiance">🎨</button>
-    <button id="lk" class="sm" type="button" title="Verrouiller">🔒</button>
+    <button id="syncBtn" class="sm desk-only" data-a="sync" type="button" title="Synchroniser avec GitHub">🔄<span id="syncDot" class="sync-dot" hidden></span></button>
+    <button id="thmBtn" class="sm desk-only" data-a="td" type="button" title="Changer d'ambiance">🎨</button>
+    <button id="setBtn" class="sm desk-only" data-a="go" data-i="s" type="button" title="Réglages">⚙️</button>
+    <button id="lk" class="sm desk-only" type="button" title="Verrouiller">🔒</button>
+    <button id="menuBtn" class="sm mob-only" data-a="openQuickMenu" type="button" title="Menu rapide">☰<span id="syncDotMob" class="sync-dot" hidden></span></button>
   </div>
 </header>
 
@@ -813,7 +823,8 @@ const enc = new TextEncoder(), dec = new TextDecoder();
 const stripTashkeel = s => String(s ?? '').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/\s+/g, ' ').trim();
 
 const act = {};
-const TABS = { w: ['📚', 'Mots'], v: ['🔤', 'Verbes'], h: ['📖', 'Lectures'], n: ['📒', 'Règles'], r: ['🎯', 'Réviser'], s: ['⚙️', 'Réglages'] };
+const TABS = { w: ['📚', 'Mots'], d: ['📖', 'Définitions'], v: ['🔤', 'Verbes'], h: ['☀️', 'Lectures'], n: ['📒', 'Règles'], r: ['🎯', 'Réviser'] };
+const ALL_TABS = { ...TABS, s: ['⚙️', 'Réglages'] };
 const THEMES = ['emerald', 'sepia', 'ocean', 'terracotta', 'lavender', 'desert', 'zellige', 'mint', 'rose', 'hicontrast', 'dark', 'oled', 'ink'];
 const THEME_NAMES = {
   emerald: 'Émeraude', sepia: 'Papier', ocean: 'Océan', terracotta: 'Terracotta', lavender: 'Lavande',
@@ -828,19 +839,21 @@ const ACTIVITY_WINDOW_MS = 60000;
 const SESSION_GAP_MS = 30 * 60 * 1000;
 const AI_CACHE_KEY = 'mm_ai_cache_v1';
 
-let S, K, SALT, PIN_VAL = '', cur, curV, curH, quiz, fails = 0, via = '', idle, timerIv, lastTick = 0;
+let S, K, SALT, PIN_VAL = '', cur, curD, curV, quiz, fails = 0, via = '', idle, timerIv, lastTick = 0;
 let lastInteractionMs = nowMs(), timerPaused = false, unsavedTimerSecs = 0;
 let syncInFlight = false, syncPending = false, syncTimer = null, toastTimer = null;
-let allExpanded = false, showWordOpts = false, chartMetric = 'mins', extractList = [], sugRules = [], backupBannerDismissed = false;
-let wordDensity = 'cozy', rpState = null, karaokeTimer = null, lectureTab = 'books', autoBookTriedToday = '';
+let allExpanded = false, showWordOpts = false, allDefExpanded = false, showDefOpts = false, chartMetric = 'mins', extractList = [], defExtractList = [], sugRules = [], backupBannerDismissed = false;
+let wordDensity = 'cozy', defDensity = 'cozy', rpState = null, lectureTab = 'daily', autoBookTriedToday = '', autoReadTriedToday = '';
 let verbSugg = [...SUGG_VERBES];
 
 const def = () => ({
   words: [],
+  defs: [],
   verbs: [],
-  stories: [],
   books: [],
   bookDaily: { date: '', bookId: '', data: null },
+  readings: [],
+  dailyReading: { date: '', source: 'auto', level: 'B1-B2', data: null },
   notes: [],
   queue: [],
   days: {},
@@ -1126,9 +1139,11 @@ function ensureVisits() {
   S.visits.unsavedCount = Number(S.visits.unsavedCount) || 0;
   S.visits.lastExportAt = String(S.visits.lastExportAt || '');
   if (!Array.isArray(S.queue)) S.queue = [];
-  if (!Array.isArray(S.stories)) S.stories = [];
+  if (!Array.isArray(S.defs)) S.defs = [];
   if (!Array.isArray(S.books)) S.books = [];
   if (!S.bookDaily || typeof S.bookDaily !== 'object') S.bookDaily = { date: '', bookId: '', data: null };
+  if (!Array.isArray(S.readings)) S.readings = [];
+  if (!S.dailyReading || typeof S.dailyReading !== 'object') S.dailyReading = { date: '', source: 'auto', level: 'B1-B2', data: null };
   if (!Array.isArray(S.notes)) S.notes = [];
 }
 
@@ -1181,7 +1196,7 @@ function renderTimerBadge() {
   const goalMin = Number(S.cfg?.goals?.mins) || 15;
   const idleNow = timerPaused || (nowMs() - lastInteractionMs > ACTIVITY_WINDOW_MS);
   el.classList.toggle('paused', idleNow);
-  el.textContent = (idleNow ? '⏸ ' : '⏱ ') + fmtDur(todaySec) + `/${goalMin}m`;
+  el.innerHTML = `${idleNow ? '⏸ ' : '⏱ '}${fmtDur(todaySec)}<span class="tmr-goal">/${goalMin}m</span>`;
   el.title = idleNow
     ? 'Minuteur en pause (cliquez pour reprendre)'
     : `Temps actif aujourd'hui (objectif ${goalMin} min — cliquez pour pause)`;
@@ -1306,17 +1321,49 @@ function normVerb(v, fallbackTime = nowMs()) {
   };
 }
 
-function normStory(st, fallbackTime = nowMs()) {
+function normDef(d, fallbackTime = nowMs()) {
   return {
-    id: st.id || uid(),
-    title: String(st.title || '').trim(),
-    arTitle: String(st.arTitle || ''),
-    mode: String(st.mode || 'story'),
-    wordsUsed: A(st.wordsUsed).map(String),
-    lines: A(st.lines).map(l => ({ spk: String(l?.spk || ''), fr: String(l?.fr || ''), ar: String(l?.ar || '') })),
-    updatedAt: Number(st.updatedAt) || fallbackTime,
-    deleted: Boolean(st.deleted),
-    deletedAt: Number(st.deletedAt) || 0
+    id: d.id || uid(),
+    mot: String(d.mot || '').trim(),
+    nature: String(d.nature || ''),
+    genre: String(d.genre || ''),
+    registre: String(d.registre || ''),
+    niveau: normCecr(d.niveau),
+    theme: String(d.theme || ''),
+    definition: String(d.definition || ''),
+    sensSecondaires: A(d.sensSecondaires).map(String).filter(Boolean),
+    exemples: A(d.exemples).map(String).filter(Boolean),
+    synonymes: A(d.synonymes).map(String).filter(Boolean),
+    antonymes: A(d.antonymes).map(String).filter(Boolean),
+    astuce: String(d.astuce || ''),
+    diff: Boolean(d.diff),
+    box: Math.min(5, Math.max(1, Number(d.box) || 1)),
+    ease: Number(d.ease) || 2.3,
+    due: String(d.due || today()),
+    ok: Number(d.ok) || 0,
+    ko: Number(d.ko) || 0,
+    history: A(d.history).slice(-40),
+    updatedAt: Number(d.updatedAt) || fallbackTime,
+    deleted: Boolean(d.deleted),
+    deletedAt: Number(d.deletedAt) || 0
+  };
+}
+
+function normReading(r, fallbackTime = nowMs()) {
+  return {
+    id: r.id || uid(),
+    date: String(r.date || today()),
+    title: String(r.title || '').trim(),
+    sourceLabel: String(r.sourceLabel || 'Lecture variée'),
+    level: String(r.level || 'B1-B2'),
+    paragraphs: A(r.paragraphs).map(String).filter(Boolean),
+    text: String(r.text || ''),
+    question: String(r.question || ''),
+    answerHint: String(r.answerHint || ''),
+    vocab: A(r.vocab).map(v => ({ mot: String(v?.mot || ''), def: String(v?.def || v?.sens || '') })).filter(v => v.mot),
+    updatedAt: Number(r.updatedAt) || fallbackTime,
+    deleted: Boolean(r.deleted),
+    deletedAt: Number(r.deletedAt) || 0
   };
 }
 
@@ -1508,8 +1555,9 @@ function mergeState(remote) {
     return [...map.values()];
   };
 
-  S.stories = mergeByIdOrTitle(S.stories, remote.stories, normStory, x => x.id || x.title.toLowerCase());
+  S.defs = mergeByIdOrTitle(S.defs, remote.defs, normDef, x => normAnswerFr(x.mot) || x.id);
   S.books = mergeByIdOrTitle(S.books, remote.books, normBook, x => x.id || x.title.toLowerCase());
+  S.readings = mergeByIdOrTitle(S.readings, remote.readings, normReading, x => x.id || x.title.toLowerCase());
   S.notes = mergeByIdOrTitle(S.notes, remote.notes, normNote, x => (x.title || '').toLowerCase() || x.id);
 
   if (Array.isArray(remote.queue)) {
@@ -1533,23 +1581,23 @@ function mergeState(remote) {
 
 const rvLater = (a, b) => a.updatedAt > b.updatedAt;
 const activeWords = () => A(S?.words).filter(w => !w.deleted);
+const activeDefs = () => A(S?.defs).filter(d => !d.deleted);
 const activeVerbs = () => A(S?.verbs).filter(v => !v.deleted);
-const activeStories = () => A(S?.stories).filter(st => !st.deleted);
 const activeBooks = () => A(S?.books).filter(b => !b.deleted);
+const activeReadings = () => A(S?.readings).filter(r => !r.deleted);
 const activeNotes = () => A(S?.notes).filter(n => !n.deleted);
 
 function setSyncIndicator(state, title = '') {
-  const dot = $('#syncDot');
+  const dots = [$('#syncDot'), $('#syncDotMob')].filter(Boolean);
   const btn = $('#syncBtn');
-  if (!dot || !btn) return;
   if (!S?.cfg?.gh?.token) {
-    dot.hidden = true;
-    btn.title = 'Synchroniser avec GitHub';
+    dots.forEach(d => { d.hidden = true; });
+    if (btn) btn.title = 'Synchroniser avec GitHub';
     return;
   }
-  dot.hidden = false;
-  dot.className = 'sync-dot ' + (state === 'busy' ? 'busy' : state === 'ok' ? 'ok' : state === 'err' ? 'err' : '');
-  btn.title = title || (state === 'ok' ? `Synchronisé (${S.cfg.gh.lastSync || 'OK'})` : state === 'busy' ? 'Synchronisation en cours…' : state === 'err' ? 'Erreur de synchronisation' : 'Synchroniser avec GitHub');
+  const cls = 'sync-dot ' + (state === 'busy' ? 'busy' : state === 'ok' ? 'ok' : state === 'err' ? 'err' : '');
+  dots.forEach(d => { d.hidden = false; d.className = cls; });
+  if (btn) btn.title = title || (state === 'ok' ? `Synchronisé (${S.cfg.gh.lastSync || 'OK'})` : state === 'busy' ? 'Synchronisation en cours…' : state === 'err' ? 'Erreur de synchronisation' : 'Synchroniser avec GitHub');
 }
 
 function scheduleSync() {
@@ -1583,7 +1631,7 @@ async function syncGist(silent = false) {
   try {
     let gistId = (gh.gistId || '').trim();
     if (!gistId) {
-      const payloadData = await encryptPayload({ words: S.words, verbs: S.verbs, stories: S.stories, books: S.books, notes: S.notes, queue: S.queue, days: S.days, visits: S.visits, cfg: { updatedAt: S.cfg.updatedAt } }, K, SALT);
+      const payloadData = await encryptPayload({ words: S.words, defs: S.defs, verbs: S.verbs, books: S.books, readings: S.readings, notes: S.notes, queue: S.queue, days: S.days, visits: S.visits, cfg: { updatedAt: S.cfg.updatedAt } }, K, SALT);
       const res = await fetch('https://api.github.com/gists', {
         method: 'POST',
         headers,
@@ -1612,7 +1660,7 @@ async function syncGist(silent = false) {
         }
         mergeState(remoteObj);
       }
-      const nextBlob = await encryptPayload({ words: S.words, verbs: S.verbs, stories: S.stories, books: S.books, notes: S.notes, queue: S.queue, days: S.days, visits: S.visits, cfg: { updatedAt: nowMs() } }, K, SALT);
+      const nextBlob = await encryptPayload({ words: S.words, defs: S.defs, verbs: S.verbs, books: S.books, readings: S.readings, notes: S.notes, queue: S.queue, days: S.days, visits: S.visits, cfg: { updatedAt: nowMs() } }, K, SALT);
       const patchRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(gistId), {
         method: 'PATCH',
         headers,
@@ -1629,10 +1677,11 @@ async function syncGist(silent = false) {
     streak();
     renderTimerBadge();
     setSyncIndicator('ok');
-    const curTab = document.querySelector('#nav button.on')?.dataset.i;
+    const curTab = document.querySelector('#nav button.on')?.dataset.i || ($('#setBtn')?.classList.contains('on') ? 's' : '');
     if (curTab === 'w' && !$('#res')?.innerHTML) rL();
+    if (curTab === 'd' && !$('#dres')?.innerHTML) rDL();
     if (curTab === 'v' && !$('#vr')?.innerHTML) vL();
-    if (curTab === 'h' && !$('#hr')?.innerHTML) vH();
+    if (curTab === 'h') vH();
     if (curTab === 'n') rN();
     if (curTab === 'r' && !quiz) vR();
     if (curTab === 's') vS();
@@ -1686,10 +1735,12 @@ async function unlock() {
       PIN_VAL = p;
       const baseTime = Number(S?.cfg?.updatedAt) || nowMs();
       S.words = A(S.words).map(w => normWord(w, baseTime));
+      S.defs = A(S.defs).map(df => normDef(df, baseTime));
       S.verbs = A(S.verbs).map(vb => normVerb(vb, baseTime));
-      S.stories = A(S.stories).map(st => normStory(st, baseTime));
       S.books = A(S.books).map(bk => normBook(bk, baseTime));
+      S.readings = A(S.readings).map(rd => normReading(rd, baseTime));
       S.notes = A(S.notes).map(nt => normNote(nt, baseTime));
+      if ('stories' in S) delete S.stories;
       S.days = S.days && typeof S.days === 'object' ? S.days : {};
       ensureVisits();
       const prov = PROVIDERS.includes(S.cfg?.prov) ? S.cfg.prov : 'gemini';
@@ -1722,14 +1773,16 @@ async function unlock() {
   }
 }
 
-$('#ub').onclick = unlock;
-$('#pin').onkeydown = e => { if (e.key === 'Enter') unlock(); };
-$('#lk').onclick = async () => {
+async function lockApp() {
   await save();
   if (navigator.onLine !== false && S.cfg.gh?.auto && S.cfg.gh?.token && !syncInFlight) await syncGist(true);
   PIN_VAL = '';
   location.reload();
-};
+}
+
+$('#ub').onclick = unlock;
+$('#pin').onkeydown = e => { if (e.key === 'Enter') unlock(); };
+$('#lk').onclick = lockApp;
 $('#rst').onclick = async () => {
   const ok1 = await uiConfirm('Effacer toutes les données ?', 'Cette action supprimera définitivement votre coffre local (mots, verbes, statistiques et clés).', true);
   if (!ok1) return;
@@ -1741,21 +1794,22 @@ $('#rst').onclick = async () => {
 };
 
 function renderNav(activeTab = '') {
-  const curTab = activeTab || document.querySelector('#nav button.on')?.dataset.i || 'w';
-  const dueCnt = S ? activeWords().filter(w => w.due <= today()).length : 0;
+  const curTab = activeTab || document.querySelector('#nav button.on')?.dataset.i || ($('#setBtn')?.classList.contains('on') ? 's' : 'w');
+  const dueCnt = S ? (activeWords().filter(w => w.due <= today()).length + activeDefs().filter(d => d.due <= today()).length) : 0;
   $('#nav').innerHTML = Object.entries(TABS)
     .map(([k, [ic, lb]]) => {
       const badge = (k === 'r' && dueCnt > 0) ? `<span class="nav-cnt">${dueCnt > 99 ? '99+' : dueCnt}</span>` : '';
       return `<button class="${curTab === k ? 'on' : ''}" data-a="go" data-i="${k}" type="button"><span class="nico">${ic}</span><span>${lb}</span>${badge}</button>`;
     })
     .join('');
+  if ($('#setBtn')) $('#setBtn').classList.toggle('on', curTab === 's');
 }
 
 function start() {
   $('#lock').hidden = true;
   $('#hd').hidden = $('#mn').hidden = $('#fab').hidden = false;
   applyTheme(S.cfg.theme);
-  const startTab = TABS[S.cfg?.startTab] ? S.cfg.startTab : 'w';
+  const startTab = ALL_TABS[S.cfg?.startTab] ? S.cfg.startTab : 'w';
   renderNav(startTab);
   setSyncIndicator(S.cfg.gh?.token ? 'idle' : 'off');
   go(startTab);
@@ -1770,10 +1824,38 @@ function start() {
 
 act.scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
+act.openQuickMenu = () => {
+  const gh = S?.cfg?.gh || {};
+  const thName = THEME_NAMES[S?.cfg?.theme] || 'Émeraude';
+  openCustomModal(
+    `<h3>Menu rapide</h3>` +
+    `<div class="qmenu-list">` +
+      `<button class="qmenu-btn" id="qm_sync" type="button"><span>🔄 Synchroniser avec GitHub</span><span class="m">${gh.token ? esc(gh.lastSync || 'Prêt') : 'Non configuré'}</span></button>` +
+      `<button class="qmenu-btn" id="qm_set" type="button"><span>⚙️ Réglages &amp; Sauvegardes</span><span class="m">›</span></button>` +
+      `<button class="qmenu-btn" id="qm_thm" type="button"><span>🎨 Changer d'ambiance</span><span class="m">${esc(thName)}</span></button>` +
+      (!isStandaloneMode() ? `<button class="qmenu-btn" id="qm_inst" type="button"><span>📲 Installer l'application</span><span class="m">›</span></button>` : '') +
+      `<button class="qmenu-btn" id="qm_lock" type="button" style="color:var(--ko)"><span>🔒 Verrouiller le coffre</span><span class="m">›</span></button>` +
+    `</div>` +
+    `<div class="row" style="justify-content:flex-end;margin-top:14px"><button id="qm_close" type="button">Fermer</button></div>`,
+    close => {
+      $('#qm_close').onclick = () => close(true);
+      $('#qm_sync').onclick = () => { close(true); syncGist(false); };
+      $('#qm_set').onclick = () => { close(true); go('s'); };
+      $('#qm_thm').onclick = async () => { await act.td(); close(true); };
+      if ($('#qm_inst')) $('#qm_inst').onclick = () => { close(true); act.installPwa(); };
+      $('#qm_lock').onclick = () => { close(true); lockApp(); };
+    }
+  );
+};
+
 act.quickAdd = () => {
   openCustomModal(
     `<h3>➕ Ajout rapide</h3>` +
-    `<div class="row"><input id="qa_in" placeholder="Mot ou expression en français…"><button class="p" id="qa_go" type="button">Traduire</button></div>` +
+    `<div class="row"><input id="qa_in" placeholder="Mot ou expression en français…"></div>` +
+    `<div class="row">` +
+      `<button class="p" id="qa_go" type="button">📚 Traduire (FR–AR)</button>` +
+      `<button class="p" id="qa_def" type="button">📖 Définir (FR)</button>` +
+    `</div>` +
     `<div class="row"><button class="sm" id="qa_man" type="button">✍️ Saisie manuelle</button><button class="sm" id="qa_q" type="button">📝 File hors-ligne</button></div>`,
     close => {
       $('#qa_go').onclick = () => {
@@ -1781,6 +1863,12 @@ act.quickAdd = () => {
         close(true);
         go('w');
         if (val && $('#wi')) { $('#wi').value = val; act.tr(); }
+      };
+      $('#qa_def').onclick = () => {
+        const val = $('#qa_in').value.trim();
+        close(true);
+        go('d');
+        if (val && $('#di')) { $('#di').value = val; act.defAi(); }
       };
       $('#qa_man').onclick = () => { close(true); go('w'); openWordEditor(null); };
       $('#qa_q').onclick = async () => {
@@ -1803,37 +1891,40 @@ act.quickAdd = () => {
 act.gsearch = () => {
   openCustomModal(
     `<h3>🔍 Recherche globale</h3>` +
-    `<input id="gs_in" placeholder="Chercher dans mots, verbes, règles et histoires…" style="width:100%">` +
+    `<input id="gs_in" placeholder="Chercher dans mots, définitions, verbes, règles et lectures…" style="width:100%">` +
     `<div id="gs_res" style="margin-top:10px;max-height:55vh;overflow:auto"></div>`,
     close => {
       const render = () => {
         const q = ($('#gs_in').value || '').trim().toLowerCase();
         const box = $('#gs_res');
         if (!q) {
-          box.innerHTML = `<p class="m">Tapez un mot français, arabe, une famille, un verbe ou une règle… (Raccourci : <code>Ctrl+K</code>)</p>`;
+          box.innerHTML = `<p class="m">Tapez un mot français, arabe, une définition, un verbe ou une règle… (Raccourci : <code>Ctrl+K</code>)</p>`;
           return;
         }
         const wm = activeWords().filter(w => (w.mot + w.ar + w.explication + w.theme + A(w.famille).join(' ')).toLowerCase().includes(q)).slice(0, 6);
+        const dm = activeDefs().filter(d => (d.mot + d.definition + d.theme + A(d.synonymes).join(' ') + A(d.exemples).join(' ')).toLowerCase().includes(q)).slice(0, 6);
         const vm = activeVerbs().filter(v => (v.verbe + v.ar + v.remarque).toLowerCase().includes(q)).slice(0, 5);
         const nm = activeNotes().filter(n => (n.title + n.memo + n.rule + n.pitfall + n.exceptions + n.cat).toLowerCase().includes(q)).slice(0, 5);
-        const hm = activeStories().filter(st => (st.title + st.arTitle + st.lines.map(l => l.fr + l.ar).join(' ')).toLowerCase().includes(q)).slice(0, 4);
+        const rm = activeReadings().filter(r => (r.title + r.sourceLabel + r.text).toLowerCase().includes(q)).slice(0, 4);
         const bm = activeBooks().filter(b => (b.title + b.author + b.genre + b.note + b.capsules.map(c => c.summary + c.quote).join(' ')).toLowerCase().includes(q)).slice(0, 4);
         let html = '';
         if (wm.length) html += `<p class="m" style="margin:6px 0"><b>📚 Mots</b></p>` + wm.map(w => `<div class="extract-item" data-gs="w" data-q="${esc(w.mot)}" style="cursor:pointer"><span><b>${esc(w.mot)}</b> <span class="m">${esc(w.theme || '')}</span></span><span class="ar" style="font-size:1.15em">${esc(w.ar)}</span></div>`).join('');
+        if (dm.length) html += `<p class="m" style="margin:6px 0"><b>📖 Définitions</b></p>` + dm.map(d => `<div class="extract-item" data-gs="d" data-q="${esc(d.mot)}" style="cursor:pointer"><span><b>${esc(d.mot)}</b> <span class="m">${esc(d.definition.slice(0, 55))}${d.definition.length > 55 ? '…' : ''}</span></span><span class="tag">${esc(d.niveau)}</span></div>`).join('');
         if (vm.length) html += `<p class="m" style="margin:6px 0"><b>🔤 Verbes</b></p>` + vm.map(v => `<div class="extract-item" data-gs="v" data-q="${esc(v.verbe)}" style="cursor:pointer"><span><b>${esc(v.verbe)}</b></span><span class="ar" style="font-size:1.15em">${esc(v.ar)}</span></div>`).join('');
         if (nm.length) html += `<p class="m" style="margin:6px 0"><b>📒 Règles</b></p>` + nm.map(n => `<div class="extract-item" data-gs="n" data-q="${esc(n.title)}" style="cursor:pointer"><span><b>${esc(n.title)}</b></span><span class="tag">${esc(n.cat)}</span></div>`).join('');
         if (bm.length) html += `<p class="m" style="margin:6px 0"><b>📕 Livres</b></p>` + bm.map(b => `<div class="extract-item" data-gs="b" data-q="${esc(b.title)}" style="cursor:pointer"><span><b>${esc(b.title)}</b></span><span class="m">${esc(b.author || '')}</span></div>`).join('');
-        if (hm.length) html += `<p class="m" style="margin:6px 0"><b>💬 Histoires</b></p>` + hm.map(st => `<div class="extract-item" data-gs="h" data-q="${esc(st.title)}" style="cursor:pointer"><span><b>${esc(st.title)}</b></span><span class="tag">${st.mode === 'dialogue' ? 'Dialogue' : 'Histoire'}</span></div>`).join('');
+        if (rm.length) html += `<p class="m" style="margin:6px 0"><b>☀️ Lectures archivées</b></p>` + rm.map(r => `<div class="extract-item" data-gs="h" data-q="${esc(r.title)}" style="cursor:pointer"><span><b>${esc(r.title)}</b></span><span class="tag">${esc(r.date)}</span></div>`).join('');
         box.innerHTML = html || '<p class="m">Aucun résultat trouvé.</p>';
         box.querySelectorAll('[data-gs]').forEach(el => {
           el.onclick = () => {
             const tab = el.dataset.gs, qv = el.dataset.q;
             close(true);
             if (tab === 'b') { lectureTab = 'books'; go('h'); }
-            else if (tab === 'h') { lectureTab = 'stories'; go('h'); }
+            else if (tab === 'h') { lectureTab = 'daily'; go('h'); }
             else go(tab);
             setTimeout(() => {
               if (tab === 'w' && $('#q')) { $('#q').value = qv; rL(); }
+              if (tab === 'd' && $('#dq')) { $('#dq').value = qv; rDL(); }
               if (tab === 'v' && $('#vi')) { $('#vi').value = qv; renderSugg(); }
               if (tab === 'n' && $('#nq')) { $('#nq').value = qv; rN(); }
               if (tab === 'b' && $('#bk_q')) { $('#bk_q').value = qv; renderBooksList(); }
@@ -1876,7 +1967,7 @@ document.addEventListener('keydown', e => {
   const curTab = document.querySelector('#nav button.on')?.dataset.i;
   if (curTab === 'r' && quiz && quiz.items?.[quiz.i]) {
     const curIt = quiz.items[quiz.i];
-    if (quiz.m === 'f' || (quiz.m === 'mix' && curIt?.type === 'word' && (curIt?.sub || curIt?.kind) === 'f')) {
+    if (quiz.m === 'f' || quiz.m === 'df' || (quiz.m === 'mix' && (curIt?.type === 'word' || curIt?.type === 'def') && (curIt?.sub === 'f' || curIt?.sub === 'df' || curIt?.kind === 'f'))) {
       if (e.code === 'Space') {
         e.preventDefault();
         if (!$('#b1')?.hidden) act.rv1();
@@ -1885,9 +1976,11 @@ document.addEventListener('keydown', e => {
       } else if (e.key === '2' && !$('#bt')?.hidden) {
         act.gr('1');
       } else if (e.key.toLowerCase() === 'r') {
-        act.sp((curIt.w || curIt).id);
+        const wObj = curIt?.w || curIt?.d || curIt;
+        if (quiz.m === 'df' || curIt?.type === 'def') act.spd(wObj.id);
+        else act.sp(wObj.id);
       }
-    } else if (quiz.m === 'q' || (quiz.m === 'mix' && curIt?.type === 'word' && (curIt?.sub || curIt?.kind) === 'q')) {
+    } else if (quiz.m === 'q' || quiz.m === 'dq' || (quiz.m === 'mix' && (curIt?.type === 'word' || curIt?.type === 'def') && (curIt?.sub === 'q' || curIt?.sub === 'dq' || curIt?.kind === 'q'))) {
       const idx = ['1', '2', '3', '4'].indexOf(e.key);
       if (idx !== -1) {
         const btns = document.querySelectorAll('[data-a=ch]');
@@ -1900,11 +1993,10 @@ document.addEventListener('keydown', e => {
 });
 
 function go(t) {
-  clearTimeout(karaokeTimer);
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   if (t !== 'r') quiz = null;
   renderNav(t);
-  ({ w: vW, v: vV, h: vH, n: vN, r: vR, s: vS }[t])();
+  ({ w: vW, d: vD, v: vV, h: vH, n: vN, r: vR, s: vS }[t])();
   streak();
   renderTimerBadge();
 }
@@ -3026,7 +3118,6 @@ act.pw = () => {
 
 /* ---- Conjugaison ---- */
 let verbGroupFilter = {};
-let hideStoryAr = false;
 
 function tenseCategory(tName) {
   const s = String(tName || '').toLowerCase();
@@ -3395,18 +3486,23 @@ act.pv = () => {
   );
 };
 
-/* ---- Mini-Histoire & Dialogue bilingue (onglet dédié) ---- */
+/* ---- Lectures : Lecture quotidienne (IA) & Mes Livres ---- */
 function linkKnownWords(text) {
   const words = activeWords();
-  if (!words.length) return esc(text);
-  const map = new Map();
+  const defs = activeDefs();
+  if (!words.length && !defs.length) return esc(text);
+  const wMap = new Map();
   words.forEach(w => {
     const key = w.mot.trim().toLowerCase();
-    if (key.length >= 3 && !map.has(key)) map.set(key, w);
+    if (key.length >= 3 && !wMap.has(key)) wMap.set(key, { act: 'peekW', id: w.id });
+  });
+  defs.forEach(d => {
+    const key = d.mot.trim().toLowerCase();
+    if (key.length >= 3 && !wMap.has(key)) wMap.set(key, { act: 'peekD', id: d.id });
   });
   return String(text || '').split(/([A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)/).map(tok => {
-    const hit = tok.length >= 3 ? map.get(tok.toLowerCase()) : null;
-    return hit ? `<button type="button" class="wlink" data-a="peekW" data-i="${esc(hit.id)}" title="Voir la fiche">${esc(tok)}</button>` : esc(tok);
+    const hit = tok.length >= 3 ? wMap.get(tok.toLowerCase()) : null;
+    return hit ? `<button type="button" class="wlink" data-a="${hit.act}" data-i="${esc(hit.id)}" title="Voir la fiche">${esc(tok)}</button>` : esc(tok);
   }).join('');
 }
 
@@ -3422,75 +3518,296 @@ act.peekW = i => {
   );
 };
 
-const AV_COLORS = ['#0b6b62', '#c2410c', '#2563eb', '#7c3aed', '#db2777'];
-function storyCardBody(st) {
-  const used = A(st.wordsUsed).map(w => `<span class="tag acc">${esc(w)}</span>`).join(' ');
-  const spkIdx = new Map();
-  let nextIdx = 0;
-  const isChat = st.mode === 'dialogue' || A(st.lines).some(l => l.spk);
-  const arCls = `ar${hideStoryAr ? ' ar-blur' : ''}`;
-  const blurAttr = hideStoryAr ? ' data-a="revAr" title="Toucher pour révéler"' : '';
-
-  const linesHtml = isChat
-    ? `<div class="chat-wrap">${A(st.lines).map((l, idx) => {
-        const spk = (l.spk || 'A').trim();
-        if (!spkIdx.has(spk)) spkIdx.set(spk, nextIdx++);
-        const si = spkIdx.get(spk);
-        const avBg = AV_COLORS[si % AV_COLORS.length];
-        const ini = spk.slice(0, 2).toUpperCase();
-        return `<div class="bubble ${si % 2 === 1 ? 'right' : ''}" data-st="${esc(st.id)}" data-idx="${idx}">` +
-          `<div class="av" style="background:${avBg}" title="${esc(spk)}">${esc(ini)}</div>` +
-          `<div class="bmsg">` +
-            `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:2px"><b style="font-size:.84em;color:${avBg}">${esc(spk)}</b><button class="ico" data-a="sphl" data-i="${esc(st.id)}" data-k="${idx}" type="button" title="Écouter cette réplique">🔊</button></div>` +
-            `<div>${linkKnownWords(l.fr)}</div>` +
-            `<div class="${arCls} ex-ar"${blurAttr}>${esc(l.ar)}</div>` +
-          `</div>` +
-        `</div>`;
-      }).join('')}</div>`
-    : A(st.lines).map((l, idx) => `
-        <div class="exline" data-st="${esc(st.id)}" data-idx="${idx}">
-          <div style="flex:1">
-            ${linkKnownWords(l.fr)}
-            <span class="${arCls} ex-ar"${blurAttr}>${esc(l.ar)}</span>
-          </div>
-          <button class="ico" data-a="sphl" data-i="${esc(st.id)}" data-k="${idx}" type="button" title="Écouter cette phrase">🔊</button>
-        </div>
-      `).join('');
-
-  return `
-    ${st.arTitle ? `<p class="${arCls}"${blurAttr} style="margin:.2em 0 .6em">${esc(st.arTitle)}</p>` : ''}
-    ${used ? `<div class="row" style="margin-bottom:10px"><span class="m">Mots utilisés :</span>${used}</div>` : ''}
-    ${linesHtml}
-  `;
-}
-
-act.revAr = (_, el) => {
-  el.classList.toggle('rev');
-};
-
-act.tglArBlur = () => {
-  hideStoryAr = !hideStoryAr;
-  const tabEl = $('#tglBlurBtn');
-  if (tabEl) tabEl.textContent = hideStoryAr ? '👁️ Révéler tout l\'arabe' : '🙈 Masquer l\'arabe';
-  renderCurStory();
-  rH();
+act.peekD = i => {
+  const d = activeDefs().find(x => x.id === i);
+  if (!d) return;
+  openCustomModal(
+    `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">${esc(d.mot)}</h3>${d.registre ? `<span class="tag">${esc(d.registre)}</span>` : ''}</div>` +
+    `${tg(d) ? `<div class="wtags" style="margin:8px 0">${tg(d)}</div>` : ''}` +
+    `${defBody(d, false)}` +
+    `<div class="row" style="justify-content:space-between;margin-top:12px"><button data-a="spd" data-i="${esc(d.id)}" type="button">🔊 Écouter</button><button class="p" id="pkd_ok" type="button">Fermer</button></div>`,
+    close => { $('#pkd_ok').onclick = () => close(true); }
+  );
 };
 
 function vH() {
   $('#mn').innerHTML =
     `<div class="row" style="margin-top:0">` +
+      `<button class="sm ${lectureTab === 'daily' ? 'on' : ''}" data-a="lecTab" data-i="daily" type="button">☀️ Lecture du jour</button>` +
       `<button class="sm ${lectureTab === 'books' ? 'on' : ''}" data-a="lecTab" data-i="books" type="button">📕 Mes Livres (${activeBooks().length})</button>` +
-      `<button class="sm ${lectureTab === 'stories' ? 'on' : ''}" data-a="lecTab" data-i="stories" type="button">💬 Histoires &amp; Dialogues (${activeStories().length})</button>` +
     `</div>` +
     `<div id="lecBody"></div>`;
   if (lectureTab === 'books') renderBooksView();
-  else renderStoriesView();
+  else renderDailyReadingView();
 }
 
 act.lecTab = t => {
   act.stopTts();
-  lectureTab = t === 'stories' ? 'stories' : 'books';
+  lectureTab = t === 'books' ? 'books' : 'daily';
   vH();
+};
+
+function renderDailyReadingView() {
+  const box = $('#lecBody');
+  if (!box) return;
+  const books = activeBooks();
+  const dr = S.dailyReading || { date: '', source: 'auto', level: 'B1-B2', data: null };
+  const curSrc = dr.source || 'auto';
+  const curLv = dr.level || 'B1-B2';
+
+  box.innerHTML =
+    `<div class="card hero-rev">` +
+      `<div class="row" style="justify-content:space-between;margin-top:0"><b>☀️ Lecture quotidienne en français</b><span class="tag acc">${today()}</span></div>` +
+      `<p class="m">Un texte court chaque jour (inspiré de vos livres ou de sujets variés) pour enrichir votre lecture et votre vocabulaire.</p>` +
+      `<div class="row">` +
+        `<select id="dr_src">` +
+          `<option value="auto" ${curSrc === 'auto' ? 'selected' : ''}>✨ Automatique (Livres &amp; Sujets variés)</option>` +
+          `<option value="books" ${curSrc === 'books' ? 'selected' : ''}>📕 Inspiré de mes livres (${books.length})</option>` +
+          `<option value="topic" ${curSrc === 'topic' ? 'selected' : ''}>📝 Thème libre / Culture &amp; Société</option>` +
+        `</select>` +
+        `<input id="dr_topic" placeholder="Sujet souhaité (optionnel : voyage, science, société…)">` +
+        `<select id="dr_lv">` +
+          `<option value="A2" ${curLv === 'A2' ? 'selected' : ''}>Simple (A2)</option>` +
+          `<option value="B1-B2" ${curLv === 'B1-B2' ? 'selected' : ''}>Intermédiaire (B1–B2)</option>` +
+          `<option value="C1" ${curLv === 'C1' ? 'selected' : ''}>Avancé (C1)</option>` +
+        `</select>` +
+      `</div>` +
+      `<div class="row">` +
+        `<button class="p" data-a="genDailyRead" type="button">✨ Lecture du jour</button>` +
+        `<button data-a="genDailyOther" type="button">🔄 Autre texte</button>` +
+      `</div>` +
+      `<p id="st_dr" class="m"></p>` +
+      `<div id="dr_daily"></div>` +
+    `</div>` +
+    `<div class="row" style="justify-content:space-between">` +
+      `<b>Lectures archivées (${activeReadings().length})</b>` +
+      `<button class="sm" data-a="stopTts" type="button">⏹️ Stop audio</button>` +
+    `</div>` +
+    `<div id="dr_arch"></div>`;
+
+  if ($('#dr_topic')) $('#dr_topic').onkeydown = e => { if (e.key === 'Enter') act.genDailyOther(); };
+  renderDailyReadingCard();
+  renderArchivedReadings();
+
+  const hasTodayRead = dr.date === today() && dr.data && A(dr.data.paragraphs).length > 0;
+  const hasKey = Boolean(S.cfg?.keys?.gemini || S.cfg?.keys?.groq);
+  if (!hasTodayRead && hasKey && navigator.onLine !== false && autoReadTriedToday !== today()) {
+    autoReadTriedToday = today();
+    generateDailyReading(false);
+  }
+}
+
+function renderDailyReadingCard() {
+  const box = $('#dr_daily');
+  if (!box) return;
+  const d = S.dailyReading?.data;
+  if (!d || !A(d.paragraphs).length) {
+    box.innerHTML = `<p class="m">Cliquez sur « ✨ Lecture du jour » pour générer votre texte du jour en français.</p>`;
+    return;
+  }
+  box.innerHTML =
+    `<div class="card fade-in" style="background:var(--c);margin-top:8px">` +
+      `<div class="row" style="justify-content:space-between;margin-top:0">` +
+        `<h3 style="margin:0">${esc(d.title)}</h3>` +
+        `<div class="row" style="margin:0"><span class="tag acc">${esc(d.sourceLabel || 'Lecture')}</span><span class="tag lvl-badge">${esc(d.level || 'B1-B2')}</span></div>` +
+      `</div>` +
+      `<div class="reading-prose">${A(d.paragraphs).map(p => `<p>${linkKnownWords(p)}</p>`).join('')}</div>` +
+      (A(d.vocab).length ? `<div style="margin-top:10px"><b class="m">✨ Mots clés du texte :</b>${A(d.vocab).map(v =>
+        `<div class="extract-item">` +
+          `<div><b>${esc(v.mot)}</b> <span class="m">— ${esc(v.def)}</span></div>` +
+          `<div class="row" style="margin:0;flex-shrink:0">` +
+            `<button class="sm p" data-a="addReadToDef" data-w="${esc(v.mot)}" data-ctx="${esc(v.def)}" type="button">➕ Définitions</button>` +
+            `<button class="sm" data-a="addBookWord" data-w="${esc(v.mot)}" data-ctx="${esc(v.def)}" type="button">➕ Mots</button>` +
+          `</div>` +
+        `</div>`
+      ).join('')}</div>` : '') +
+      (d.question ? `<details style="margin-top:10px;padding:8px 12px;background:var(--c2);border:1px solid var(--b);border-radius:10px"><summary><b>❓ Question de compréhension :</b> ${esc(d.question)}</summary>${d.answerHint ? `<p class="m" style="margin:6px 0 0">💡 Piste : ${esc(d.answerHint)}</p>` : ''}</details>` : '') +
+      `<div class="row" style="margin-top:12px">` +
+        `<button data-a="spDailyRead" type="button">🔊 Écouter (FR)</button>` +
+        `<button class="p" data-a="saveDailyRead" type="button">💾 Archiver</button>` +
+        `<button data-a="genDailyOther" type="button">🔄 Autre texte</button>` +
+        `<button class="sm" data-a="stopTts" type="button">⏹️ Stop</button>` +
+      `</div>` +
+    `</div>`;
+}
+
+function renderArchivedReadings() {
+  const box = $('#dr_arch');
+  if (!box) return;
+  const list = activeReadings();
+  box.innerHTML = list.length ? list.map(r =>
+    `<details class="card">` +
+      `<summary>` +
+        `<span>☀️ <b>${esc(r.title)}</b></span>` +
+        `<span class="row" style="margin:0"><span class="tag">${esc(r.date)}</span><span class="tag lvl-badge">${esc(r.level)}</span></span>` +
+      `</summary>` +
+      `<p class="m">${esc(r.sourceLabel)}</p>` +
+      `<div class="reading-prose">${(A(r.paragraphs).length ? r.paragraphs : [r.text]).filter(Boolean).map(p => `<p>${linkKnownWords(p)}</p>`).join('')}</div>` +
+      (A(r.vocab).length ? `<div style="margin:8px 0">${A(r.vocab).map(v =>
+        `<div class="extract-item"><div><b>${esc(v.mot)}</b> <span class="m">— ${esc(v.def)}</span></div><button class="sm p" data-a="addReadToDef" data-w="${esc(v.mot)}" data-ctx="${esc(v.def)}" type="button">➕ Définitions</button></div>`
+      ).join('')}</div>` : '') +
+      (r.question ? `<p class="m"><b>❓</b> ${esc(r.question)}</p>` : '') +
+      `<div class="row" style="margin-top:10px">` +
+        `<button class="ico" data-a="spArchRead" data-i="${esc(r.id)}" type="button" title="Écouter">🔊</button>` +
+        `<button class="ico" data-a="copy" data-c="${esc((r.title ? r.title + '\n\n' : '') + (A(r.paragraphs).length ? r.paragraphs.join('\n\n') : r.text))}" type="button" title="Copier le texte">📋</button>` +
+        `<button class="ico danger" data-a="delReading" data-i="${esc(r.id)}" type="button" title="Supprimer">🗑️</button>` +
+      `</div>` +
+    `</details>`
+  ).join('') : emptySvg('Aucune lecture archivée', 'Archivez vos textes quotidiens préférés pour les relire hors ligne à tout moment.');
+}
+
+async function generateDailyReading(forceFresh = false) {
+  const src = $('#dr_src')?.value || S.dailyReading?.source || 'auto';
+  const lv = $('#dr_lv')?.value || S.dailyReading?.level || 'B1-B2';
+  const customTopic = ($('#dr_topic')?.value || '').trim();
+  const books = activeBooks();
+  const stEl = $('#st_dr');
+  if (src === 'books' && !books.length) {
+    if (stEl) stEl.textContent = 'Ajoutez d\'abord au moins un livre dans « 📕 Mes Livres », ou choisissez Automatique.';
+    return;
+  }
+  if (stEl) stEl.textContent = '⏳ Préparation de votre lecture en français…';
+  if ($('#dr_daily')) $('#dr_daily').innerHTML = skelHtml(5);
+  try {
+    const schema = {
+      type: 'OBJECT',
+      properties: {
+        title: { type: 'STRING' },
+        sourceLabel: { type: 'STRING' },
+        paragraphs: { type: 'ARRAY', items: { type: 'STRING' } },
+        question: { type: 'STRING' },
+        answerHint: { type: 'STRING' },
+        vocab: {
+          type: 'ARRAY',
+          items: {
+            type: 'OBJECT',
+            properties: { mot: { type: 'STRING' }, def: { type: 'STRING' } },
+            required: ['mot', 'def']
+          }
+        }
+      },
+      required: ['title', 'sourceLabel', 'paragraphs', 'vocab', 'question']
+    };
+    const daySeed = Number(today().replace(/-/g, '')) || 0;
+    const useBook = books.length && (src === 'books' || (src === 'auto' && !customTopic && (forceFresh ? Math.random() > 0.45 : daySeed % 2 === 0)));
+    const pickedBook = useBook ? books[(daySeed + (forceFresh ? Math.floor(Math.random() * books.length) : 0)) % books.length] : null;
+    const prevTitle = forceFresh && S.dailyReading?.data?.title ? ` Propose un sujet COMPLÈTEMENT différent de ${JSON.stringify(S.dailyReading.data.title)}.` : '';
+    const sourcePrompt = pickedBook
+      ? `Le texte s'inspire des thèmes, de l'atmosphère ou d'une réflexion liée au livre déjà lu ${JSON.stringify(pickedBook.title)}${pickedBook.author ? ' de ' + JSON.stringify(pickedBook.author) : ''}${customTopic ? ' avec un focus sur : ' + JSON.stringify(customTopic) : ''}. N'invente pas de fausses citations littérales : écris un beau texte original en français évoquant ses thèmes ou une scène proche.`
+      : customTopic
+      ? `Écris un texte captivant sur le thème : ${JSON.stringify(customTopic)}.`
+      : `Choisis un sujet varié, instructif et agréable à lire (culture, histoire, société, vie quotidienne, science douce, voyage, psychologie ou littérature).`;
+
+    const prompt = `Tu es professeur de français. Rédige une lecture quotidienne 100 % en français (aucun mot arabe) de niveau ${lv}, entre 160 et 230 mots, répartie en 2 ou 3 paragraphes fluides et naturels.${prevTitle} ${sourcePrompt}
+Extrais 4 mots ou expressions clés tirés de ce texte avec une définition concise 100 % en français.
+Ajoute 1 question de compréhension ou de réflexion et une courte piste de réponse en français.
+Réponds UNIQUEMENT en JSON : {"title":"titre accrocheur","sourceLabel":"${pickedBook ? 'Inspiré de : ' + pickedBook.title : (customTopic || 'Lecture variée')}","paragraphs":["paragraphe 1","paragraphe 2"],"vocab":[{"mot":"","def":""}],"question":"","answerHint":""}`;
+
+    const cacheKey = (forceFresh || customTopic) ? '' : `dailyread:${today()}:${src}:${lv}:${pickedBook?.id || 'gen'}`;
+    const j = await ai(prompt, schema, '', cacheKey);
+    const paras = A(j.paragraphs).map(String).filter(Boolean);
+    S.dailyReading = {
+      date: today(),
+      source: src,
+      level: lv,
+      data: {
+        id: uid(),
+        date: today(),
+        title: String(j.title || 'Lecture du jour'),
+        sourceLabel: String(j.sourceLabel || (pickedBook ? `Inspiré de : ${pickedBook.title}` : 'Lecture variée')),
+        level: lv,
+        paragraphs: paras,
+        text: paras.join('\n\n'),
+        question: String(j.question || ''),
+        answerHint: String(j.answerHint || ''),
+        vocab: A(j.vocab).map(v => ({ mot: String(v?.mot || '').trim(), def: String(v?.def || '').trim() })).filter(v => v.mot)
+      }
+    };
+    await save();
+    if (stEl) stEl.textContent = `Lecture prête via ${via}`;
+    renderDailyReadingCard();
+  } catch (e) {
+    if (stEl) stEl.textContent = '❌ ' + e.message;
+    renderDailyReadingCard();
+  }
+}
+
+act.genDailyRead = () => generateDailyReading(false);
+act.genDailyOther = () => generateDailyReading(true);
+
+act.spDailyRead = () => {
+  const d = S.dailyReading?.data;
+  if (!d) return;
+  const full = [d.title, ...A(d.paragraphs)].filter(Boolean).join('. ');
+  sayPair(full, '', 'fr');
+};
+
+act.spArchRead = i => {
+  const r = activeReadings().find(x => x.id === i);
+  if (!r) return;
+  const full = [r.title, ...(A(r.paragraphs).length ? r.paragraphs : [r.text])].filter(Boolean).join('. ');
+  sayPair(full, '', 'fr');
+};
+
+act.saveDailyRead = async () => {
+  const d = S.dailyReading?.data;
+  if (!d) return;
+  const exists = activeReadings().some(r => r.title === d.title && r.text === d.text);
+  if (!exists) {
+    S.readings.unshift(normReading({ ...d, id: d.id || uid(), updatedAt: nowMs() }));
+    mark(false);
+    await save();
+    scheduleSync();
+  }
+  toast('Lecture archivée ✅');
+  renderArchivedReadings();
+  streak();
+};
+
+act.delReading = async i => {
+  const r = S.readings.find(x => x.id === i);
+  if (!r) return;
+  if (await uiConfirm('Déplacer dans la corbeille ?', `Supprimer « ${r.title} » ?`, true)) {
+    const ts = nowMs();
+    r.deleted = true;
+    r.deletedAt = ts;
+    r.updatedAt = ts;
+    await save();
+    scheduleSync();
+    toast('Lecture mise à la corbeille');
+    renderArchivedReadings();
+  }
+};
+
+act.addReadToDef = async (_, el) => {
+  const mot = (el.dataset.w || '').trim();
+  if (!mot) return;
+  if (activeDefs().some(d => normAnswerFr(d.mot) === normAnswerFr(mot))) {
+    toast(`« ${mot} » est déjà dans Définitions`);
+    return;
+  }
+  if (navigator.onLine === false || (!S.cfg?.keys?.gemini && !S.cfg?.keys?.groq)) {
+    toast('Connexion et clé IA requises pour définir ce mot');
+    return;
+  }
+  el.disabled = true;
+  el.textContent = '⏳…';
+  try {
+    const j = await ai(buildDefPrompt(mot), DEF_SCHEMA, '', 'def:' + mot.toLowerCase());
+    const nd = sanitizeAiDef(j, mot);
+    nd.updatedAt = nowMs();
+    S.defs.unshift(nd);
+    mark(false);
+    await save();
+    scheduleSync();
+    renderNav();
+    el.textContent = '✅ Définitions';
+    toast(`« ${nd.mot} » ajouté à Définitions ✅`);
+  } catch {
+    el.disabled = false;
+    el.textContent = '➕ Définitions';
+    toast('Erreur lors de la définition');
+  }
 };
 
 /* ---- Mes Livres : Bibliothèque & Capsules quotidiennes ---- */
@@ -3871,227 +4188,800 @@ act.addBookWord = async (_, el) => {
   }
 };
 
-/* ---- Mini-Histoire & Dialogue bilingue (sous-onglet Lectures) ---- */
+act.stopTts = () => {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+};
 
-function renderStoriesView() {
-  const words = activeWords();
-  const box = $('#lecBody');
-  if (!box) return;
-  box.innerHTML =
-    `<div class="card">` +
-      `<div class="row" style="justify-content:space-between;margin-top:0"><b>💬 Mini-histoire &amp; Dialogue avec vos mots</b><span class="tag">${words.length} mot(s) dispo</span></div>` +
-      `<div class="row">` +
-        `<select id="hsrc">` +
-          `<option value="recent">5 mots récents</option>` +
-          `<option value="hard">5 mots difficiles</option>` +
-          `<option value="theme">5 mots d'un thème</option>` +
-          `<option value="pick">Choisir manuellement…</option>` +
-        `</select>` +
-        `<select id="hth" hidden><option value="">Thème…</option>${tags().map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select>` +
-        `<select id="hfmt"><option value="dialogue">Dialogue</option><option value="story">Courte histoire</option></select>` +
-        `<select id="hniv"><option value="Simple (A1-A2)">Simple</option><option value="Intermédiaire (B1-B2)">Intermédiaire</option></select>` +
-        `<button class="p" data-a="genH" type="button">✨ Générer</button>` +
-      `</div>` +
-      `<div id="hpick" class="row" hidden style="max-height:150px;overflow:auto;padding:8px;border:1px solid var(--b);border-radius:12px;background:var(--c2)">` +
-        (words.length ? words.slice(0, 40).map(w => `<label class="chk"><input type="checkbox" class="hpchk" value="${esc(w.mot)}"> ${esc(w.mot)}</label>`).join('') : '<span class="m">Ajoutez d\'abord des mots.</span>') +
-      `</div>` +
-      `<p id="st_h" class="m"></p>` +
-      `<div id="hr"></div>` +
-    `</div>` +
-    `<div class="row" style="justify-content:space-between">` +
-      `<b>Histoires enregistrées (${activeStories().length})</b>` +
-      `<div><button id="tglBlurBtn" class="sm" data-a="tglArBlur" type="button">${hideStoryAr ? '👁️ Révéler tout l\'arabe' : '🙈 Masquer l\'arabe'}</button> <button class="sm" data-a="stopTts" type="button">⏹️ Stop audio</button></div>` +
-    `</div>` +
-    `<div id="hl"></div>`;
+/* ---- Définitions (dictionnaire 100 % français FR→FR) ---- */
+const defTags = () => [...new Set(activeDefs().map(d => d.theme).filter(Boolean))];
+let dodOffset = 0;
 
-  $('#hsrc').onchange = () => {
-    const v = $('#hsrc').value;
-    $('#hth').hidden = v !== 'theme';
-    $('#hpick').hidden = v !== 'pick';
-  };
-  renderCurStory();
-  rH();
+function estimateDefLevel() {
+  const defs = activeDefs();
+  if (!defs.length) return estimateUserLevel();
+  const weights = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+  let sum = 0;
+  defs.forEach(d => { sum += weights[normCecr(d.niveau)] || 3; });
+  const avg = Math.round(sum / defs.length);
+  return CECR_LEVELS[Math.min(5, Math.max(0, avg - 1))] || 'B1';
 }
 
-function renderCurStory(statusText = '') {
-  const stEl = $('#st_h'), hrEl = $('#hr');
-  if (!hrEl) return;
-  if (statusText && stEl) stEl.textContent = statusText;
-  if (!curH) { hrEl.innerHTML = ''; return; }
-  const otherProv = PROVIDERS.find(p => p !== via && S.cfg.keys[p]);
-  const retryBtn = otherProv ? `<button data-a="genHRetry" data-p="${otherProv}" type="button">🔄 Essayer via ${otherProv}</button>` : '';
-  hrEl.innerHTML =
-    `<div class="card fade-in" style="background:var(--c2)">` +
-      `<h3>${esc(curH.title)}</h3>` +
-      `${storyCardBody(curH)}` +
-      `<div class="row" style="margin-top:10px">` +
-        `<button class="p" data-a="svH" type="button">💾 Enregistrer l'histoire</button>` +
-        `<button data-a="sphCur" type="button">🔊 Écouter (karaoké)</button>` +
-        `${retryBtn}` +
+const DEF_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    mot: { type: 'STRING' },
+    nature: { type: 'STRING' },
+    genre: { type: 'STRING' },
+    registre: { type: 'STRING' },
+    niveau: { type: 'STRING' },
+    theme: { type: 'STRING' },
+    definition: { type: 'STRING' },
+    sensSecondaires: { type: 'ARRAY', items: { type: 'STRING' } },
+    exemples: { type: 'ARRAY', items: { type: 'STRING' } },
+    synonymes: { type: 'ARRAY', items: { type: 'STRING' } },
+    antonymes: { type: 'ARRAY', items: { type: 'STRING' } },
+    astuce: { type: 'STRING' }
+  },
+  required: ['mot', 'nature', 'theme', 'niveau', 'definition', 'exemples']
+};
+
+function sanitizeAiDef(j, fallbackMot) {
+  return normDef({
+    id: uid(),
+    mot: String(j.mot || fallbackMot),
+    nature: String(j.nature || ''),
+    genre: String(j.genre || ''),
+    registre: String(j.registre || ''),
+    niveau: normCecr(j.niveau || 'B1'),
+    theme: String(j.theme || '').trim(),
+    definition: String(j.definition || ''),
+    sensSecondaires: A(j.sensSecondaires).map(String).filter(Boolean),
+    exemples: A(j.exemples).map(e => typeof e === 'string' ? e : String(e?.fr || '')).filter(Boolean),
+    synonymes: A(j.synonymes).map(String).filter(Boolean),
+    antonymes: A(j.antonymes).map(String).filter(Boolean),
+    astuce: String(j.astuce || ''),
+    diff: false,
+    box: 1,
+    ease: 2.3,
+    due: today(),
+    ok: 0,
+    ko: 0,
+    history: [],
+    updatedAt: nowMs(),
+    deleted: false,
+    deletedAt: 0
+  });
+}
+
+function buildDefPrompt(text) {
+  const curTags = [...new Set([...defTags(), ...tags()])].slice(0, 15);
+  const themeHint = curTags.length
+    ? `Thèmes déjà utilisés : ${JSON.stringify(curTags)} (réutilise-en un s'il convient, sinon propose un thème français court).`
+    : `Propose un thème français court (ex : Communication, Psychologie, Société, Littérature, Travail…).`;
+  return `Tu es un dictionnaire monolingue français clair et précis (style Larousse / Le Robert pédagogique). Entrée : ${JSON.stringify(text)}.
+Explique le mot ou l'expression 100 % EN FRANÇAIS (aucun mot arabe). ${themeHint}
+Donne une définition principale limpide, d'éventuels sens secondaires, le registre (courant, soutenu, familier, littéraire), le niveau CECR ("A1", "A2", "B1", "B2", "C1" ou "C2"), 1 ou 2 exemples naturels en français, synonymes, antonymes et une courte astuce d'emploi/nuance.
+Réponds UNIQUEMENT en JSON : {"mot":"","nature":"","genre":"","registre":"courant|soutenu|familier|littéraire","niveau":"B1","theme":"","definition":"","sensSecondaires":[],"exemples":[""],"synonymes":[],"antonymes":[],"astuce":""}`;
+}
+
+const defBody = (d, withAudio = true) => {
+  const nic = natIcon(d.nature);
+  const metaParts = [
+    d.nature ? `${nic ? nic + ' ' : ''}${d.nature}` : '',
+    d.genre,
+    d.registre ? `registre ${d.registre}` : ''
+  ].filter(Boolean).map(esc).join(' · ');
+  const sensHtml = A(d.sensSecondaires).length
+    ? `<div style="margin:6px 0"><span class="m">Autres sens :</span><ul style="margin:4px 0 6px 18px;padding:0">${A(d.sensSecondaires).map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`
+    : '';
+  const exs = A(d.exemples).map((ex, idx) =>
+    `<div class="exline">` +
+      `<div style="flex:1">• ${highlightWord(ex, d.mot)}</div>` +
+      (withAudio ? `<button class="ico" data-a="spde" data-i="${esc(d.id)}" data-k="${idx}" type="button" title="Écouter l'exemple">🔊</button>` : '') +
+    `</div>`
+  ).join('');
+  const synHtml = A(d.synonymes).length
+    ? `<div class="row" style="margin:6px 0"><span class="m">Synonymes :</span>${A(d.synonymes).map(s => `<button class="fam-chip" data-a="dffam" data-w="${esc(s)}" type="button" title="Voir ou définir « ${esc(s)} »">${esc(s)}</button>`).join('')}</div>`
+    : '';
+  const antHtml = A(d.antonymes).length
+    ? `<div class="row" style="margin:4px 0"><span class="m">Antonymes :</span>${A(d.antonymes).map(s => `<button class="fam-chip" data-a="dffam" data-w="${esc(s)}" type="button" title="Voir ou définir « ${esc(s)} »">${esc(s)}</button>`).join('')}</div>`
+    : '';
+  const ast = d.astuce ? `<div class="vnote">💡 ${esc(d.astuce)}</div>` : '';
+  return (metaParts ? `<p class="m">${metaParts}</p>` : '') +
+    `<p style="margin:6px 0">${esc(d.definition)}</p>` +
+    sensHtml + exs + synHtml + antHtml + ast;
+};
+
+function dod() {
+  const list = activeDefs();
+  if (!list.length) return '';
+  const pool = list.filter(d => (d.box || 1) <= 3);
+  const src = pool.length ? pool : list;
+  const h = [...today()].reduce((a, c) => a + c.charCodeAt(0), 0);
+  const d = src[(h + dodOffset) % src.length];
+  const ex = A(d.exemples)[0] || '';
+  return `<div class="card hero-rev" id="dodBox" style="padding:13px 18px">` +
+    `<div class="row" style="justify-content:space-between;margin:0"><span class="tag acc">📖 Définition du jour · ${esc(normCecr(d.niveau))}</span><div class="row" style="margin:0"><button class="sm" data-a="nextDod" type="button" title="Voir une autre définition">🔄 Autre</button><button class="sm" data-a="readDefMode" data-i="${d.id}" type="button">👁️ Lecture</button></div></div>` +
+    `<div class="row" style="margin:6px 0 0"><b>${esc(d.mot)}</b>${d.registre ? `<span class="tag">${esc(d.registre)}</span>` : ''}<button class="ico" data-a="spd" data-i="${d.id}" type="button" title="Écouter">🔊</button><button class="ico" data-a="copy" data-c="${esc(d.mot + ' : ' + d.definition)}" type="button" title="Copier">📋</button></div>` +
+    (d.definition ? `<p style="margin:6px 0 0">${esc(d.definition)}</p>` : '') +
+    (ex ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--b)"><span class="m">💬 Exemple :</span> <span>${highlightWord(ex, d.mot)}</span></div>` : '') +
+  `</div>`;
+}
+
+function vD() {
+  $('#mn').innerHTML =
+    `${dod()}` +
+    `<div class="card">` +
+      `<div class="row">` +
+        `<input id="di" placeholder="Mot ou expression à définir en français…">` +
+        `<button class="p" data-a="defAi" type="button">Définir (FR)</button>` +
+        `<button data-a="defMulti" type="button" title="Extraire des mots difficiles d'un texte">📄 Extraire</button>` +
+        `<button data-a="manualD" type="button" title="Ajouter sans IA">✍️ Manuel</button>` +
+        `<button data-a="aiDefIdeas" type="button" title="Suggérer du vocabulaire nuancé en français">✨ Nouvelles idées par l'IA</button>` +
       `</div>` +
+      `<p class="m">Définitions, nuances, synonymes et exemples 100 % en français (sans traduction arabe).</p>` +
+      `<p id="dst" class="m"></p><div id="dres"></div>` +
+    `</div>` +
+    `<div class="row">` +
+      `<input id="dq" placeholder="Rechercher (mot, définition, synonyme, thème)…">` +
+      `<select id="dft"><option value="">Tous les thèmes</option>${defTags().map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select>` +
+      `<select id="dfl"><option value="">Tous niveaux</option>${CECR_LEVELS.map(lv => `<option value="${lv}">${lv}</option>`).join('')}<option value="d">⭐ Difficiles</option></select>` +
+      `<button class="sm ${showDefOpts ? 'on' : ''}" data-a="tdopts" type="button">⚙️ Options</button>` +
+    `</div>` +
+    `<div id="dwopts" class="row" ${showDefOpts ? '' : 'hidden'}>` +
+      `<select id="dfsort"><option value="recent">Plus récents</option><option value="az">A → Z</option><option value="due">À réviser</option><option value="hard">Plus d'erreurs</option></select>` +
+      `<select id="dfdens"><option value="cozy" ${defDensity === 'cozy' ? 'selected' : ''}>Vue confortable</option><option value="compact" ${defDensity === 'compact' ? 'selected' : ''}>Vue compacte</option><option value="grid" ${defDensity === 'grid' ? 'selected' : ''}>Grille</option></select>` +
+      `<button class="sm" data-a="tglAllD" type="button">${allDefExpanded ? 'Tout replier' : 'Tout déplier'}</button>` +
+      `<select id="dpk"><option value="list">Liste</option><option value="table">Tableau</option><option value="cards">Flashcards</option></select>` +
+      `<button class="sm" data-a="pd" type="button">🖨️ Imprimer</button>` +
+      `<button class="sm" data-a="mergeDefDups" type="button" title="Fusionner d'éventuels doublons">🔗 Doublons</button>` +
+    `</div>` +
+    `<div id="dlst"></div>`;
+
+  ['dq', 'dft', 'dfl', 'dfsort'].forEach(i => { if ($('#' + i)) $('#' + i).oninput = rDL; });
+  if ($('#dfdens')) {
+    $('#dfdens').onchange = async () => {
+      defDensity = $('#dfdens').value;
+      rDL();
+    };
+  }
+  $('#di').onkeydown = e => { if (e.key === 'Enter') act.defAi(); };
+  rDL();
+}
+
+const fltD = () => {
+  const q = ($('#dq')?.value || '').toLowerCase();
+  const t = $('#dft')?.value;
+  const l = $('#dfl')?.value;
+  const sort = $('#dfsort')?.value || 'recent';
+  const arr = activeDefs().filter(d =>
+    (!q || (d.mot + ' ' + d.definition + ' ' + d.theme + ' ' + d.registre + ' ' + d.astuce + ' ' + A(d.synonymes).join(' ') + ' ' + A(d.exemples).join(' ')).toLowerCase().includes(q)) &&
+    (!t || d.theme === t) &&
+    (!l || (l === 'd' ? d.diff : normCecr(d.niveau) === l))
+  );
+  if (sort === 'az') arr.sort((a, b) => a.mot.localeCompare(b.mot, 'fr'));
+  else if (sort === 'due') arr.sort((a, b) => a.due.localeCompare(b.due));
+  else if (sort === 'hard') arr.sort((a, b) => ((b.ko - b.ok) - (a.ko - a.ok)));
+  return arr;
+};
+
+function defCardHtml(d, idx) {
+  const nk = natKey(d.nature);
+  const nic = natIcon(d.nature);
+  const isDue = d.due <= today();
+  const delay = idx < 15 ? `style="animation-delay:${idx * 22}ms"` : '';
+  return `<details class="card wcard fade-in" data-nat="${nk}" data-id="${d.id}" ${delay}${allDefExpanded ? ' open' : ''}>` +
+    `<summary>` +
+      `<div class="wsum">` +
+        `<div class="wsum-l">` +
+          `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">` +
+            `${isDue ? '<span class="due-dot" title="À réviser aujourd\'hui"></span>' : ''}` +
+            `${nic ? `<span title="${esc(d.nature)}">${nic}</span>` : ''}` +
+            `<b>${esc(d.mot)}</b>` +
+            `${d.diff ? '<span title="Difficile">⭐</span>' : ''}` +
+            `${d.registre ? `<span class="tag box">${esc(d.registre)}</span>` : ''}` +
+          `</div>` +
+          `<div class="wtags">${tg(d)}</div>` +
+        `</div>` +
+        `<div class="wsum-r"><span class="m" style="max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.definition)}</span></div>` +
+      `</div>` +
+    `</summary>` +
+    `${defBody(d, true)}` +
+    `<div class="row" style="margin-top:10px">` +
+      `<button class="ico" data-a="spd" data-i="${d.id}" type="button" title="Écouter">🔊</button>` +
+      `<button class="ico" data-a="copy" data-c="${esc(d.mot + ' : ' + d.definition)}" type="button" title="Copier">📋</button>` +
+      `<button class="ico" data-a="readDefMode" data-i="${d.id}" type="button" title="Mode lecture grand format">👁️</button>` +
+      `<button class="ico" data-a="defMemo" data-i="${d.id}" type="button" title="Ajouter exemple & nuance IA">✨ Nuance</button>` +
+      `<button class="ico" data-a="edd" data-i="${d.id}" type="button" title="Modifier">✏️</button>` +
+      `<button class="ico" data-a="dfd" data-i="${d.id}" type="button" title="Marquer difficile">${d.diff ? '⭐' : '☆'}</button>` +
+      `<button class="ico danger" data-a="dld" data-i="${d.id}" type="button" title="Supprimer">🗑️</button>` +
+    `</div>` +
+  `</details>`;
+}
+
+function bindDefSwipes() {
+  document.querySelectorAll('#dlst .wcard').forEach(card => {
+    let sx = 0, sy = 0;
+    card.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+    }, { passive: true });
+    card.addEventListener('touchend', e => {
+      if (!sx || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      sx = 0;
+      if (Math.abs(dx) > 88 && Math.abs(dy) < 50) {
+        const id = card.dataset.id;
+        if (dx > 0) act.dfd(id);
+        else act.dld(id);
+      }
+    }, { passive: true });
+  });
+}
+
+function rDL() {
+  const lst = $('#dlst');
+  if (!lst) return;
+  lst.className = defDensity === 'compact' ? 'dens-compact' : defDensity === 'grid' ? 'dens-grid' : '';
+  const items = fltD();
+  if (!items.length) {
+    lst.innerHTML = emptySvg('Aucune définition ici', 'Saisissez un mot français ci-dessus pour obtenir sa définition claire, ses synonymes et exemples.');
+    return;
+  }
+  const sort = $('#dfsort')?.value || 'recent';
+  if (sort === 'az') {
+    let lastL = '';
+    lst.innerHTML = items.map((d, idx) => {
+      const ch = (d.mot[0] || '#').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+      const hdr = ch !== lastL ? `<div class="az-hdr">${esc(ch)}</div>` : '';
+      lastL = ch;
+      return hdr + defCardHtml(d, idx);
+    }).join('');
+  } else {
+    lst.innerHTML = items.map((d, idx) => defCardHtml(d, idx)).join('');
+  }
+  bindDefSwipes();
+}
+
+function renderDefinedWord(inputText) {
+  const otherProv = PROVIDERS.find(p => p !== via && S.cfg.keys[p]);
+  const dup = activeDefs().find(x => normAnswerFr(x.mot) === normAnswerFr(curD.mot));
+  const dupHtml = dup ? `<div class="banner" style="margin:8px 0"><span>⚠️ « ${esc(dup.mot)} » existe déjà (sera mis à jour).</span></div>` : '';
+  const retryBtn = otherProv ? `<button data-a="defRetry" data-p="${otherProv}" data-w="${esc(inputText)}" type="button">🔄 Essayer via ${otherProv}</button>` : '';
+  const sugTheme = dup?.theme || curD.theme || '';
+  const sugNiveau = dup ? normCecr(dup.niveau) : normCecr(curD.niveau);
+  const allT = [...new Set([...defTags(), ...tags()])];
+  $('#dres').innerHTML =
+    `<div class="card fade-in" style="background:var(--c2)">` +
+      `${dupHtml}` +
+      `<b>${esc(curD.mot)}</b> ${curD.registre ? `<span class="tag">${esc(curD.registre)}</span>` : ''} <span class="tag lvl-badge">${esc(sugNiveau)}</span>` +
+      `${defBody(curD, false)}` +
+      `<div class="row"><input id="dct" list="dtl" placeholder="Thème suggéré (modifiable)" value="${esc(sugTheme)}"><datalist id="dtl">${allT.map(t => `<option value="${esc(t)}">`).join('')}</datalist><select id="dcn">${CECR_LEVELS.map(n => `<option value="${n}" ${sugNiveau === n ? 'selected' : ''}>${n}</option>`).join('')}</select><button class="p" data-a="svDef" type="button">Enregistrer la définition</button>${retryBtn}</div>` +
     `</div>`;
 }
 
-function rH() {
-  const list = activeStories();
-  if (!$('#hl')) return;
-  $('#hl').innerHTML = list.length ? list.map(st =>
-    `<details class="card" open>` +
-      `<summary><b>${esc(st.title)}</b> <span class="tag">${st.mode === 'dialogue' ? 'Dialogue' : 'Histoire'}</span></summary>` +
-      `${storyCardBody(st)}` +
-      `<div class="row" style="margin-top:10px">` +
-        `<button class="ico" data-a="sph" data-i="${st.id}" type="button" title="Tout écouter (karaoké)">🔊 Tout écouter</button>` +
-        `<button class="ico" data-a="copy" data-c="${esc(st.lines.map(l => `${l.spk ? l.spk + ': ' : ''}${l.fr}\n${l.ar}`).join('\n\n'))}" type="button" title="Copier">📋</button>` +
-        `<button class="ico danger" data-a="dlh" data-i="${st.id}" type="button" title="Supprimer">🗑️</button>` +
-      `</div>` +
-    `</details>`
-  ).join('') : emptySvg('Aucune histoire enregistrée', 'Choisissez quelques mots ci-dessus et générez un dialogue ou une histoire.');
-}
-
-function pickStoryWords() {
-  const src = $('#hsrc')?.value || 'recent';
-  const all = activeWords();
-  if (!all.length) return [];
-  if (src === 'hard') {
-    const h = all.filter(w => w.diff || (Number(w.ko) || 0) > (Number(w.ok) || 0));
-    return (h.length ? h : all).slice(0, 5).map(w => w.mot);
-  }
-  if (src === 'theme') {
-    const th = $('#hth')?.value;
-    const f = th ? all.filter(w => w.theme === th) : all;
-    return shuf(f.length ? f : all).slice(0, 5).map(w => w.mot);
-  }
-  if (src === 'pick') {
-    return [...document.querySelectorAll('.hpchk:checked')].map(c => c.value).slice(0, 8);
-  }
-  return all.slice(0, 5).map(w => w.mot);
-}
-
-act.genH = async (forcedProv = '') => {
-  const picked = pickStoryWords();
-  if (!picked.length) {
-    $('#st_h').textContent = 'Ajoutez ou sélectionnez au moins un mot dans votre lexique.';
+act.defAi = async () => {
+  const w = ($('#di')?.value || '').trim();
+  if (!w) return;
+  if (w.split(/\s+/).length >= 6) {
+    act.defMulti();
     return;
   }
-  const fmt = $('#hfmt')?.value || 'dialogue';
-  const niv = $('#hniv')?.value || 'Simple (A1-A2)';
-  $('#st_h').textContent = '';
-  $('#hr').innerHTML = skelHtml(5);
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    $('#dst').textContent = '📴 Hors-ligne : utilisez « ✍️ Manuel » ou réessayez une fois connecté.';
+    return;
+  }
+  $('#dst').textContent = '⏳ Recherche de la définition…';
+  $('#dres').innerHTML = skelHtml(3);
+  try {
+    const j = await ai(buildDefPrompt(w), DEF_SCHEMA, '', 'def:' + w.toLowerCase());
+    curD = sanitizeAiDef(j, w);
+    $('#dst').textContent = 'via ' + via;
+    renderDefinedWord(w);
+  } catch (e) {
+    $('#dres').innerHTML = '';
+    $('#dst').textContent = '❌ ' + e.message;
+  }
+};
+
+act.defRetry = async (_, el) => {
+  const w = el.dataset.w || $('#di').value.trim();
+  const pr = el.dataset.p;
+  if (!w || !pr) return;
+  $('#dst').textContent = `⏳ Nouvel essai via ${pr}…`;
+  $('#dres').innerHTML = skelHtml(3);
+  try {
+    const j = await ai(buildDefPrompt(w), DEF_SCHEMA, pr, 'def:' + w.toLowerCase());
+    curD = sanitizeAiDef(j, w);
+    $('#dst').textContent = 'via ' + via;
+    renderDefinedWord(w);
+  } catch (e) {
+    $('#dres').innerHTML = '';
+    $('#dst').textContent = '❌ ' + e.message;
+  }
+};
+
+act.defMulti = async () => {
+  const text = ($('#di')?.value || '').trim();
+  if (!text) {
+    $('#dst').textContent = 'Collez un texte ou une phrase dans le champ ci-dessus.';
+    return;
+  }
+  $('#dst').textContent = '⏳ Analyse du texte en cours…';
+  $('#dres').innerHTML = skelHtml(4);
   try {
     const schema = {
       type: 'OBJECT',
       properties: {
-        title: { type: 'STRING' },
-        arTitle: { type: 'STRING' },
-        lines: {
+        mots: {
           type: 'ARRAY',
           items: {
             type: 'OBJECT',
-            properties: { spk: { type: 'STRING' }, fr: { type: 'STRING' }, ar: { type: 'STRING' } },
-            required: ['fr', 'ar']
+            properties: {
+              mot: { type: 'STRING' },
+              nature: { type: 'STRING' },
+              registre: { type: 'STRING' },
+              theme: { type: 'STRING' },
+              niveau: { type: 'STRING' },
+              definition: { type: 'STRING' }
+            },
+            required: ['mot', 'definition']
           }
         }
       },
-      required: ['title', 'arTitle', 'lines']
+      required: ['mots']
     };
-    const prompt = `Écris ${fmt === 'dialogue' ? 'un court dialogue naturel (5 à 7 répliques)' : 'une courte histoire cohérente (4 à 6 phrases)'} de niveau ${niv} en français qui intègre naturellement TOUS ces mots : ${JSON.stringify(picked)}. Traduis chaque phrase en arabe standard SANS tashkeel (aucune voyelle). Réponds UNIQUEMENT en JSON : {"title":"titre en français","arTitle":"titre arabe sans tashkeel","lines":[{"spk":"nom du personnage ou vide si histoire","fr":"phrase française","ar":"traduction arabe sans tashkeel"}]}`;
-    const j = await ai(prompt, schema, forcedProv);
-    curH = normStory({
-      id: uid(),
-      title: String(j.title || 'Mini-histoire'),
-      arTitle: stripTashkeel(j.arTitle || ''),
-      mode: fmt,
-      wordsUsed: picked,
-      lines: A(j.lines).map(l => ({ spk: String(l?.spk || ''), fr: String(l?.fr || ''), ar: stripTashkeel(l?.ar || '') })),
-      updatedAt: nowMs()
-    });
-    renderCurStory('via ' + via);
+    const j = await ai(`Extrais jusqu'à 8 mots ou expressions français utiles ou nuancés de ce texte : ${JSON.stringify(text)}. Donne pour chacun une définition claire 100 % en français (aucun arabe), son registre, un thème court et son niveau CECR. Réponds UNIQUEMENT en JSON : {"mots":[{"mot":"","nature":"","registre":"courant","theme":"","niveau":"B1","definition":""}]}`, schema);
+    defExtractList = A(j.mots).map(x => ({
+      mot: String(x.mot || '').trim(),
+      nature: String(x.nature || ''),
+      registre: String(x.registre || ''),
+      theme: String(x.theme || '').trim(),
+      niveau: normCecr(x.niveau || 'B1'),
+      definition: String(x.definition || '')
+    })).filter(x => x.mot);
+
+    if (!defExtractList.length) {
+      $('#dres').innerHTML = '';
+      $('#dst').textContent = 'Aucun mot détecté.';
+      return;
+    }
+    $('#dst').textContent = `${defExtractList.length} mot(s) extrait(s) via ${via}`;
+    $('#dres').innerHTML =
+      `<div class="card fade-in" style="background:var(--c2)">` +
+        `<b>Sélectionnez les définitions à enregistrer :</b>` +
+        defExtractList.map((m, idx) =>
+          `<label class="extract-item">` +
+            `<span><input type="checkbox" class="dexchk" value="${idx}" checked> <b>${esc(m.mot)}</b> <span class="tag lvl-badge">${esc(m.niveau)}</span>${m.theme ? ` <span class="tag">${esc(m.theme)}</span>` : ''}<br><span class="m">${esc(m.definition)}</span></span>` +
+          `</label>`
+        ).join('') +
+        `<div class="row" style="margin-top:10px">` +
+          `<input id="dmct" list="dtl2" placeholder="Forcer un thème commun (optionnel)"><datalist id="dtl2">${defTags().map(t => `<option value="${esc(t)}">`).join('')}</datalist>` +
+          `<select id="dmcn"><option value="">Niveaux IA</option>${CECR_LEVELS.map(n => `<option value="${n}">Forcer ${n}</option>`).join('')}</select>` +
+          `<button class="p" data-a="svDefMulti" type="button">Enregistrer la sélection</button>` +
+          `<button data-a="defSingle" type="button">Définir comme une seule expression</button>` +
+        `</div>` +
+      `</div>`;
   } catch (e) {
-    $('#hr').innerHTML = '';
-    $('#st_h').textContent = '❌ ' + e.message;
+    $('#dres').innerHTML = '';
+    $('#dst').textContent = '❌ ' + e.message;
   }
 };
 
-act.genHRetry = (_, el) => act.genH(el.dataset.p || '');
+act.defSingle = async () => {
+  const w = ($('#di')?.value || '').trim();
+  if (!w) return;
+  $('#dst').textContent = '⏳ Recherche de la définition…';
+  $('#dres').innerHTML = skelHtml(3);
+  try {
+    const j = await ai(buildDefPrompt(w), DEF_SCHEMA, '', 'def:' + w.toLowerCase());
+    curD = sanitizeAiDef(j, w);
+    $('#dst').textContent = 'via ' + via;
+    renderDefinedWord(w);
+  } catch (e) {
+    $('#dres').innerHTML = '';
+    $('#dst').textContent = '❌ ' + e.message;
+  }
+};
 
-act.svH = async () => {
-  if (!curH) return;
-  curH.updatedAt = nowMs();
-  S.stories.unshift(curH);
+act.svDef = async () => {
+  if (!curD) return;
+  const ts = nowMs();
+  curD.theme = $('#dct').value.trim();
+  curD.niveau = $('#dcn').value;
+  curD.updatedAt = ts;
+  curD.deleted = false;
+  curD.deletedAt = 0;
+  S.defs = S.defs.filter(x => normAnswerFr(x.mot) !== normAnswerFr(curD.mot));
+  S.defs.unshift(curD);
+  ensureVisits();
+  S.visits.unsavedCount++;
   mark(false);
   await save();
   scheduleSync();
-  curH = null;
-  $('#hr').innerHTML = '';
-  toast('Histoire enregistrée ✅');
-  rH();
+  curD = null;
+  toast('Définition enregistrée ✅');
+  renderNav();
+  vD();
   streak();
 };
 
-function clearKaraoke() {
-  clearTimeout(karaokeTimer);
-  document.querySelectorAll('.karaoke').forEach(el => el.classList.remove('karaoke'));
-}
-
-act.stopTts = () => {
-  clearKaraoke();
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
-};
-
-function playStoryLines(st) {
-  if (!st || !('speechSynthesis' in window)) return;
-  act.stopTts();
-  const mode = S?.cfg?.ttsMode || 'both';
-  const queue = [];
-  A(st.lines).forEach((l, idx) => {
-    if ((mode === 'both' || mode === 'fr') && l.fr) queue.push({ idx, txt: l.fr, lang: 'fr-FR' });
-    if ((mode === 'both' || mode === 'ar') && l.ar) queue.push({ idx, txt: l.ar, lang: 'ar-SA' });
+act.svDefMulti = async () => {
+  const idxs = [...document.querySelectorAll('.dexchk:checked')].map(c => Number(c.value));
+  if (!idxs.length) return;
+  const forcedTheme = ($('#dmct')?.value || '').trim();
+  const forcedNiveau = $('#dmcn')?.value || '';
+  const ts = nowMs();
+  idxs.forEach(idx => {
+    const item = defExtractList[idx];
+    if (!item) return;
+    const nd = normDef({
+      id: uid(),
+      mot: item.mot,
+      nature: item.nature,
+      registre: item.registre,
+      definition: item.definition,
+      theme: forcedTheme || item.theme || '',
+      niveau: forcedNiveau || item.niveau || 'B1',
+      updatedAt: ts
+    });
+    S.defs = S.defs.filter(x => normAnswerFr(x.mot) !== normAnswerFr(nd.mot));
+    S.defs.unshift(nd);
+    ensureVisits();
+    S.visits.unsavedCount++;
   });
-  let k = 0;
-  function next() {
-    clearKaraoke();
-    if (k >= queue.length) return;
-    const item = queue[k++];
-    const el = document.querySelector(`[data-st="${CSS.escape(st.id)}"][data-idx="${item.idx}"]`);
-    if (el) {
-      el.classList.add('karaoke');
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-    const u = new SpeechSynthesisUtterance(item.txt);
-    u.lang = item.lang;
-    u.rate = Number(S?.cfg?.ttsRate) || 1;
-    let done = false;
-    const adv = () => { if (done) return; done = true; clearTimeout(karaokeTimer); next(); };
-    u.onend = adv;
-    u.onerror = adv;
-    karaokeTimer = setTimeout(adv, Math.max(2500, item.txt.length * 110));
-    speechSynthesis.speak(u);
-  }
-  next();
-}
-
-act.sphCur = () => playStoryLines(curH);
-act.sph = i => playStoryLines(activeStories().find(x => x.id === i));
-act.sphl = (i, el) => {
-  clearKaraoke();
-  const st = (curH && curH.id === i) ? curH : activeStories().find(x => x.id === i);
-  const line = st?.lines?.[Number(el.dataset.k)];
-  if (line) sayPair(line.fr, line.ar);
+  mark(false);
+  await save();
+  scheduleSync();
+  defExtractList = [];
+  toast(`${idxs.length} définition(s) enregistrée(s) ✅`);
+  renderNav();
+  vD();
+  streak();
 };
 
-act.dlh = async i => {
-  const st = S.stories.find(x => x.id === i);
-  if (!st) return;
-  if (await uiConfirm('Déplacer dans la corbeille ?', `Supprimer « ${st.title} » ?`, true)) {
-    const ts = nowMs();
-    st.deleted = true;
-    st.deletedAt = ts;
-    st.updatedAt = ts;
+act.aiDefIdeas = () => {
+  const estLv = estimateDefLevel();
+  const existingSet = new Set(activeDefs().map(d => normAnswerFr(d.mot)));
+  let ideas = [];
+
+  openCustomModal(
+    `<h3>✨ Nouvelles idées de définitions par l'IA</h3>` +
+    `<p class="m">Mots riches et nuancés 100 % en français, adaptés au niveau <b>${estLv}</b>.</p>` +
+    `<div class="row">` +
+      `<select id="aid_lv">${CECR_LEVELS.map(lv => `<option value="${lv}" ${lv === estLv ? 'selected' : ''}>Niveau ${lv}${lv === estLv ? ' (estimé)' : ''}</option>`).join('')}</select>` +
+      `<input id="aid_th" list="aid_tl" placeholder="Thème libre (optionnel : argumentation, émotions, littérature…)">` +
+      `<datalist id="aid_tl">${defTags().map(t => `<option value="${esc(t)}">`).join('')}</datalist>` +
+      `<button class="p" id="aid_go" type="button">🔄 Nouvelles idées</button>` +
+    `</div>` +
+    `<p id="aid_st" class="m"></p>` +
+    `<div id="aid_list" style="max-height:46vh;overflow:auto"></div>` +
+    `<div class="row" style="justify-content:space-between;margin-top:12px"><button id="aid_close" type="button">Fermer</button><button class="p" id="aid_save" type="button" hidden>✅ Ajouter la sélection</button></div>`,
+    close => {
+      const fetchIdeas = async () => {
+        const targetLv = $('#aid_lv')?.value || estLv;
+        const wantedTheme = ($('#aid_th')?.value || '').trim();
+        const avoidList = [...activeDefs().slice(0, 45).map(d => d.mot), ...ideas.map(i => i.mot)].slice(0, 60);
+        if ($('#aid_st')) $('#aid_st').textContent = '';
+        if ($('#aid_save')) $('#aid_save').hidden = true;
+        if ($('#aid_list')) $('#aid_list').innerHTML = skelHtml(4);
+        try {
+          const schema = {
+            type: 'OBJECT',
+            properties: {
+              mots: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    mot: { type: 'STRING' },
+                    nature: { type: 'STRING' },
+                    registre: { type: 'STRING' },
+                    theme: { type: 'STRING' },
+                    niveau: { type: 'STRING' },
+                    definition: { type: 'STRING' },
+                    synonymes: { type: 'ARRAY', items: { type: 'STRING' } },
+                    exemples: { type: 'ARRAY', items: { type: 'STRING' } }
+                  },
+                  required: ['mot', 'definition']
+                }
+              }
+            },
+            required: ['mots']
+          };
+          const themePrompt = wantedTheme ? `Thème souhaité : ${JSON.stringify(wantedTheme)}.` : `Varie les thèmes (communication, littérature, réflexion, vie sociale…).`;
+          const prompt = `Tu es professeur de français. Propose 8 mots ou expressions françaises utiles et précis de niveau CECR ${targetLv} pour enrichir le vocabulaire (100 % en français, aucun arabe). ${themePrompt} N'utilise AUCUN de ces mots : ${JSON.stringify(avoidList)}. Réponds UNIQUEMENT en JSON : {"mots":[{"mot":"","nature":"","registre":"courant|soutenu","theme":"","niveau":"${targetLv}","definition":"","synonymes":[],"exemples":[""]}]}`;
+          const j = await ai(prompt, schema);
+          ideas = A(j.mots)
+            .map(x => ({
+              mot: String(x?.mot || '').trim(),
+              nature: String(x?.nature || ''),
+              registre: String(x?.registre || ''),
+              theme: String(x?.theme || wantedTheme || '').trim(),
+              niveau: normCecr(x?.niveau || targetLv),
+              definition: String(x?.definition || ''),
+              synonymes: A(x?.synonymes).map(String).filter(Boolean),
+              exemples: A(x?.exemples).map(String).filter(Boolean)
+            }))
+            .filter(x => x.mot && !existingSet.has(normAnswerFr(x.mot)));
+          const box = $('#aid_list');
+          if (!box) return;
+          if (!ideas.length) {
+            box.innerHTML = '<p class="m">Aucune nouvelle idée générée. Essayez un autre thème.</p>';
+            return;
+          }
+          if ($('#aid_st')) $('#aid_st').textContent = `${ideas.length} nouvelle(s) idée(s) via ${via} — cochez celles à ajouter`;
+          box.innerHTML = ideas.map((m, idx) =>
+            `<label class="extract-item">` +
+              `<span><input type="checkbox" class="aidchk" value="${idx}" checked> <b>${esc(m.mot)}</b> <span class="tag lvl-badge">${esc(m.niveau)}</span>${m.theme ? ` <span class="tag">${esc(m.theme)}</span>` : ''}<br><span class="m">${esc(m.definition)}</span></span>` +
+            `</label>`
+          ).join('');
+          if ($('#aid_save')) $('#aid_save').hidden = false;
+        } catch (e) {
+          if ($('#aid_list')) $('#aid_list').innerHTML = '';
+          if ($('#aid_st')) $('#aid_st').textContent = '❌ ' + e.message;
+        }
+      };
+
+      $('#aid_close').onclick = () => close(false);
+      $('#aid_go').onclick = fetchIdeas;
+      $('#aid_th').onkeydown = e => { if (e.key === 'Enter') fetchIdeas(); };
+      $('#aid_save').onclick = async () => {
+        const idxs = [...document.querySelectorAll('.aidchk:checked')].map(c => Number(c.value));
+        if (!idxs.length) { toast('Sélectionnez au moins un mot'); return; }
+        const ts = nowMs();
+        let added = 0;
+        idxs.forEach(idx => {
+          const item = ideas[idx];
+          if (!item || existingSet.has(normAnswerFr(item.mot))) return;
+          existingSet.add(normAnswerFr(item.mot));
+          S.defs.unshift(normDef({ ...item, id: uid(), updatedAt: ts }));
+          ensureVisits(); S.visits.unsavedCount++; added++;
+        });
+        if (added) { mark(false); await save(); scheduleSync(); }
+        close(true);
+        toast(`${added} définition(s) ajoutée(s) ✅`);
+        renderNav();
+        vD();
+        streak();
+      };
+      fetchIdeas();
+    }
+  );
+};
+
+function openDefEditor(existing = null) {
+  const d = existing || normDef({ mot: $('#di')?.value?.trim() || '', niveau: 'B1' });
+  openCustomModal(
+    `<h3>${existing ? 'Modifier la définition' : 'Ajouter une définition manuellement'}</h3>` +
+    `<div class="edit-grid">` +
+      `<div><label>Mot ou expression *</label><input id="ed_mot" value="${esc(d.mot)}"></div>` +
+      `<div><label>Nature</label><input id="ed_nat" value="${esc(d.nature)}" placeholder="nom, verbe, adjectif…"></div>` +
+      `<div><label>Genre</label><input id="ed_gen" value="${esc(d.genre)}" placeholder="masculin / féminin / invariable"></div>` +
+      `<div><label>Registre</label><input id="ed_reg" value="${esc(d.registre)}" placeholder="courant, soutenu, familier…"></div>` +
+      `<div><label>Thème</label><input id="ed_th" list="ed_tl" value="${esc(d.theme)}"><datalist id="ed_tl">${defTags().map(t => `<option value="${esc(t)}">`).join('')}</datalist></div>` +
+      `<div><label>Niveau (CECR)</label><select id="ed_nv">${CECR_LEVELS.map(n => `<option value="${n}" ${normCecr(d.niveau) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></div>` +
+      `<div class="full"><label>Définition en français *</label><textarea id="ed_def">${esc(d.definition)}</textarea></div>` +
+      `<div class="full"><label>Autres sens (1 par ligne, optionnel)</label><textarea id="ed_sens">${esc(A(d.sensSecondaires).join('\n'))}</textarea></div>` +
+      `<div class="full"><label>Exemples en français (1 par ligne)</label><textarea id="ed_ex">${esc(A(d.exemples).join('\n'))}</textarea></div>` +
+      `<div><label>Synonymes (virgules)</label><input id="ed_syn" value="${esc(A(d.synonymes).join(', '))}"></div>` +
+      `<div><label>Antonymes (virgules)</label><input id="ed_ant" value="${esc(A(d.antonymes).join(', '))}"></div>` +
+      `<div class="full"><label>Astuce / nuance d'emploi</label><input id="ed_ast" value="${esc(d.astuce)}"></div>` +
+    `</div>` +
+    `<p id="ed_err" style="color:var(--ko);margin:8px 0 0"></p>` +
+    `<div class="row" style="justify-content:flex-end;margin-top:14px"><button id="ed_cancel" type="button">Annuler</button><button class="p" id="ed_save" type="button">Enregistrer</button></div>`,
+    close => {
+      $('#ed_cancel').onclick = () => close(false);
+      $('#ed_save').onclick = async () => {
+        const mot = $('#ed_mot').value.trim();
+        const definition = $('#ed_def').value.trim();
+        if (!mot || !definition) { $('#ed_err').textContent = 'Le mot et sa définition sont requis.'; return; }
+        const splitLines = v => v.split('\n').map(x => x.trim()).filter(Boolean);
+        const splitComma = v => v.split(',').map(x => x.trim()).filter(Boolean);
+        const updated = normDef({
+          ...d,
+          mot,
+          nature: $('#ed_nat').value.trim(),
+          genre: $('#ed_gen').value.trim(),
+          registre: $('#ed_reg').value.trim(),
+          theme: $('#ed_th').value.trim(),
+          niveau: normCecr($('#ed_nv').value),
+          definition,
+          sensSecondaires: splitLines($('#ed_sens').value),
+          exemples: splitLines($('#ed_ex').value),
+          synonymes: splitComma($('#ed_syn').value),
+          antonymes: splitComma($('#ed_ant').value),
+          astuce: $('#ed_ast').value.trim(),
+          updatedAt: nowMs(),
+          deleted: false,
+          deletedAt: 0
+        });
+        if (existing) {
+          const idx = S.defs.findIndex(x => x.id === existing.id);
+          if (idx !== -1) S.defs[idx] = updated;
+        } else {
+          S.defs = S.defs.filter(x => normAnswerFr(x.mot) !== normAnswerFr(updated.mot));
+          S.defs.unshift(updated);
+          ensureVisits();
+          S.visits.unsavedCount++;
+          mark(false);
+        }
+        await save();
+        scheduleSync();
+        close(true);
+        toast('Définition enregistrée ✅');
+        renderNav();
+        vD();
+        streak();
+      };
+      $('#ed_mot').focus();
+    }
+  );
+}
+
+act.manualD = () => openDefEditor(null);
+act.edd = i => {
+  const d = S.defs.find(x => x.id === i);
+  if (d) openDefEditor(d);
+};
+
+act.spd = i => {
+  const d = activeDefs().find(x => x.id === i);
+  if (d) sayPair(d.mot, '', 'fr');
+};
+
+act.spde = (i, el) => {
+  const d = activeDefs().find(x => x.id === i);
+  const ex = d?.exemples?.[Number(el.dataset.k)];
+  if (ex) sayPair(ex, '', 'fr');
+};
+
+act.defMemo = async i => {
+  const d = S.defs.find(x => x.id === i);
+  if (!d) return;
+  toast('Génération d\'une nuance IA…');
+  try {
+    const j = await ai(`Pour le mot français "${d.mot}" (${d.definition}), donne 1 courte nuance d'usage ou astuce mémorable + 1 nouvel exemple naturel 100 % en français. Réponds UNIQUEMENT en JSON : {"astuce":"...","exemple":"..."}`, null, '', 'defmemo:' + d.mot.toLowerCase());
+    const tip = String(j.astuce || '').trim();
+    if (tip) d.astuce = d.astuce ? (d.astuce + ' · ' + tip) : tip;
+    const ex = String(j.exemple || '').trim();
+    if (ex && !d.exemples.includes(ex)) d.exemples = [...A(d.exemples), ex];
+    d.updatedAt = nowMs();
     await save();
     scheduleSync();
-    toast('Histoire mise à la corbeille');
-    vH();
+    rDL();
+    toast('Nuance ajoutée ✨');
+  } catch (e) {
+    await uiAlert('Nuance IA', 'Erreur : ' + e.message);
   }
+};
+
+act.dfd = async i => {
+  const d = S.defs.find(x => x.id === i);
+  if (!d) return;
+  d.diff = !d.diff;
+  d.updatedAt = nowMs();
+  buzz(14);
+  await save();
+  scheduleSync();
+  toast(d.diff ? 'Marqué difficile ⭐' : 'Retiré des difficiles');
+  rDL();
+};
+
+act.dld = async i => {
+  const d = S.defs.find(x => x.id === i);
+  if (!d) return;
+  if (await uiConfirm('Supprimer la définition ?', `Voulez-vous supprimer « ${d.mot} » ?`, true)) {
+    const ts = nowMs();
+    d.deleted = true;
+    d.deletedAt = ts;
+    d.updatedAt = ts;
+    await save();
+    scheduleSync();
+    toast('Définition supprimée (récupérable dans Réglages → Corbeille)');
+    rDL();
+    renderNav();
+  }
+};
+
+act.mergeDefDups = async () => {
+  const groups = new Map();
+  activeDefs().forEach(d => {
+    const k = normAnswerFr(d.mot);
+    if (!k) return;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(d);
+  });
+  const dups = [...groups.values()].filter(g => g.length > 1);
+  if (!dups.length) {
+    await uiAlert('Doublons', 'Aucun doublon détecté dans vos définitions.');
+    return;
+  }
+  const preview = dups.slice(0, 6).map(g => g.map(x => x.mot).join(' / ')).join('\n');
+  if (!(await uiConfirm('Fusionner les doublons ?', `${dups.length} groupe(s) trouvé(s) :\n${preview}`, false))) return;
+  const ts = nowMs();
+  dups.forEach(g => {
+    g.sort((a, b) => (b.ok + b.ko) - (a.ok + a.ko) || b.updatedAt - a.updatedAt);
+    const keep = g[0];
+    g.slice(1).forEach(other => {
+      keep.ok += other.ok;
+      keep.ko += other.ko;
+      keep.history = mergeHistory(keep.history, other.history);
+      if (!keep.astuce && other.astuce) keep.astuce = other.astuce;
+      keep.exemples = [...new Set([...keep.exemples, ...A(other.exemples)])].slice(0, 6);
+      keep.synonymes = [...new Set([...keep.synonymes, ...A(other.synonymes)])].slice(0, 8);
+      other.deleted = true; other.deletedAt = ts; other.updatedAt = ts;
+    });
+    keep.updatedAt = ts;
+  });
+  await save();
+  scheduleSync();
+  toast(`${dups.length} doublon(s) fusionné(s) ✅`);
+  rDL();
+};
+
+act.tdopts = (_, btn) => {
+  showDefOpts = !showDefOpts;
+  $('#dwopts').hidden = !showDefOpts;
+  btn.classList.toggle('on', showDefOpts);
+};
+
+act.tglAllD = (_, btn) => {
+  allDefExpanded = !allDefExpanded;
+  if (btn) btn.textContent = allDefExpanded ? 'Tout replier' : 'Tout déplier';
+  rDL();
+};
+
+act.nextDod = () => {
+  dodOffset++;
+  const box = $('#dodBox');
+  if (box) box.outerHTML = dod();
+};
+
+act.dffam = (_, el) => {
+  const term = (el.dataset.w || '').trim();
+  if (!term) return;
+  const hit = activeDefs().find(d => normAnswerFr(d.mot) === normAnswerFr(term));
+  if (hit) {
+    act.peekD(hit.id);
+    return;
+  }
+  if ($('#di')) {
+    $('#di').value = term;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (navigator.onLine !== false && (S.cfg?.keys?.gemini || S.cfg?.keys?.groq)) act.defAi();
+    else toast(`« ${term} » prêt à définir`);
+  }
+};
+
+act.readDefMode = i => {
+  const d = activeDefs().find(x => x.id === i);
+  if (!d) return;
+  openCustomModal(
+    `<div style="text-align:center;padding:8px 0">` +
+      `<div class="m">${esc([d.nature, d.genre, d.registre, d.theme].filter(Boolean).join(' · '))}</div>` +
+      `<h1 style="font-size:2em;margin:10px 0 8px">${esc(d.mot)}</h1>` +
+      `<p style="font-size:1.12em;line-height:1.65;margin:10px 0">${esc(d.definition)}</p>` +
+      `${A(d.exemples)[0] ? `<p class="m" style="margin:10px 0">« ${esc(d.exemples[0])} »</p>` : ''}` +
+      `<div class="row" style="justify-content:center;margin-top:16px"><button class="p" id="rmd_sp" type="button">🔊 Écouter</button><button id="rmd_ok" type="button">Fermer</button></div>` +
+    `</div>`,
+    close => {
+      $('#rmd_sp').onclick = () => sayPair(d.mot + '. ' + d.definition, '', 'fr');
+      $('#rmd_ok').onclick = () => close(true);
+    }
+  );
+};
+
+act.pd = () => {
+  const L = fltD(), k = $('#dpk').value;
+  let h = '';
+  if (k === 'list') h = '<div class="pr-cols">' + L.map(d => `<div class="pr-item"><b>${esc(d.mot)}</b> <i>${esc(d.nature)}</i><br><small>${esc(d.definition)}</small></div>`).join('') + '</div>';
+  if (k === 'table') h = '<table><tr><th>Mot</th><th>Nature</th><th>Registre</th><th>Définition</th></tr>' + L.map(d => `<tr><td>${esc(d.mot)}</td><td>${esc(d.nature)}</td><td>${esc(d.registre)}</td><td>${esc(d.definition)}</td></tr>`).join('') + '</table>';
+  if (k === 'cards') h = '<div class="pc">' + L.map(d => `<div><b>${esc(d.mot)}</b><hr>${esc(d.definition)}</div>`).join('') + '</div>';
+  $('#print').innerHTML = `<div class="pr-hdr"><strong>Mes Mots — Définitions (${L.length})</strong><span>${new Date().toLocaleDateString('fr-FR')}</span></div>` + h;
+  print();
 };
 
 /* ---- Carnet de règles de français (100 % français + confirmation + mini-quiz) ---- */
@@ -4763,10 +5653,13 @@ function svgRadar(axes) {
 function vR() {
   ensureVisits();
   const words = activeWords();
+  const defs = activeDefs();
   const n = words.length;
-  const ok = words.reduce((a, w) => a + (Number(w.ok) || 0), 0);
-  const ko = words.reduce((a, w) => a + (Number(w.ko) || 0), 0);
+  const ok = words.reduce((a, w) => a + (Number(w.ok) || 0), 0) + defs.reduce((a, d) => a + (Number(d.ok) || 0), 0);
+  const ko = words.reduce((a, w) => a + (Number(w.ko) || 0), 0) + defs.reduce((a, d) => a + (Number(d.ko) || 0), 0);
   const dueToday = words.filter(w => w.due <= today()).length;
+  const dueDefsToday = defs.filter(d => d.due <= today()).length;
+  const totalDueToday = dueToday + dueDefsToday;
 
   const box1 = words.filter(w => (w.box || 1) === 1).length;
   const box23 = words.filter(w => w.box === 2 || w.box === 3).length;
@@ -4876,9 +5769,10 @@ function vR() {
   const accPct = (ok + ko) ? (ok / (ok + ko)) : 0;
   const radarAxes = [
     { lbl: 'Mots', v: Math.min(1, n / 100) },
+    { lbl: 'Défs', v: Math.min(1, defs.length / 30) },
     { lbl: 'Verbes', v: Math.min(1, activeVerbs().length / 20) },
     { lbl: 'Règles', v: Math.min(1, activeNotes().length / 15) },
-    { lbl: 'Histoires', v: Math.min(1, activeStories().length / 10) },
+    { lbl: 'Lectures', v: Math.min(1, activeReadings().length / 10) },
     { lbl: 'Réussite', v: accPct }
   ];
   const curStreak = streak();
@@ -4887,17 +5781,19 @@ function vR() {
     { ico: '🌱', lbl: '1er mot', ok: n >= 1 },
     { ico: '📚', lbl: '25 mots', ok: n >= 25 },
     { ico: '🏆', lbl: '100 mots', ok: n >= 100 },
+    { ico: '📖', lbl: '10 définitions', ok: defs.length >= 10 },
     { ico: '🔥', lbl: 'Série 7j', ok: curStreak >= 7 || totalActiveDays >= 7 },
     { ico: '💎', lbl: '30 jours actifs', ok: curStreak >= 30 || totalActiveDays >= 30 },
     { ico: '⚡', lbl: '10 verbes', ok: activeVerbs().length >= 10 },
-    { ico: '📖', lbl: '5 histoires', ok: activeStories().length >= 5 },
+    { ico: '☀️', lbl: '3 lectures', ok: activeReadings().length >= 3 },
     { ico: '📒', lbl: '5 règles', ok: activeNotes().length >= 5 },
     { ico: '🎯', lbl: '50 maîtrisés', ok: box45 >= 50 }
   ];
+  const allThemes = [...new Set([...tags(), ...defTags()])];
 
   $('#mn').innerHTML =
     `<div class="card hero-rev">` +
-      `<div class="row" style="justify-content:space-between;margin-top:0"><b>🎯 Session de révision</b><span class="tag acc">${dueToday} mot(s) dû(s) aujourd'hui</span></div>` +
+      `<div class="row" style="justify-content:space-between;margin-top:0"><b>🎯 Session de révision</b><span class="tag acc">${totalDueToday} dû(s) (${dueToday} mot(s) · ${dueDefsToday} déf.)</span></div>` +
       `<div class="row" style="margin:8px 0">` +
         `<button class="p" data-a="dailyMix" type="button">⚡ Ma séance du jour (mix)</button>` +
         `<button data-a="openWrite" type="button">✍️ Corriger une phrase (IA)</button>` +
@@ -4905,11 +5801,13 @@ function vR() {
       `</div>` +
       `<div class="row">` +
         `<select id="rm">` +
-          `<option value="f">Flashcards (répétition espacée)</option>` +
-          `<option value="q">QCM</option>` +
-          `<option value="s">Saisie</option>` +
-          `<option value="a">Association</option>` +
+          `<option value="f">Flashcards Mots (répétition espacée)</option>` +
+          `<option value="q">QCM Mots</option>` +
+          `<option value="s">Saisie Mots</option>` +
+          `<option value="a">Association Mots</option>` +
           `<option value="cl">Phrase à trous</option>` +
+          `<option value="df">Flashcards Définitions (FR→FR)</option>` +
+          `<option value="dq">QCM Définitions (FR→FR)</option>` +
           `<option value="c">Quiz Conjugaison</option>` +
         `</select>` +
         `<select id="rdir">` +
@@ -4917,7 +5815,7 @@ function vR() {
           `<option value="ar-fr" ${S.cfg.revDir === 'ar-fr' ? 'selected' : ''}>AR → FR</option>` +
           `<option value="audio-fr" ${S.cfg.revDir === 'audio-fr' ? 'selected' : ''}>🔊 Audio → FR</option>` +
         `</select>` +
-        `<select id="rt"><option value="">Tous les thèmes</option>${tags().map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select>` +
+        `<select id="rt"><option value="">Tous les thèmes</option>${allThemes.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select>` +
         `<label class="chk"><input type="checkbox" id="rd"> ⭐ Difficiles</label>` +
         `<button data-a="rs" type="button">▶ Démarrer ce mode</button>` +
       `</div>` +
@@ -5011,22 +5909,27 @@ const addD = n => {
 /* ---- Séance du jour (mix 1 clic) ---- */
 act.dailyMix = () => {
   const words = activeWords();
+  const defs = activeDefs();
   const verbs = activeVerbs();
   const due = words.filter(w => w.due <= today()).sort((a, b) => (a.box - b.box) || ((b.ko - b.ok) - (a.ko - a.ok)));
   const pool = due.length ? due : shuf(words);
-  const wPick = pool.slice(0, 8);
+  const wPick = pool.slice(0, 6);
   const items = wPick.map((w, idx) => ({
     type: 'word',
     sub: (words.length >= 4 && idx % 2 === 1) ? 'q' : 'f',
     w
   }));
+  const dueDefs = defs.filter(d => d.due <= today()).sort((a, b) => (a.box - b.box) || ((b.ko - b.ok) - (a.ko - a.ok)));
+  const dPick = (dueDefs.length ? dueDefs : shuf(defs)).slice(0, 3);
+  dPick.forEach(d => items.push({ type: 'def', sub: 'df', d }));
+
   const vForms = [];
   verbs.forEach(v => Object.entries(v.temps || {}).forEach(([tempsName, forms]) => {
     A(forms).forEach(f => { const c = String(f || '').trim(); if (c) vForms.push({ type: 'conj', verbe: v.verbe, ar: v.ar, temps: tempsName, full: c }); });
   }));
   if (vForms.length) items.push(...shuf(vForms).slice(0, 3));
   if (!items.length) {
-    $('#rv').innerHTML = '<div class="card"><p class="m">Ajoutez d\'abord des mots ou des verbes pour lancer votre séance du jour.</p></div>';
+    $('#rv').innerHTML = '<div class="card"><p class="m">Ajoutez d\'abord des mots, définitions ou verbes pour lancer votre séance du jour.</p></div>';
     return;
   }
   quiz = { m: 'mix', dir: S.cfg.revDir || 'fr-ar', items: shuf(items), wrong: [], i: 0, sc: 0, n: 0, matched: 0, startedAt: nowMs(), sessStart: nowMs() };
@@ -5042,6 +5945,10 @@ function nqMix() {
   }
   if (it.type === 'conj') {
     nqConj(it);
+    return;
+  }
+  if (it.type === 'def') {
+    nqDef(it.d, it.sub);
     return;
   }
   nq(it.w, it.sub);
@@ -5217,6 +6124,28 @@ act.rs = async () => {
     return;
   }
 
+  if (m === 'df' || m === 'dq') {
+    const DP = activeDefs().filter(x => (!t || x.theme === t) && (!d || x.diff));
+    if (!DP.length) {
+      R.innerHTML = '<div class="card"><p class="m">Aucune définition dans cette sélection. Ajoutez d\'abord des mots dans 📖 Définitions.</p></div>';
+      return;
+    }
+    if (m === 'dq' && DP.length < 4) {
+      R.innerHTML = '<div class="card"><p class="m">Le QCM Définitions demande au moins 4 définitions dans cette sélection.</p></div>';
+      return;
+    }
+    const itD = m === 'df'
+      ? DP.filter(x => x.due <= today()).sort((a, b) => (a.box - b.box) || ((b.ko - b.ok) - (a.ko - a.ok))).slice(0, 10)
+      : shuf(DP).slice(0, 10);
+    if (!itD.length) {
+      R.innerHTML = '<div class="card"><p class="m">Aucune définition due aujourd\'hui 🎉 Revenez demain ou lancez le QCM Définitions.</p></div>';
+      return;
+    }
+    quiz = { m, dir: 'fr-fr', items: itD, wrong: [], i: 0, sc: 0, n: 0, matched: 0, startedAt: nowMs(), sessStart: nowMs() };
+    nqDef();
+    return;
+  }
+
   const P = activeWords().filter(w => (!t || w.theme === t) && (!d || w.diff));
 
   if (m === 'cl') {
@@ -5314,10 +6243,11 @@ function quizFinishHtml(z) {
 act.revErr = () => {
   if (!quiz?.wrong?.length) return;
   const wrong = [...quiz.wrong];
-  const m = quiz.m === 'mix' ? 'mix' : quiz.m === 'c' ? 'c' : quiz.m === 'cl' ? 'cl' : 'f';
-  const items = m === 'mix' ? wrong.map(e => e.type ? e : { type: 'word', sub: 'f', w: e }) : wrong;
+  const m = quiz.m === 'mix' ? 'mix' : quiz.m === 'c' ? 'c' : quiz.m === 'cl' ? 'cl' : (quiz.m === 'df' || quiz.m === 'dq') ? 'df' : 'f';
+  const items = m === 'mix' ? wrong.map(e => e.type ? e : ('definition' in e ? { type: 'def', sub: 'df', d: e } : { type: 'word', sub: 'f', w: e })) : wrong;
   quiz = { m, dir: quiz.dir || 'fr-ar', items, wrong: [], i: 0, sc: 0, n: 0, matched: 0, startedAt: nowMs(), sessStart: nowMs() };
   if (m === 'mix') nqMix();
+  else if (m === 'df' || m === 'dq') nqDef();
   else if (m === 'c') nqConj();
   else if (m === 'cl') nqCloze();
   else nq();
@@ -5325,7 +6255,39 @@ act.revErr = () => {
 
 function currentWordItem() {
   const it = quiz?.items?.[quiz.i];
-  return it && it.type === 'word' ? it.w : it;
+  return it && (it.type === 'word' || it.type === 'def') ? (it.w || it.d) : it;
+}
+
+function nqDef(forcedDef = null, forcedMode = '') {
+  const z = quiz, d = forcedDef || currentWordItem(), R = $('#rv');
+  if (!d) {
+    R.innerHTML = quizFinishHtml(z);
+    streak();
+    return;
+  }
+  const mode = forcedMode || z.m;
+  const pct = Math.round(((z.i + 1) / z.items.length) * 100);
+  const h = `<div class="card fade-in"><div class="row" style="justify-content:space-between;margin-top:0"><span class="m">${z.i + 1} / ${z.items.length}</span><span class="tag acc">FR → FR</span></div><div class="pbar"><div style="width:${pct}%"></div></div>`;
+  const nx = '<div class="row"><button class="p" id="nx" data-a="nx" type="button" hidden>Suivant (Entrée)</button></div></div>';
+  const promptHtml = `<h2>${esc(d.mot)} <button class="ico" data-a="spd" data-i="${esc(d.id)}" type="button" title="Écouter (R)">🔊</button></h2>`;
+
+  if (mode === 'df') {
+    const ex = A(d.exemples)[0] || '';
+    R.innerHTML = h + promptHtml +
+      `<div id="bk" class="fade-in" hidden>` +
+        `<p><b>Définition :</b> ${esc(d.definition)}</p>` +
+        `${ex ? `<p class="m">• ${highlightWord(ex, d.mot)}</p>` : ''}` +
+        `${A(d.synonymes).length ? `<p class="m">Synonymes : ${A(d.synonymes).map(esc).join(', ')}</p>` : ''}` +
+      `</div>` +
+      `<div class="row"><button data-a="rv1" id="b1" type="button">Voir la définition (Espace)</button><span id="bt" hidden><button class="p" data-a="gr" data-i="1" type="button">✅ Je savais (2)</button> <button data-a="gr" data-i="0" type="button">🔁 À revoir (1)</button></span></div></div>`;
+  }
+
+  if (mode === 'dq') {
+    const others = activeDefs().filter(x => x.id !== d.id);
+    z.opts = shuf([d, ...shuf(others).slice(0, 3)]);
+    R.innerHTML = h + promptHtml +
+      `<div style="display:grid;gap:8px">${z.opts.map((o, k) => `<button data-a="ch" data-i="${k}" type="button" style="text-align:left"><span class="m" style="font-size:.78em;margin-right:6px">[${k + 1}]</span>${esc(o.definition)}</button>`).join('')}</div>` + nx;
+  }
 }
 
 function nq(forcedWord = null, forcedMode = '') {
@@ -5387,11 +6349,13 @@ act.gr = async i => {
   if (w) await grade(w, i === '1');
   quiz.i++;
   if (quiz.m === 'mix') nqMix();
+  else if (quiz.m === 'df' || quiz.m === 'dq') nqDef();
   else nq();
 };
 act.nx = () => {
   quiz.i++;
   if (quiz.m === 'mix') nqMix();
+  else if (quiz.m === 'df' || quiz.m === 'dq') nqDef();
   else if (quiz.m === 'c') nqConj();
   else if (quiz.m === 'cl') nqCloze();
   else nq();
@@ -5575,9 +6539,10 @@ act.vlc = async () => {
 function trashCount() {
   if (!S) return 0;
   return A(S.words).filter(x => x.deleted).length +
+    A(S.defs).filter(x => x.deleted).length +
     A(S.verbs).filter(x => x.deleted).length +
     A(S.books).filter(x => x.deleted).length +
-    A(S.stories).filter(x => x.deleted).length +
+    A(S.readings).filter(x => x.deleted).length +
     A(S.notes).filter(x => x.deleted).length;
 }
 
@@ -5696,9 +6661,10 @@ act.testVoices = () => {
 act.openTrash = () => {
   const buckets = [
     ['word', 'Mot', A(S.words).filter(x => x.deleted), x => x.mot],
+    ['def', 'Définition', A(S.defs).filter(x => x.deleted), x => x.mot],
     ['verb', 'Verbe', A(S.verbs).filter(x => x.deleted), x => x.verbe],
     ['book', 'Livre', A(S.books).filter(x => x.deleted), x => x.title],
-    ['story', 'Histoire', A(S.stories).filter(x => x.deleted), x => x.title],
+    ['reading', 'Lecture', A(S.readings).filter(x => x.deleted), x => x.title],
     ['note', 'Règle', A(S.notes).filter(x => x.deleted), x => x.title]
   ];
   const rows = buckets.flatMap(([tp, lbl, list, labelFn]) =>
@@ -5718,7 +6684,7 @@ act.openTrash = () => {
 };
 
 function trashBucket(tp) {
-  return tp === 'word' ? S.words : tp === 'verb' ? S.verbs : tp === 'book' ? S.books : tp === 'story' ? S.stories : S.notes;
+  return tp === 'word' ? S.words : tp === 'def' ? S.defs : tp === 'verb' ? S.verbs : tp === 'book' ? S.books : tp === 'reading' ? S.readings : S.notes;
 }
 
 act.trRest = async (i, el) => {
@@ -5740,9 +6706,10 @@ act.trRest = async (i, el) => {
 act.trPurge = async (i, el) => {
   const tp = el.dataset.t;
   if (tp === 'word') S.words = S.words.filter(x => x.id !== i);
+  else if (tp === 'def') S.defs = S.defs.filter(x => x.id !== i);
   else if (tp === 'verb') S.verbs = S.verbs.filter(x => x.id !== i);
   else if (tp === 'book') S.books = S.books.filter(x => x.id !== i);
-  else if (tp === 'story') S.stories = S.stories.filter(x => x.id !== i);
+  else if (tp === 'reading') S.readings = S.readings.filter(x => x.id !== i);
   else S.notes = S.notes.filter(x => x.id !== i);
   await save();
   scheduleSync();
@@ -5754,9 +6721,10 @@ act.trPurge = async (i, el) => {
 
 act.trPurgeAll = async () => {
   S.words = S.words.filter(x => !x.deleted);
+  S.defs = S.defs.filter(x => !x.deleted);
   S.verbs = S.verbs.filter(x => !x.deleted);
   S.books = S.books.filter(x => !x.deleted);
-  S.stories = S.stories.filter(x => !x.deleted);
+  S.readings = S.readings.filter(x => !x.deleted);
   S.notes = S.notes.filter(x => !x.deleted);
   await save();
   scheduleSync();
@@ -5833,7 +6801,7 @@ act.ej = async () => {
   S.visits.unsavedCount = 0;
   S.visits.lastExportAt = today();
   await save();
-  dl('mes-mots.json', JSON.stringify({ words: activeWords(), verbs: activeVerbs(), books: activeBooks(), stories: activeStories(), notes: activeNotes(), queue: S.queue, days: S.days, visits: S.visits }), 'application/json');
+  dl('mes-mots.json', JSON.stringify({ words: activeWords(), defs: activeDefs(), verbs: activeVerbs(), books: activeBooks(), readings: activeReadings(), notes: activeNotes(), queue: S.queue, days: S.days, visits: S.visits }), 'application/json');
   if ($('#st_data')) $('#st_data').textContent = '✅ Export JSON prêt';
   const b = $('.banner'); if (b) b.remove();
 };
