@@ -291,6 +291,15 @@ header{
   flex:0 0 auto;
   box-shadow:0 6px 14px -6px color-mix(in srgb,var(--p) 60%,transparent)
 }
+.logo-wide{
+  height:35px;
+  width:auto;
+  max-width:146px;
+  display:block;
+  border-radius:10px;
+  flex:0 0 auto;
+  filter:drop-shadow(0 5px 12px color-mix(in srgb,var(--p) 42%,transparent))
+}
 .logo-lg{width:54px;height:54px;border-radius:15px}
 nav{display:flex;gap:5px;flex:1;justify-content:center;flex-wrap:wrap}
 .hactions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -424,6 +433,69 @@ details.card[open] summary{
 .wsum-l{display:flex;flex-direction:column;gap:4px;min-width:0}
 .wsum-r{display:flex;align-items:center;gap:8px;justify-content:flex-end;text-align:right}
 .wtags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dcard{
+  border-top:3px solid color-mix(in srgb,var(--p) 70%,var(--b));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--ps) 22%,var(--c)),var(--c) 56px);
+  transition:transform .18s ease,opacity .18s ease
+}
+.dcard-head{display:flex;flex-direction:column;gap:6px;width:100%}
+.dcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dcard-prev{
+  font-size:.93em;
+  line-height:1.45;
+  color:var(--m);
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden
+}
+.dcard[open] .dcard-prev{display:none}
+.dsec-lead{
+  margin:6px 0 10px;
+  padding:10px 13px;
+  border-radius:11px;
+  background:var(--c2);
+  border:1px solid var(--b);
+  font-size:1.01em;
+  line-height:1.55
+}
+.dsec-box{
+  margin:8px 0;
+  padding:10px 13px;
+  border-radius:11px;
+  border:1px solid color-mix(in srgb,var(--p) 26%,var(--b));
+  background:color-mix(in srgb,var(--ps) 36%,var(--c2));
+  line-height:1.56
+}
+.dsec-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin:8px 0
+}
+.dsec-mini{
+  padding:9px 12px;
+  border-radius:11px;
+  background:var(--c2);
+  border:1px solid var(--b);
+  font-size:.91em;
+  line-height:1.5
+}
+.dsec-mini.warn{
+  border-color:color-mix(in srgb,var(--acc) 40%,var(--b));
+  background:color-mix(in srgb,var(--accs) 48%,var(--c2))
+}
+.dsec-lbl{
+  display:block;
+  font-size:.76em;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--p);
+  margin-bottom:3px
+}
+.dsec-mini.warn .dsec-lbl{color:var(--acc)}
+@media(max-width:640px){.dsec-grid{grid-template-columns:1fr}}
 .due-dot{
   width:8px;height:8px;border-radius:999px;background:#f97316;display:inline-block;flex:0 0 auto;
   box-shadow:0 0 0 3px rgba(249,115,22,.22);animation:pulseDot 2s infinite
@@ -681,6 +753,7 @@ h2,h3,h4{margin:.35em 0;letter-spacing:-.015em}
   header{padding:8px 10px;gap:6px;flex-wrap:nowrap}
   .brand{gap:7px;font-size:.96em;white-space:nowrap;flex-shrink:0;padding-right:0}
   .brand .logo-svg{width:28px;height:28px;border-radius:8px}
+  .brand .logo-wide{height:30px;max-width:128px;border-radius:9px}
   .brand span{display:inline}
   .hactions{flex-wrap:nowrap;gap:4px;margin-left:auto;overflow:visible}
   .hactions button.sm,.hactions .badge{padding:5px 8px;font-size:.82em;white-space:nowrap}
@@ -736,6 +809,24 @@ h2,h3,h4{margin:.35em 0;letter-spacing:-.015em}
     <path d="M23.5 20.5c1.6 1.2 3.4 1.2 4.5-.5" fill="none" stroke="#99f6e4" stroke-width="1.9" stroke-linecap="round"/>
     <circle cx="26.5" cy="15.8" r="2.1" fill="#fbbf24"/>
   </symbol>
+  <symbol id="mm-logo-wide" viewBox="0 0 154 38">
+    <defs>
+      <linearGradient id="mm-gw" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0e9487"/>
+        <stop offset="100%" stop-color="#064e47"/>
+      </linearGradient>
+    </defs>
+    <rect width="154" height="38" rx="11" fill="url(#mm-gw)"/>
+    <rect x="0.75" y="0.75" width="152.5" height="36.5" rx="10.25" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2"/>
+    <path d="M21 12.2v14.8" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".88"/>
+    <path d="M21 12.2c-3.1-1.9-6.6-1.9-9.3-.4v13.7c2.7-1.3 6.2-1.3 9.3.7 3.1-2 6.6-2 9.3-.7V11.8c-2.7-1.5-6.2-1.5-9.3.4z" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M14.7 16.5h3.6M14.7 20.1h3.1" stroke="#99f6e4" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M24.1 19.2c1.4 1.1 3 1.1 4-.4" fill="none" stroke="#99f6e4" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="26.8" cy="15" r="1.9" fill="#fbbf24"/>
+    <line x1="38.5" y1="8.5" x2="38.5" y2="29.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.2" stroke-linecap="round"/>
+    <text x="47" y="25" fill="#ffffff" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="18.5" font-weight="800" letter-spacing="-0.4">Mes Mots</text>
+    <circle cx="141.5" cy="24.2" r="2.1" fill="#fbbf24"/>
+  </symbol>
 </svg>
 
 <svg class="zellige-bg" aria-hidden="true">
@@ -775,9 +866,8 @@ h2,h3,h4{margin:.35em 0;letter-spacing:-.015em}
 </div>
 
 <header id="hd" hidden>
-  <span class="brand">
-    <svg class="logo-svg" aria-hidden="true"><use href="#mm-logo"/></svg>
-    <span>Mes Mots</span>
+  <span class="brand" aria-label="Mes Mots">
+    <svg class="logo-wide" aria-hidden="true"><use href="#mm-logo-wide"/></svg>
   </span>
   <nav id="nav"></nav>
   <div class="hactions">
@@ -843,7 +933,7 @@ let S, K, SALT, PIN_VAL = '', cur, curD, curV, quiz, fails = 0, via = '', idle, 
 let lastInteractionMs = nowMs(), timerPaused = false, unsavedTimerSecs = 0;
 let syncInFlight = false, syncPending = false, syncTimer = null, toastTimer = null;
 let allExpanded = false, showWordOpts = false, allDefExpanded = false, showDefOpts = false, chartMetric = 'mins', extractList = [], defExtractList = [], sugRules = [], backupBannerDismissed = false;
-let wordDensity = 'cozy', defDensity = 'cozy', rpState = null, lectureTab = 'daily', autoBookTriedToday = '', autoReadTriedToday = '';
+let wordDensity = 'cozy', defDensity = 'cozy', defStyle = 'detail', rpState = null, lectureTab = 'daily', autoBookTriedToday = '', autoReadTriedToday = '';
 let verbSugg = [...SUGG_VERBES];
 
 const def = () => ({
@@ -1331,6 +1421,10 @@ function normDef(d, fallbackTime = nowMs()) {
     niveau: normCecr(d.niveau),
     theme: String(d.theme || ''),
     definition: String(d.definition || ''),
+    explication: String(d.explication || ''),
+    etymologie: String(d.etymologie || ''),
+    confusion: String(d.confusion || ''),
+    casConcret: String(d.casConcret || ''),
     sensSecondaires: A(d.sensSecondaires).map(String).filter(Boolean),
     exemples: A(d.exemples).map(String).filter(Boolean),
     synonymes: A(d.synonymes).map(String).filter(Boolean),
@@ -1902,7 +1996,7 @@ act.gsearch = () => {
           return;
         }
         const wm = activeWords().filter(w => (w.mot + w.ar + w.explication + w.theme + A(w.famille).join(' ')).toLowerCase().includes(q)).slice(0, 6);
-        const dm = activeDefs().filter(d => (d.mot + d.definition + d.theme + A(d.synonymes).join(' ') + A(d.exemples).join(' ')).toLowerCase().includes(q)).slice(0, 6);
+        const dm = activeDefs().filter(d => (d.mot + ' ' + d.definition + ' ' + d.explication + ' ' + d.etymologie + ' ' + d.confusion + ' ' + d.casConcret + ' ' + d.theme + ' ' + A(d.synonymes).join(' ') + ' ' + A(d.exemples).join(' ')).toLowerCase().includes(q)).slice(0, 6);
         const vm = activeVerbs().filter(v => (v.verbe + v.ar + v.remarque).toLowerCase().includes(q)).slice(0, 5);
         const nm = activeNotes().filter(n => (n.title + n.memo + n.rule + n.pitfall + n.exceptions + n.cat).toLowerCase().includes(q)).slice(0, 5);
         const rm = activeReadings().filter(r => (r.title + r.sourceLabel + r.text).toLowerCase().includes(q)).slice(0, 4);
@@ -4216,13 +4310,17 @@ const DEF_SCHEMA = {
     niveau: { type: 'STRING' },
     theme: { type: 'STRING' },
     definition: { type: 'STRING' },
+    explication: { type: 'STRING' },
+    etymologie: { type: 'STRING' },
+    confusion: { type: 'STRING' },
+    casConcret: { type: 'STRING' },
     sensSecondaires: { type: 'ARRAY', items: { type: 'STRING' } },
     exemples: { type: 'ARRAY', items: { type: 'STRING' } },
     synonymes: { type: 'ARRAY', items: { type: 'STRING' } },
     antonymes: { type: 'ARRAY', items: { type: 'STRING' } },
     astuce: { type: 'STRING' }
   },
-  required: ['mot', 'nature', 'theme', 'niveau', 'definition', 'exemples']
+  required: ['mot', 'nature', 'theme', 'niveau', 'definition', 'explication', 'exemples']
 };
 
 function sanitizeAiDef(j, fallbackMot) {
@@ -4235,6 +4333,10 @@ function sanitizeAiDef(j, fallbackMot) {
     niveau: normCecr(j.niveau || 'B1'),
     theme: String(j.theme || '').trim(),
     definition: String(j.definition || ''),
+    explication: String(j.explication || ''),
+    etymologie: String(j.etymologie || ''),
+    confusion: String(j.confusion || ''),
+    casConcret: String(j.casConcret || ''),
     sensSecondaires: A(j.sensSecondaires).map(String).filter(Boolean),
     exemples: A(j.exemples).map(e => typeof e === 'string' ? e : String(e?.fr || '')).filter(Boolean),
     synonymes: A(j.synonymes).map(String).filter(Boolean),
@@ -4253,15 +4355,27 @@ function sanitizeAiDef(j, fallbackMot) {
   });
 }
 
-function buildDefPrompt(text) {
+function buildDefPrompt(text, style = defStyle || 'detail') {
   const curTags = [...new Set([...defTags(), ...tags()])].slice(0, 15);
   const themeHint = curTags.length
-    ? `Thèmes déjà utilisés : ${JSON.stringify(curTags)} (réutilise-en un s'il convient, sinon propose un thème français court).`
-    : `Propose un thème français court (ex : Communication, Psychologie, Société, Littérature, Travail…).`;
-  return `Tu es un dictionnaire monolingue français clair et précis (style Larousse / Le Robert pédagogique). Entrée : ${JSON.stringify(text)}.
-Explique le mot ou l'expression 100 % EN FRANÇAIS (aucun mot arabe). ${themeHint}
-Donne une définition principale limpide, d'éventuels sens secondaires, le registre (courant, soutenu, familier, littéraire), le niveau CECR ("A1", "A2", "B1", "B2", "C1" ou "C2"), 1 ou 2 exemples naturels en français, synonymes, antonymes et une courte astuce d'emploi/nuance.
-Réponds UNIQUEMENT en JSON : {"mot":"","nature":"","genre":"","registre":"courant|soutenu|familier|littéraire","niveau":"B1","theme":"","definition":"","sensSecondaires":[],"exemples":[""],"synonymes":[],"antonymes":[],"astuce":""}`;
+    ? `Thèmes déjà utilisés : ${JSON.stringify(curTags)} (réutilise-en un s'il convient, sinon propose un thème français court comme Sciences, Psychologie, Philosophie, Économie, Société, Langue…).`
+    : `Propose un thème/domaine français court (ex : Sciences, Psychologie, Communication, Société, Littérature, Économie…).`;
+  const styleGuide = style === 'simple'
+    ? `Style demandé : SIMPLE ET ACCESSIBLE (phrases courtes, vocabulaire de tous les jours, analogie claire pour quelqu'un qui découvre la notion).`
+    : style === 'soutenu'
+    ? `Style demandé : SOUTENU ET ACADÉMIQUE (précision intellectuelle/scientifique rigoureuse, nuance conceptuelle fine, vocabulaire soigné).`
+    : `Style demandé : DÉTAILLÉ ET PÉDAGOGIQUE (comme une fiche encyclopédique claire : explique le sens profond, le mécanisme ou fonctionnement si c'est un concept ou phénomène, et le contexte d'usage).`;
+  return `Tu es un dictionnaire encyclopédique et pédagogue francophone de haut niveau (style Le Robert + encyclopédie claire). Entrée : ${JSON.stringify(text)}.
+Explique ce mot, concept ou phénomène 100 % EN FRANÇAIS (aucun mot arabe). ${styleGuide}
+${themeHint}
+Renseigne précisément :
+- "definition" : définition courte et exacte en 1 phrase claire.
+- "explication" : explication approfondie (2 à 4 phrases) du concept, du mécanisme ou du phénomène (le « pourquoi » et le « comment », pas juste une paraphrase de la définition).
+- "etymologie" : origine ou racine latine/grecque/historique brève (si connue et utile).
+- "confusion" : distinction claire avec un mot ou concept proche souvent confondu (format : "À ne pas confondre avec « ... » : ...").
+- "casConcret" : une situation réelle et parlante qui illustre la notion dans la vie courante, professionnelle ou scientifique.
+- "sensSecondaires", "exemples" (1-2 phrases naturelles), "synonymes", "antonymes", "astuce" (moyen mnémotechnique ou nuance clé), "registre", "niveau" CECR ("A1".."C2").
+Réponds UNIQUEMENT en JSON : {"mot":"","nature":"","genre":"","registre":"courant|soutenu|familier|littéraire|scientifique","niveau":"B1","theme":"","definition":"","explication":"","etymologie":"","confusion":"","casConcret":"","sensSecondaires":[],"exemples":[""],"synonymes":[],"antonymes":[],"astuce":""}`;
 }
 
 const defBody = (d, withAudio = true) => {
@@ -4271,8 +4385,25 @@ const defBody = (d, withAudio = true) => {
     d.genre,
     d.registre ? `registre ${d.registre}` : ''
   ].filter(Boolean).map(esc).join(' · ');
+  const defLead = d.definition
+    ? `<div class="dsec-lead"><span class="dsec-lbl">📌 Définition courte</span>${esc(d.definition)}</div>`
+    : '';
+  const explBox = d.explication
+    ? `<div class="dsec-box"><span class="dsec-lbl">🧠 Explication du concept / phénomène</span>${esc(d.explication)}</div>`
+    : '';
+  const gridCards = [];
+  if (d.etymologie) {
+    gridCards.push(`<div class="dsec-mini"><span class="dsec-lbl">🏛️ Origine &amp; étymologie</span>${esc(d.etymologie)}</div>`);
+  }
+  if (d.confusion) {
+    gridCards.push(`<div class="dsec-mini warn"><span class="dsec-lbl">⚠️ À ne pas confondre</span>${esc(d.confusion)}</div>`);
+  }
+  const gridHtml = gridCards.length ? `<div class="dsec-grid">${gridCards.join('')}</div>` : '';
+  const casHtml = d.casConcret
+    ? `<div class="dsec-mini" style="margin:8px 0"><span class="dsec-lbl">🌍 Cas concret</span>${esc(d.casConcret)}</div>`
+    : '';
   const sensHtml = A(d.sensSecondaires).length
-    ? `<div style="margin:6px 0"><span class="m">Autres sens :</span><ul style="margin:4px 0 6px 18px;padding:0">${A(d.sensSecondaires).map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`
+    ? `<div style="margin:8px 0"><span class="m">Autres sens :</span><ul style="margin:4px 0 6px 18px;padding:0">${A(d.sensSecondaires).map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`
     : '';
   const exs = A(d.exemples).map((ex, idx) =>
     `<div class="exline">` +
@@ -4288,8 +4419,7 @@ const defBody = (d, withAudio = true) => {
     : '';
   const ast = d.astuce ? `<div class="vnote">💡 ${esc(d.astuce)}</div>` : '';
   return (metaParts ? `<p class="m">${metaParts}</p>` : '') +
-    `<p style="margin:6px 0">${esc(d.definition)}</p>` +
-    sensHtml + exs + synHtml + antHtml + ast;
+    defLead + explBox + gridHtml + casHtml + sensHtml + exs + synHtml + antHtml + ast;
 };
 
 function dod() {
@@ -4301,9 +4431,10 @@ function dod() {
   const d = src[(h + dodOffset) % src.length];
   const ex = A(d.exemples)[0] || '';
   return `<div class="card hero-rev" id="dodBox" style="padding:13px 18px">` +
-    `<div class="row" style="justify-content:space-between;margin:0"><span class="tag acc">📖 Définition du jour · ${esc(normCecr(d.niveau))}</span><div class="row" style="margin:0"><button class="sm" data-a="nextDod" type="button" title="Voir une autre définition">🔄 Autre</button><button class="sm" data-a="readDefMode" data-i="${d.id}" type="button">👁️ Lecture</button></div></div>` +
-    `<div class="row" style="margin:6px 0 0"><b>${esc(d.mot)}</b>${d.registre ? `<span class="tag">${esc(d.registre)}</span>` : ''}<button class="ico" data-a="spd" data-i="${d.id}" type="button" title="Écouter">🔊</button><button class="ico" data-a="copy" data-c="${esc(d.mot + ' : ' + d.definition)}" type="button" title="Copier">📋</button></div>` +
+    `<div class="row" style="justify-content:space-between;margin:0"><span class="tag acc">📖 Notion du jour · ${esc(normCecr(d.niveau))}</span><div class="row" style="margin:0"><button class="sm" data-a="nextDod" type="button" title="Voir une autre notion">🔄 Autre</button><button class="sm" data-a="readDefMode" data-i="${d.id}" type="button">👁️ Lecture</button></div></div>` +
+    `<div class="row" style="margin:6px 0 0"><b>${esc(d.mot)}</b>${d.theme ? `<span class="tag">${esc(d.theme)}</span>` : ''}${d.registre ? `<span class="tag box">${esc(d.registre)}</span>` : ''}<button class="ico" data-a="spd" data-i="${d.id}" type="button" title="Écouter">🔊</button><button class="ico" data-a="copy" data-c="${esc(d.mot + ' : ' + d.definition + (d.explication ? '\n' + d.explication : ''))}" type="button" title="Copier">📋</button></div>` +
     (d.definition ? `<p style="margin:6px 0 0">${esc(d.definition)}</p>` : '') +
+    (d.explication ? `<p class="m" style="margin:4px 0 0">${esc(d.explication)}</p>` : '') +
     (ex ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--b)"><span class="m">💬 Exemple :</span> <span>${highlightWord(ex, d.mot)}</span></div>` : '') +
   `</div>`;
 }
@@ -4313,17 +4444,25 @@ function vD() {
     `${dod()}` +
     `<div class="card">` +
       `<div class="row">` +
-        `<input id="di" placeholder="Mot ou expression à définir en français…">` +
-        `<button class="p" data-a="defAi" type="button">Définir (FR)</button>` +
-        `<button data-a="defMulti" type="button" title="Extraire des mots difficiles d'un texte">📄 Extraire</button>` +
-        `<button data-a="manualD" type="button" title="Ajouter sans IA">✍️ Manuel</button>` +
-        `<button data-a="aiDefIdeas" type="button" title="Suggérer du vocabulaire nuancé en français">✨ Nouvelles idées par l'IA</button>` +
+        `<input id="di" placeholder="Mot, concept ou phénomène à expliquer en français…">` +
+        `<select id="dstyle" title="Niveau de détail de l'explication">` +
+          `<option value="detail" ${defStyle === 'detail' ? 'selected' : ''}>🧠 Détaillé (concept &amp; phénomène)</option>` +
+          `<option value="simple" ${defStyle === 'simple' ? 'selected' : ''}>💡 Simple &amp; accessible</option>` +
+          `<option value="soutenu" ${defStyle === 'soutenu' ? 'selected' : ''}>🎓 Soutenu / académique</option>` +
+        `</select>` +
+        `<button class="p" data-a="defAi" type="button">Expliquer (FR)</button>` +
       `</div>` +
-      `<p class="m">Définitions, nuances, synonymes et exemples 100 % en français (sans traduction arabe).</p>` +
+      `<div class="row">` +
+        `<button data-a="openDefCompare" type="button" title="Comparer deux mots ou concepts proches">⚖️ Comparer 2 notions</button>` +
+        `<button data-a="defMulti" type="button" title="Extraire des notions d'un texte">📄 Extraire</button>` +
+        `<button data-a="manualD" type="button" title="Ajouter sans IA">✍️ Manuel</button>` +
+        `<button data-a="aiDefIdeas" type="button" title="Suggérer des notions nuancées en français">✨ Nouvelles idées par l'IA</button>` +
+      `</div>` +
+      `<p class="m">Cartes de connaissances 100 % en français : définition, explication approfondie, origine, pièges et cas concrets.</p>` +
       `<p id="dst" class="m"></p><div id="dres"></div>` +
     `</div>` +
     `<div class="row">` +
-      `<input id="dq" placeholder="Rechercher (mot, définition, synonyme, thème)…">` +
+      `<input id="dq" placeholder="Rechercher (mot, explication, cas concret, synonyme, thème)…">` +
       `<select id="dft"><option value="">Tous les thèmes</option>${defTags().map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select>` +
       `<select id="dfl"><option value="">Tous niveaux</option>${CECR_LEVELS.map(lv => `<option value="${lv}">${lv}</option>`).join('')}<option value="d">⭐ Difficiles</option></select>` +
       `<button class="sm ${showDefOpts ? 'on' : ''}" data-a="tdopts" type="button">⚙️ Options</button>` +
@@ -4339,8 +4478,11 @@ function vD() {
     `<div id="dlst"></div>`;
 
   ['dq', 'dft', 'dfl', 'dfsort'].forEach(i => { if ($('#' + i)) $('#' + i).oninput = rDL; });
+  if ($('#dstyle')) {
+    $('#dstyle').onchange = () => { defStyle = $('#dstyle').value || 'detail'; };
+  }
   if ($('#dfdens')) {
-    $('#dfdens').onchange = async () => {
+    $('#dfdens').onchange = () => {
       defDensity = $('#dfdens').value;
       rDL();
     };
@@ -4355,7 +4497,7 @@ const fltD = () => {
   const l = $('#dfl')?.value;
   const sort = $('#dfsort')?.value || 'recent';
   const arr = activeDefs().filter(d =>
-    (!q || (d.mot + ' ' + d.definition + ' ' + d.theme + ' ' + d.registre + ' ' + d.astuce + ' ' + A(d.synonymes).join(' ') + ' ' + A(d.exemples).join(' ')).toLowerCase().includes(q)) &&
+    (!q || (d.mot + ' ' + d.definition + ' ' + d.explication + ' ' + d.etymologie + ' ' + d.confusion + ' ' + d.casConcret + ' ' + d.theme + ' ' + d.registre + ' ' + d.astuce + ' ' + A(d.synonymes).join(' ') + ' ' + A(d.exemples).join(' ')).toLowerCase().includes(q)) &&
     (!t || d.theme === t) &&
     (!l || (l === 'd' ? d.diff : normCecr(d.niveau) === l))
   );
@@ -4366,31 +4508,33 @@ const fltD = () => {
 };
 
 function defCardHtml(d, idx) {
-  const nk = natKey(d.nature);
   const nic = natIcon(d.nature);
   const isDue = d.due <= today();
   const delay = idx < 15 ? `style="animation-delay:${idx * 22}ms"` : '';
-  return `<details class="card wcard fade-in" data-nat="${nk}" data-id="${d.id}" ${delay}${allDefExpanded ? ' open' : ''}>` +
+  const prevTxt = d.definition || d.explication || '';
+  return `<details class="card dcard fade-in" data-id="${d.id}" ${delay}${allDefExpanded ? ' open' : ''}>` +
     `<summary>` +
-      `<div class="wsum">` +
-        `<div class="wsum-l">` +
-          `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">` +
+      `<div class="dcard-head">` +
+        `<div class="dcard-top">` +
+          `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0">` +
             `${isDue ? '<span class="due-dot" title="À réviser aujourd\'hui"></span>' : ''}` +
             `${nic ? `<span title="${esc(d.nature)}">${nic}</span>` : ''}` +
-            `<b>${esc(d.mot)}</b>` +
+            `<b style="font-size:1.05em">${esc(d.mot)}</b>` +
             `${d.diff ? '<span title="Difficile">⭐</span>' : ''}` +
             `${d.registre ? `<span class="tag box">${esc(d.registre)}</span>` : ''}` +
+            `${d.explication ? `<span class="tag acc" title="Fiche approfondie">🧠</span>` : ''}` +
           `</div>` +
           `<div class="wtags">${tg(d)}</div>` +
         `</div>` +
-        `<div class="wsum-r"><span class="m" style="max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.definition)}</span></div>` +
+        `${prevTxt ? `<div class="dcard-prev">${esc(prevTxt)}</div>` : ''}` +
       `</div>` +
     `</summary>` +
     `${defBody(d, true)}` +
     `<div class="row" style="margin-top:10px">` +
       `<button class="ico" data-a="spd" data-i="${d.id}" type="button" title="Écouter">🔊</button>` +
-      `<button class="ico" data-a="copy" data-c="${esc(d.mot + ' : ' + d.definition)}" type="button" title="Copier">📋</button>` +
+      `<button class="ico" data-a="copy" data-c="${esc(d.mot + ' : ' + d.definition + (d.explication ? '\n' + d.explication : ''))}" type="button" title="Copier">📋</button>` +
       `<button class="ico" data-a="readDefMode" data-i="${d.id}" type="button" title="Mode lecture grand format">👁️</button>` +
+      `<button class="sm" data-a="defDeep" data-i="${d.id}" type="button" title="Approfondir l'explication, l'origine et le cas concret avec l'IA">🧠 Approfondir</button>` +
       `<button class="ico" data-a="defMemo" data-i="${d.id}" type="button" title="Ajouter exemple & nuance IA">✨ Nuance</button>` +
       `<button class="ico" data-a="edd" data-i="${d.id}" type="button" title="Modifier">✏️</button>` +
       `<button class="ico" data-a="dfd" data-i="${d.id}" type="button" title="Marquer difficile">${d.diff ? '⭐' : '☆'}</button>` +
@@ -4400,7 +4544,7 @@ function defCardHtml(d, idx) {
 }
 
 function bindDefSwipes() {
-  document.querySelectorAll('#dlst .wcard').forEach(card => {
+  document.querySelectorAll('#dlst .dcard').forEach(card => {
     let sx = 0, sy = 0;
     card.addEventListener('touchstart', e => {
       if (e.touches.length !== 1) return;
@@ -4427,7 +4571,7 @@ function rDL() {
   lst.className = defDensity === 'compact' ? 'dens-compact' : defDensity === 'grid' ? 'dens-grid' : '';
   const items = fltD();
   if (!items.length) {
-    lst.innerHTML = emptySvg('Aucune définition ici', 'Saisissez un mot français ci-dessus pour obtenir sa définition claire, ses synonymes et exemples.');
+    lst.innerHTML = emptySvg('Aucune définition ici', 'Saisissez un mot, concept ou phénomène ci-dessus pour obtenir sa fiche complète en français.');
     return;
   }
   const sort = $('#dfsort')?.value || 'recent';
@@ -4456,15 +4600,16 @@ function renderDefinedWord(inputText) {
   $('#dres').innerHTML =
     `<div class="card fade-in" style="background:var(--c2)">` +
       `${dupHtml}` +
-      `<b>${esc(curD.mot)}</b> ${curD.registre ? `<span class="tag">${esc(curD.registre)}</span>` : ''} <span class="tag lvl-badge">${esc(sugNiveau)}</span>` +
+      `<div class="row" style="justify-content:space-between;margin-top:0"><div><b style="font-size:1.12em">${esc(curD.mot)}</b> ${curD.registre ? `<span class="tag">${esc(curD.registre)}</span>` : ''} <span class="tag lvl-badge">${esc(sugNiveau)}</span></div><button class="sm" data-a="defDeepCur" type="button" title="Approfondir encore plus cette explication">🧠 Approfondir</button></div>` +
       `${defBody(curD, false)}` +
-      `<div class="row"><input id="dct" list="dtl" placeholder="Thème suggéré (modifiable)" value="${esc(sugTheme)}"><datalist id="dtl">${allT.map(t => `<option value="${esc(t)}">`).join('')}</datalist><select id="dcn">${CECR_LEVELS.map(n => `<option value="${n}" ${sugNiveau === n ? 'selected' : ''}>${n}</option>`).join('')}</select><button class="p" data-a="svDef" type="button">Enregistrer la définition</button>${retryBtn}</div>` +
+      `<div class="row"><input id="dct" list="dtl" placeholder="Thème suggéré (modifiable)" value="${esc(sugTheme)}"><datalist id="dtl">${allT.map(t => `<option value="${esc(t)}">`).join('')}</datalist><select id="dcn">${CECR_LEVELS.map(n => `<option value="${n}" ${sugNiveau === n ? 'selected' : ''}>${n}</option>`).join('')}</select><button class="p" data-a="svDef" type="button">Enregistrer la fiche</button>${retryBtn}</div>` +
     `</div>`;
 }
 
 act.defAi = async () => {
   const w = ($('#di')?.value || '').trim();
   if (!w) return;
+  defStyle = $('#dstyle')?.value || defStyle || 'detail';
   if (w.split(/\s+/).length >= 6) {
     act.defMulti();
     return;
@@ -4473,10 +4618,10 @@ act.defAi = async () => {
     $('#dst').textContent = '📴 Hors-ligne : utilisez « ✍️ Manuel » ou réessayez une fois connecté.';
     return;
   }
-  $('#dst').textContent = '⏳ Recherche de la définition…';
-  $('#dres').innerHTML = skelHtml(3);
+  $('#dst').textContent = '⏳ Rédaction de la définition et de l\'explication…';
+  $('#dres').innerHTML = skelHtml(4);
   try {
-    const j = await ai(buildDefPrompt(w), DEF_SCHEMA, '', 'def:' + w.toLowerCase());
+    const j = await ai(buildDefPrompt(w, defStyle), DEF_SCHEMA, '', `def:${defStyle}:${w.toLowerCase()}`);
     curD = sanitizeAiDef(j, w);
     $('#dst').textContent = 'via ' + via;
     renderDefinedWord(w);
@@ -4490,10 +4635,11 @@ act.defRetry = async (_, el) => {
   const w = el.dataset.w || $('#di').value.trim();
   const pr = el.dataset.p;
   if (!w || !pr) return;
+  defStyle = $('#dstyle')?.value || defStyle || 'detail';
   $('#dst').textContent = `⏳ Nouvel essai via ${pr}…`;
-  $('#dres').innerHTML = skelHtml(3);
+  $('#dres').innerHTML = skelHtml(4);
   try {
-    const j = await ai(buildDefPrompt(w), DEF_SCHEMA, pr, 'def:' + w.toLowerCase());
+    const j = await ai(buildDefPrompt(w, defStyle), DEF_SCHEMA, pr, `def:${defStyle}:${w.toLowerCase()}`);
     curD = sanitizeAiDef(j, w);
     $('#dst').textContent = 'via ' + via;
     renderDefinedWord(w);
@@ -4501,6 +4647,243 @@ act.defRetry = async (_, el) => {
     $('#dres').innerHTML = '';
     $('#dst').textContent = '❌ ' + e.message;
   }
+};
+
+act.defDeepCur = async () => {
+  if (!curD) return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    toast('📴 Hors-ligne');
+    return;
+  }
+  $('#dst').textContent = '⏳ Approfondissement du concept…';
+  try {
+    const schema = {
+      type: 'OBJECT',
+      properties: {
+        explication: { type: 'STRING' },
+        etymologie: { type: 'STRING' },
+        confusion: { type: 'STRING' },
+        casConcret: { type: 'STRING' },
+        astuce: { type: 'STRING' }
+      },
+      required: ['explication', 'casConcret']
+    };
+    const j = await ai(
+      `Approfondis l'explication encyclopédique et pédagogique en français de "${curD.mot}" (définition actuelle : ${JSON.stringify(curD.definition)}). Donne une explication très claire et complète du mécanisme/phénomène/concept (3 à 5 phrases), l'étymologie précise si pertinente, ce avec quoi on le confond souvent, et un cas concret frappant. Réponds UNIQUEMENT en JSON : {"explication":"","etymologie":"","confusion":"","casConcret":"","astuce":""}`,
+      schema, '', `defdeep:${curD.mot.toLowerCase()}:${nowMs()}`
+    );
+    if (j.explication) curD.explication = String(j.explication).trim();
+    if (j.etymologie) curD.etymologie = String(j.etymologie).trim();
+    if (j.confusion) curD.confusion = String(j.confusion).trim();
+    if (j.casConcret) curD.casConcret = String(j.casConcret).trim();
+    if (j.astuce) curD.astuce = String(j.astuce).trim();
+    $('#dst').textContent = 'Approfondi via ' + via;
+    renderDefinedWord(curD.mot);
+  } catch (e) {
+    $('#dst').textContent = '❌ ' + e.message;
+  }
+};
+
+act.defDeep = async i => {
+  const d = S.defs.find(x => x.id === i);
+  if (!d) return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    toast('📴 Hors-ligne : connexion requise pour approfondir.');
+    return;
+  }
+  toast('🧠 Approfondissement en cours…');
+  try {
+    const schema = {
+      type: 'OBJECT',
+      properties: {
+        explication: { type: 'STRING' },
+        etymologie: { type: 'STRING' },
+        confusion: { type: 'STRING' },
+        casConcret: { type: 'STRING' },
+        astuce: { type: 'STRING' }
+      },
+      required: ['explication', 'casConcret']
+    };
+    const j = await ai(
+      `Approfondis la fiche française de "${d.mot}" (définition : ${JSON.stringify(d.definition)}). Explique clairement le concept, le phénomène ou la nuance en 3-5 phrases accessibles et précises, indique son origine/étymologie, la confusion fréquente ("À ne pas confondre avec..."), et un cas concret réel. Réponds UNIQUEMENT en JSON : {"explication":"","etymologie":"","confusion":"","casConcret":"","astuce":""}`,
+      schema
+    );
+    if (j.explication) d.explication = String(j.explication).trim();
+    if (j.etymologie) d.etymologie = String(j.etymologie).trim();
+    if (j.confusion) d.confusion = String(j.confusion).trim();
+    if (j.casConcret) d.casConcret = String(j.casConcret).trim();
+    if (j.astuce && !d.astuce) d.astuce = String(j.astuce).trim();
+    d.updatedAt = nowMs();
+    await save();
+    scheduleSync();
+    rDL();
+    toast('Fiche approfondie 🧠✨');
+  } catch (e) {
+    await uiAlert('Approfondir', 'Erreur : ' + e.message);
+  }
+};
+
+act.openDefCompare = () => {
+  let cmpData = null;
+  const presets = [
+    ['Empathie', 'Sympathie'],
+    ['Météo', 'Climat'],
+    ['Chiffre', 'Nombre'],
+    ['Efficace', 'Efficient'],
+    ['Conjecturer', 'Supposer']
+  ];
+  openCustomModal(
+    `<h3>⚖️ Comparer deux notions</h3>` +
+    `<p class="m">Comprenez immédiatement la différence entre deux mots, concepts ou phénomènes proches.</p>` +
+    `<div class="row" style="gap:6px">` +
+      presets.map(([a, b]) => `<button class="fam-chip cmp-pre" data-a1="${esc(a)}" data-b1="${esc(b)}" type="button">${esc(a)} / ${esc(b)}</button>`).join('') +
+    `</div>` +
+    `<div class="row">` +
+      `<input id="cmp_a" placeholder="Notion A (ex : empathie)">` +
+      `<input id="cmp_b" placeholder="Notion B (ex : sympathie)">` +
+      `<button class="p" id="cmp_go" type="button">⚖️ Comparer</button>` +
+    `</div>` +
+    `<div id="cmp_res" style="max-height:54vh;overflow:auto;margin-top:8px"></div>` +
+    `<div class="row" style="justify-content:flex-end;margin-top:12px"><button id="cmp_close" type="button">Fermer</button></div>`,
+    close => {
+      document.querySelectorAll('.cmp-pre').forEach(btn => {
+        btn.onclick = () => {
+          $('#cmp_a').value = btn.dataset.a1;
+          $('#cmp_b').value = btn.dataset.b1;
+          $('#cmp_go').click();
+        };
+      });
+      const saveCompared = async which => {
+        if (!cmpData) return;
+        const ts = nowMs();
+        const items = [];
+        if (which === 'a' || which === 'both') {
+          items.push(normDef({
+            mot: cmpData.a,
+            theme: cmpData.theme || '',
+            niveau: normCecr(cmpData.niveau || 'B2'),
+            definition: cmpData.defA,
+            explication: cmpData.explicationA,
+            confusion: `À ne pas confondre avec « ${cmpData.b} » : ${cmpData.differenceCle}`,
+            casConcret: cmpData.exempleA,
+            exemples: cmpData.exempleA ? [cmpData.exempleA] : [],
+            astuce: cmpData.piege || '',
+            updatedAt: ts
+          }));
+        }
+        if (which === 'b' || which === 'both') {
+          items.push(normDef({
+            mot: cmpData.b,
+            theme: cmpData.theme || '',
+            niveau: normCecr(cmpData.niveau || 'B2'),
+            definition: cmpData.defB,
+            explication: cmpData.explicationB,
+            confusion: `À ne pas confondre avec « ${cmpData.a} » : ${cmpData.differenceCle}`,
+            casConcret: cmpData.exempleB,
+            exemples: cmpData.exempleB ? [cmpData.exempleB] : [],
+            astuce: cmpData.piege || '',
+            updatedAt: ts
+          }));
+        }
+        items.forEach(nd => {
+          S.defs = S.defs.filter(x => normAnswerFr(x.mot) !== normAnswerFr(nd.mot));
+          S.defs.unshift(nd);
+          ensureVisits();
+          S.visits.unsavedCount++;
+        });
+        mark(false);
+        await save();
+        scheduleSync();
+        toast(`${items.length} fiche(s) ajoutée(s) à Définitions ✅`);
+        renderNav();
+        if (document.querySelector('#nav button.on')?.dataset.i === 'd') rDL();
+      };
+      const runCompare = async () => {
+        const a = ($('#cmp_a')?.value || '').trim();
+        const b = ($('#cmp_b')?.value || '').trim();
+        if (!a || !b) { toast('Saisissez les deux notions à comparer'); return; }
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          $('#cmp_res').innerHTML = '<p class="m">📴 Connexion requise pour comparer avec l\'IA.</p>';
+          return;
+        }
+        $('#cmp_res').innerHTML = skelHtml(4);
+        try {
+          const schema = {
+            type: 'OBJECT',
+            properties: {
+              a: { type: 'STRING' },
+              b: { type: 'STRING' },
+              theme: { type: 'STRING' },
+              niveau: { type: 'STRING' },
+              differenceCle: { type: 'STRING' },
+              defA: { type: 'STRING' },
+              defB: { type: 'STRING' },
+              explicationA: { type: 'STRING' },
+              explicationB: { type: 'STRING' },
+              points: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    critere: { type: 'STRING' },
+                    valA: { type: 'STRING' },
+                    valB: { type: 'STRING' }
+                  },
+                  required: ['critere', 'valA', 'valB']
+                }
+              },
+              exempleA: { type: 'STRING' },
+              exempleB: { type: 'STRING' },
+              piege: { type: 'STRING' }
+            },
+            required: ['a', 'b', 'differenceCle', 'defA', 'defB', 'points']
+          };
+          const j = await ai(
+            `Compare clairement en français ces deux mots ou notions proches : "${a}" et "${b}" (aucun mot arabe). Explique la différence fondamentale, donne une définition courte et une brève explication pour chacun, 3 à 4 critères de comparaison concrets, un exemple d'usage pour chacun et le piège courant à éviter. Réponds UNIQUEMENT en JSON : {"a":"","b":"","theme":"","niveau":"B2","differenceCle":"","defA":"","defB":"","explicationA":"","explicationB":"","points":[{"critere":"","valA":"","valB":""}],"exempleA":"","exempleB":"","piege":""}`,
+            schema, '', `cmp:${a.toLowerCase()}:${b.toLowerCase()}`
+          );
+          cmpData = {
+            a: String(j.a || a),
+            b: String(j.b || b),
+            theme: String(j.theme || ''),
+            niveau: normCecr(j.niveau || 'B2'),
+            differenceCle: String(j.differenceCle || ''),
+            defA: String(j.defA || ''),
+            defB: String(j.defB || ''),
+            explicationA: String(j.explicationA || ''),
+            explicationB: String(j.explicationB || ''),
+            points: A(j.points),
+            exempleA: String(j.exempleA || ''),
+            exempleB: String(j.exempleB || ''),
+            piege: String(j.piege || '')
+          };
+          $('#cmp_res').innerHTML =
+            `<div class="dsec-box"><span class="dsec-lbl">🎯 Différence clé</span>${esc(cmpData.differenceCle)}</div>` +
+            `<div class="dsec-grid">` +
+              `<div class="dsec-mini"><span class="dsec-lbl">${esc(cmpData.a)}</span><b>${esc(cmpData.defA)}</b>${cmpData.explicationA ? `<p style="margin:5px 0 0">${esc(cmpData.explicationA)}</p>` : ''}${cmpData.exempleA ? `<p class="m" style="margin:5px 0 0">💬 ${esc(cmpData.exempleA)}</p>` : ''}</div>` +
+              `<div class="dsec-mini"><span class="dsec-lbl">${esc(cmpData.b)}</span><b>${esc(cmpData.defB)}</b>${cmpData.explicationB ? `<p style="margin:5px 0 0">${esc(cmpData.explicationB)}</p>` : ''}${cmpData.exempleB ? `<p class="m" style="margin:5px 0 0">💬 ${esc(cmpData.exempleB)}</p>` : ''}</div>` +
+            `</div>` +
+            (cmpData.points.length ? `<table><tr><th>Critère</th><th>${esc(cmpData.a)}</th><th>${esc(cmpData.b)}</th></tr>${cmpData.points.map(pt => `<tr><td><b>${esc(pt.critere)}</b></td><td>${esc(pt.valA)}</td><td>${esc(pt.valB)}</td></tr>`).join('')}</table>` : '') +
+            (cmpData.piege ? `<div class="vnote">⚠️ ${esc(cmpData.piege)}</div>` : '') +
+            `<div class="row" style="margin-top:10px">` +
+              `<button class="sm" id="cmp_sv_a" type="button">+ Enregistrer « ${esc(cmpData.a)} »</button>` +
+              `<button class="sm" id="cmp_sv_b" type="button">+ Enregistrer « ${esc(cmpData.b)} »</button>` +
+              `<button class="sm p" id="cmp_sv_ab" type="button">✅ Enregistrer les 2</button>` +
+              `<span class="m">via ${esc(via)}</span>` +
+            `</div>`;
+          $('#cmp_sv_a').onclick = () => saveCompared('a');
+          $('#cmp_sv_b').onclick = () => saveCompared('b');
+          $('#cmp_sv_ab').onclick = () => saveCompared('both');
+        } catch (e) {
+          $('#cmp_res').innerHTML = `<p style="color:var(--ko)">❌ ${esc(e.message)}</p>`;
+        }
+      };
+      $('#cmp_go').onclick = runCompare;
+      $('#cmp_b').onkeydown = e => { if (e.key === 'Enter') runCompare(); };
+      $('#cmp_close').onclick = () => close(true);
+      $('#cmp_a').focus();
+    }
+  );
 };
 
 act.defMulti = async () => {
@@ -4525,7 +4908,8 @@ act.defMulti = async () => {
               registre: { type: 'STRING' },
               theme: { type: 'STRING' },
               niveau: { type: 'STRING' },
-              definition: { type: 'STRING' }
+              definition: { type: 'STRING' },
+              explication: { type: 'STRING' }
             },
             required: ['mot', 'definition']
           }
@@ -4533,14 +4917,15 @@ act.defMulti = async () => {
       },
       required: ['mots']
     };
-    const j = await ai(`Extrais jusqu'à 8 mots ou expressions français utiles ou nuancés de ce texte : ${JSON.stringify(text)}. Donne pour chacun une définition claire 100 % en français (aucun arabe), son registre, un thème court et son niveau CECR. Réponds UNIQUEMENT en JSON : {"mots":[{"mot":"","nature":"","registre":"courant","theme":"","niveau":"B1","definition":""}]}`, schema);
+    const j = await ai(`Extrais jusqu'à 8 mots ou concepts français utiles ou nuancés de ce texte : ${JSON.stringify(text)}. Donne pour chacun une définition courte 100 % en français (aucun arabe), une brève explication du sens/concept, son registre, un thème court et son niveau CECR. Réponds UNIQUEMENT en JSON : {"mots":[{"mot":"","nature":"","registre":"courant","theme":"","niveau":"B1","definition":"","explication":""}]}`, schema);
     defExtractList = A(j.mots).map(x => ({
       mot: String(x.mot || '').trim(),
       nature: String(x.nature || ''),
       registre: String(x.registre || ''),
       theme: String(x.theme || '').trim(),
       niveau: normCecr(x.niveau || 'B1'),
-      definition: String(x.definition || '')
+      definition: String(x.definition || ''),
+      explication: String(x.explication || '')
     })).filter(x => x.mot);
 
     if (!defExtractList.length) {
@@ -4561,7 +4946,7 @@ act.defMulti = async () => {
           `<input id="dmct" list="dtl2" placeholder="Forcer un thème commun (optionnel)"><datalist id="dtl2">${defTags().map(t => `<option value="${esc(t)}">`).join('')}</datalist>` +
           `<select id="dmcn"><option value="">Niveaux IA</option>${CECR_LEVELS.map(n => `<option value="${n}">Forcer ${n}</option>`).join('')}</select>` +
           `<button class="p" data-a="svDefMulti" type="button">Enregistrer la sélection</button>` +
-          `<button data-a="defSingle" type="button">Définir comme une seule expression</button>` +
+          `<button data-a="defSingle" type="button">Expliquer comme un seul concept</button>` +
         `</div>` +
       `</div>`;
   } catch (e) {
@@ -4573,10 +4958,11 @@ act.defMulti = async () => {
 act.defSingle = async () => {
   const w = ($('#di')?.value || '').trim();
   if (!w) return;
+  defStyle = $('#dstyle')?.value || defStyle || 'detail';
   $('#dst').textContent = '⏳ Recherche de la définition…';
-  $('#dres').innerHTML = skelHtml(3);
+  $('#dres').innerHTML = skelHtml(4);
   try {
-    const j = await ai(buildDefPrompt(w), DEF_SCHEMA, '', 'def:' + w.toLowerCase());
+    const j = await ai(buildDefPrompt(w, defStyle), DEF_SCHEMA, '', `def:${defStyle}:${w.toLowerCase()}`);
     curD = sanitizeAiDef(j, w);
     $('#dst').textContent = 'via ' + via;
     renderDefinedWord(w);
@@ -4602,7 +4988,7 @@ act.svDef = async () => {
   await save();
   scheduleSync();
   curD = null;
-  toast('Définition enregistrée ✅');
+  toast('Fiche enregistrée ✅');
   renderNav();
   vD();
   streak();
@@ -4623,6 +5009,7 @@ act.svDefMulti = async () => {
       nature: item.nature,
       registre: item.registre,
       definition: item.definition,
+      explication: item.explication || '',
       theme: forcedTheme || item.theme || '',
       niveau: forcedNiveau || item.niveau || 'B1',
       updatedAt: ts
@@ -4648,11 +5035,11 @@ act.aiDefIdeas = () => {
   let ideas = [];
 
   openCustomModal(
-    `<h3>✨ Nouvelles idées de définitions par l'IA</h3>` +
-    `<p class="m">Mots riches et nuancés 100 % en français, adaptés au niveau <b>${estLv}</b>.</p>` +
+    `<h3>✨ Nouvelles idées de notions &amp; concepts par l'IA</h3>` +
+    `<p class="m">Mots riches, concepts et phénomènes 100 % en français, adaptés au niveau <b>${estLv}</b>.</p>` +
     `<div class="row">` +
       `<select id="aid_lv">${CECR_LEVELS.map(lv => `<option value="${lv}" ${lv === estLv ? 'selected' : ''}>Niveau ${lv}${lv === estLv ? ' (estimé)' : ''}</option>`).join('')}</select>` +
-      `<input id="aid_th" list="aid_tl" placeholder="Thème libre (optionnel : argumentation, émotions, littérature…)">` +
+      `<input id="aid_th" list="aid_tl" placeholder="Thème libre (optionnel : psychologie, sciences, société, littérature…)">` +
       `<datalist id="aid_tl">${defTags().map(t => `<option value="${esc(t)}">`).join('')}</datalist>` +
       `<button class="p" id="aid_go" type="button">🔄 Nouvelles idées</button>` +
     `</div>` +
@@ -4682,17 +5069,19 @@ act.aiDefIdeas = () => {
                     theme: { type: 'STRING' },
                     niveau: { type: 'STRING' },
                     definition: { type: 'STRING' },
+                    explication: { type: 'STRING' },
+                    casConcret: { type: 'STRING' },
                     synonymes: { type: 'ARRAY', items: { type: 'STRING' } },
                     exemples: { type: 'ARRAY', items: { type: 'STRING' } }
                   },
-                  required: ['mot', 'definition']
+                  required: ['mot', 'definition', 'explication']
                 }
               }
             },
             required: ['mots']
           };
-          const themePrompt = wantedTheme ? `Thème souhaité : ${JSON.stringify(wantedTheme)}.` : `Varie les thèmes (communication, littérature, réflexion, vie sociale…).`;
-          const prompt = `Tu es professeur de français. Propose 8 mots ou expressions françaises utiles et précis de niveau CECR ${targetLv} pour enrichir le vocabulaire (100 % en français, aucun arabe). ${themePrompt} N'utilise AUCUN de ces mots : ${JSON.stringify(avoidList)}. Réponds UNIQUEMENT en JSON : {"mots":[{"mot":"","nature":"","registre":"courant|soutenu","theme":"","niveau":"${targetLv}","definition":"","synonymes":[],"exemples":[""]}]}`;
+          const themePrompt = wantedTheme ? `Thème souhaité : ${JSON.stringify(wantedTheme)}.` : `Varie les thèmes (psychologie, sciences, argumentation, vie sociale, littérature…).`;
+          const prompt = `Tu es professeur et vulgarisateur francophone. Propose 8 mots, concepts ou phénomènes français utiles et passionnants de niveau CECR ${targetLv} (100 % en français, aucun arabe). ${themePrompt} N'utilise AUCUN de ces mots : ${JSON.stringify(avoidList)}. Pour chacun donne une définition courte, une brève explication (2 phrases) et un cas concret. Réponds UNIQUEMENT en JSON : {"mots":[{"mot":"","nature":"","registre":"courant|soutenu","theme":"","niveau":"${targetLv}","definition":"","explication":"","casConcret":"","synonymes":[],"exemples":[""]}]}`;
           const j = await ai(prompt, schema);
           ideas = A(j.mots)
             .map(x => ({
@@ -4702,6 +5091,8 @@ act.aiDefIdeas = () => {
               theme: String(x?.theme || wantedTheme || '').trim(),
               niveau: normCecr(x?.niveau || targetLv),
               definition: String(x?.definition || ''),
+              explication: String(x?.explication || ''),
+              casConcret: String(x?.casConcret || ''),
               synonymes: A(x?.synonymes).map(String).filter(Boolean),
               exemples: A(x?.exemples).map(String).filter(Boolean)
             }))
@@ -4715,7 +5106,7 @@ act.aiDefIdeas = () => {
           if ($('#aid_st')) $('#aid_st').textContent = `${ideas.length} nouvelle(s) idée(s) via ${via} — cochez celles à ajouter`;
           box.innerHTML = ideas.map((m, idx) =>
             `<label class="extract-item">` +
-              `<span><input type="checkbox" class="aidchk" value="${idx}" checked> <b>${esc(m.mot)}</b> <span class="tag lvl-badge">${esc(m.niveau)}</span>${m.theme ? ` <span class="tag">${esc(m.theme)}</span>` : ''}<br><span class="m">${esc(m.definition)}</span></span>` +
+              `<span><input type="checkbox" class="aidchk" value="${idx}" checked> <b>${esc(m.mot)}</b> <span class="tag lvl-badge">${esc(m.niveau)}</span>${m.theme ? ` <span class="tag">${esc(m.theme)}</span>` : ''}<br><span class="m">${esc(m.definition)}</span>${m.explication ? `<br><small class="m">${esc(m.explication)}</small>` : ''}</span>` +
             `</label>`
           ).join('');
           if ($('#aid_save')) $('#aid_save').hidden = false;
@@ -4742,7 +5133,7 @@ act.aiDefIdeas = () => {
         });
         if (added) { mark(false); await save(); scheduleSync(); }
         close(true);
-        toast(`${added} définition(s) ajoutée(s) ✅`);
+        toast(`${added} fiche(s) ajoutée(s) ✅`);
         renderNav();
         vD();
         streak();
@@ -4755,15 +5146,19 @@ act.aiDefIdeas = () => {
 function openDefEditor(existing = null) {
   const d = existing || normDef({ mot: $('#di')?.value?.trim() || '', niveau: 'B1' });
   openCustomModal(
-    `<h3>${existing ? 'Modifier la définition' : 'Ajouter une définition manuellement'}</h3>` +
+    `<h3>${existing ? 'Modifier la fiche' : 'Ajouter une définition manuellement'}</h3>` +
     `<div class="edit-grid">` +
-      `<div><label>Mot ou expression *</label><input id="ed_mot" value="${esc(d.mot)}"></div>` +
-      `<div><label>Nature</label><input id="ed_nat" value="${esc(d.nature)}" placeholder="nom, verbe, adjectif…"></div>` +
+      `<div><label>Mot ou concept *</label><input id="ed_mot" value="${esc(d.mot)}"></div>` +
+      `<div><label>Nature</label><input id="ed_nat" value="${esc(d.nature)}" placeholder="nom, concept, verbe…"></div>` +
       `<div><label>Genre</label><input id="ed_gen" value="${esc(d.genre)}" placeholder="masculin / féminin / invariable"></div>` +
-      `<div><label>Registre</label><input id="ed_reg" value="${esc(d.registre)}" placeholder="courant, soutenu, familier…"></div>` +
+      `<div><label>Registre</label><input id="ed_reg" value="${esc(d.registre)}" placeholder="courant, soutenu, scientifique…"></div>` +
       `<div><label>Thème</label><input id="ed_th" list="ed_tl" value="${esc(d.theme)}"><datalist id="ed_tl">${defTags().map(t => `<option value="${esc(t)}">`).join('')}</datalist></div>` +
       `<div><label>Niveau (CECR)</label><select id="ed_nv">${CECR_LEVELS.map(n => `<option value="${n}" ${normCecr(d.niveau) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></div>` +
-      `<div class="full"><label>Définition en français *</label><textarea id="ed_def">${esc(d.definition)}</textarea></div>` +
+      `<div class="full"><label>Définition courte en français *</label><textarea id="ed_def">${esc(d.definition)}</textarea></div>` +
+      `<div class="full"><label>Explication approfondie (concept / phénomène)</label><textarea id="ed_exp">${esc(d.explication)}</textarea></div>` +
+      `<div><label>Origine / étymologie</label><input id="ed_ety" value="${esc(d.etymologie)}"></div>` +
+      `<div><label>À ne pas confondre avec…</label><input id="ed_cnf" value="${esc(d.confusion)}"></div>` +
+      `<div class="full"><label>Cas concret réel</label><textarea id="ed_cas">${esc(d.casConcret)}</textarea></div>` +
       `<div class="full"><label>Autres sens (1 par ligne, optionnel)</label><textarea id="ed_sens">${esc(A(d.sensSecondaires).join('\n'))}</textarea></div>` +
       `<div class="full"><label>Exemples en français (1 par ligne)</label><textarea id="ed_ex">${esc(A(d.exemples).join('\n'))}</textarea></div>` +
       `<div><label>Synonymes (virgules)</label><input id="ed_syn" value="${esc(A(d.synonymes).join(', '))}"></div>` +
@@ -4789,6 +5184,10 @@ function openDefEditor(existing = null) {
           theme: $('#ed_th').value.trim(),
           niveau: normCecr($('#ed_nv').value),
           definition,
+          explication: $('#ed_exp').value.trim(),
+          etymologie: $('#ed_ety').value.trim(),
+          confusion: $('#ed_cnf').value.trim(),
+          casConcret: $('#ed_cas').value.trim(),
           sensSecondaires: splitLines($('#ed_sens').value),
           exemples: splitLines($('#ed_ex').value),
           synonymes: splitComma($('#ed_syn').value),
@@ -4811,7 +5210,7 @@ function openDefEditor(existing = null) {
         await save();
         scheduleSync();
         close(true);
-        toast('Définition enregistrée ✅');
+        toast('Fiche enregistrée ✅');
         renderNav();
         vD();
         streak();
@@ -4843,7 +5242,7 @@ act.defMemo = async i => {
   if (!d) return;
   toast('Génération d\'une nuance IA…');
   try {
-    const j = await ai(`Pour le mot français "${d.mot}" (${d.definition}), donne 1 courte nuance d'usage ou astuce mémorable + 1 nouvel exemple naturel 100 % en français. Réponds UNIQUEMENT en JSON : {"astuce":"...","exemple":"..."}`, null, '', 'defmemo:' + d.mot.toLowerCase());
+    const j = await ai(`Pour le mot ou concept français "${d.mot}" (${d.definition}), donne 1 courte nuance d'usage ou astuce mémorable + 1 nouvel exemple naturel 100 % en français. Réponds UNIQUEMENT en JSON : {"astuce":"...","exemple":"..."}`, null, '', 'defmemo:' + d.mot.toLowerCase());
     const tip = String(j.astuce || '').trim();
     if (tip) d.astuce = d.astuce ? (d.astuce + ' · ' + tip) : tip;
     const ex = String(j.exemple || '').trim();
@@ -4873,14 +5272,14 @@ act.dfd = async i => {
 act.dld = async i => {
   const d = S.defs.find(x => x.id === i);
   if (!d) return;
-  if (await uiConfirm('Supprimer la définition ?', `Voulez-vous supprimer « ${d.mot} » ?`, true)) {
+  if (await uiConfirm('Supprimer la fiche ?', `Voulez-vous supprimer « ${d.mot} » ?`, true)) {
     const ts = nowMs();
     d.deleted = true;
     d.deletedAt = ts;
     d.updatedAt = ts;
     await save();
     scheduleSync();
-    toast('Définition supprimée (récupérable dans Réglages → Corbeille)');
+    toast('Fiche supprimée (récupérable dans Réglages → Corbeille)');
     rDL();
     renderNav();
   }
@@ -4909,6 +5308,10 @@ act.mergeDefDups = async () => {
       keep.ok += other.ok;
       keep.ko += other.ko;
       keep.history = mergeHistory(keep.history, other.history);
+      if (!keep.explication && other.explication) keep.explication = other.explication;
+      if (!keep.etymologie && other.etymologie) keep.etymologie = other.etymologie;
+      if (!keep.confusion && other.confusion) keep.confusion = other.confusion;
+      if (!keep.casConcret && other.casConcret) keep.casConcret = other.casConcret;
       if (!keep.astuce && other.astuce) keep.astuce = other.astuce;
       keep.exemples = [...new Set([...keep.exemples, ...A(other.exemples)])].slice(0, 6);
       keep.synonymes = [...new Set([...keep.synonymes, ...A(other.synonymes)])].slice(0, 8);
@@ -4952,7 +5355,7 @@ act.dffam = (_, el) => {
     $('#di').value = term;
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (navigator.onLine !== false && (S.cfg?.keys?.gemini || S.cfg?.keys?.groq)) act.defAi();
-    else toast(`« ${term} » prêt à définir`);
+    else toast(`« ${term} » prêt à expliquer`);
   }
 };
 
@@ -4960,15 +5363,19 @@ act.readDefMode = i => {
   const d = activeDefs().find(x => x.id === i);
   if (!d) return;
   openCustomModal(
-    `<div style="text-align:center;padding:8px 0">` +
-      `<div class="m">${esc([d.nature, d.genre, d.registre, d.theme].filter(Boolean).join(' · '))}</div>` +
-      `<h1 style="font-size:2em;margin:10px 0 8px">${esc(d.mot)}</h1>` +
-      `<p style="font-size:1.12em;line-height:1.65;margin:10px 0">${esc(d.definition)}</p>` +
-      `${A(d.exemples)[0] ? `<p class="m" style="margin:10px 0">« ${esc(d.exemples[0])} »</p>` : ''}` +
+    `<div style="padding:8px 0">` +
+      `<div style="text-align:center">` +
+        `<div class="m">${esc([d.nature, d.genre, d.registre, d.theme].filter(Boolean).join(' · '))}</div>` +
+        `<h1 style="font-size:2em;margin:10px 0 8px">${esc(d.mot)}</h1>` +
+        `<p style="font-size:1.12em;line-height:1.65;margin:10px 0">${esc(d.definition)}</p>` +
+      `</div>` +
+      `${d.explication ? `<div class="dsec-box"><span class="dsec-lbl">🧠 Explication</span>${esc(d.explication)}</div>` : ''}` +
+      `${d.casConcret ? `<div class="dsec-mini" style="margin:8px 0"><span class="dsec-lbl">🌍 Cas concret</span>${esc(d.casConcret)}</div>` : ''}` +
+      `${A(d.exemples)[0] ? `<p class="m" style="text-align:center;margin:10px 0">« ${esc(d.exemples[0])} »</p>` : ''}` +
       `<div class="row" style="justify-content:center;margin-top:16px"><button class="p" id="rmd_sp" type="button">🔊 Écouter</button><button id="rmd_ok" type="button">Fermer</button></div>` +
     `</div>`,
     close => {
-      $('#rmd_sp').onclick = () => sayPair(d.mot + '. ' + d.definition, '', 'fr');
+      $('#rmd_sp').onclick = () => sayPair(d.mot + '. ' + d.definition + (d.explication ? '. ' + d.explication : ''), '', 'fr');
       $('#rmd_ok').onclick = () => close(true);
     }
   );
@@ -4977,10 +5384,10 @@ act.readDefMode = i => {
 act.pd = () => {
   const L = fltD(), k = $('#dpk').value;
   let h = '';
-  if (k === 'list') h = '<div class="pr-cols">' + L.map(d => `<div class="pr-item"><b>${esc(d.mot)}</b> <i>${esc(d.nature)}</i><br><small>${esc(d.definition)}</small></div>`).join('') + '</div>';
-  if (k === 'table') h = '<table><tr><th>Mot</th><th>Nature</th><th>Registre</th><th>Définition</th></tr>' + L.map(d => `<tr><td>${esc(d.mot)}</td><td>${esc(d.nature)}</td><td>${esc(d.registre)}</td><td>${esc(d.definition)}</td></tr>`).join('') + '</table>';
-  if (k === 'cards') h = '<div class="pc">' + L.map(d => `<div><b>${esc(d.mot)}</b><hr>${esc(d.definition)}</div>`).join('') + '</div>';
-  $('#print').innerHTML = `<div class="pr-hdr"><strong>Mes Mots — Définitions (${L.length})</strong><span>${new Date().toLocaleDateString('fr-FR')}</span></div>` + h;
+  if (k === 'list') h = '<div class="pr-cols">' + L.map(d => `<div class="pr-item"><b>${esc(d.mot)}</b> <i>${esc(d.nature)}</i><br><small>${esc(d.definition)}</small>${d.explication ? `<br><small>${esc(d.explication)}</small>` : ''}</div>`).join('') + '</div>';
+  if (k === 'table') h = '<table><tr><th>Mot</th><th>Thème</th><th>Définition</th><th>Explication</th></tr>' + L.map(d => `<tr><td>${esc(d.mot)}</td><td>${esc(d.theme)}</td><td>${esc(d.definition)}</td><td>${esc(d.explication)}</td></tr>`).join('') + '</table>';
+  if (k === 'cards') h = '<div class="pc">' + L.map(d => `<div><b>${esc(d.mot)}</b><hr>${esc(d.definition)}${d.explication ? `<br><small>${esc(d.explication)}</small>` : ''}</div>`).join('') + '</div>';
+  $('#print').innerHTML = `<div class="pr-hdr"><strong>Mes Mots — Définitions &amp; Explications (${L.length})</strong><span>${new Date().toLocaleDateString('fr-FR')}</span></div>` + h;
   print();
 };
 
@@ -5808,6 +6215,7 @@ function vR() {
           `<option value="cl">Phrase à trous</option>` +
           `<option value="df">Flashcards Définitions (FR→FR)</option>` +
           `<option value="dq">QCM Définitions (FR→FR)</option>` +
+          `<option value="dg">Deviner le concept (Explication → Mot)</option>` +
           `<option value="c">Quiz Conjugaison</option>` +
         `</select>` +
         `<select id="rdir">` +
@@ -6124,21 +6532,28 @@ act.rs = async () => {
     return;
   }
 
-  if (m === 'df' || m === 'dq') {
-    const DP = activeDefs().filter(x => (!t || x.theme === t) && (!d || x.diff));
+  if (m === 'df' || m === 'dq' || m === 'dg') {
+    const DP = activeDefs().filter(x => (!t || x.theme === t) && (!d || x.diff) && (m !== 'dg' || x.explication || x.definition || x.casConcret));
     if (!DP.length) {
-      R.innerHTML = '<div class="card"><p class="m">Aucune définition dans cette sélection. Ajoutez d\'abord des mots dans 📖 Définitions.</p></div>';
+      R.innerHTML = '<div class="card"><p class="m">Aucune fiche dans cette sélection. Ajoutez d\'abord des notions dans 📖 Définitions.</p></div>';
       return;
     }
     if (m === 'dq' && DP.length < 4) {
       R.innerHTML = '<div class="card"><p class="m">Le QCM Définitions demande au moins 4 définitions dans cette sélection.</p></div>';
       return;
     }
-    const itD = m === 'df'
-      ? DP.filter(x => x.due <= today()).sort((a, b) => (a.box - b.box) || ((b.ko - b.ok) - (a.ko - a.ok))).slice(0, 10)
-      : shuf(DP).slice(0, 10);
+    let itD;
+    if (m === 'df') {
+      itD = DP.filter(x => x.due <= today()).sort((a, b) => (a.box - b.box) || ((b.ko - b.ok) - (a.ko - a.ok))).slice(0, 10);
+    } else if (m === 'dg') {
+      const dueD = DP.filter(x => x.due <= today()).sort((a, b) => (a.box - b.box) || ((b.ko - b.ok) - (a.ko - a.ok)));
+      const restD = shuf(DP.filter(x => x.due > today()));
+      itD = [...dueD, ...restD].slice(0, 10);
+    } else {
+      itD = shuf(DP).slice(0, 10);
+    }
     if (!itD.length) {
-      R.innerHTML = '<div class="card"><p class="m">Aucune définition due aujourd\'hui 🎉 Revenez demain ou lancez le QCM Définitions.</p></div>';
+      R.innerHTML = '<div class="card"><p class="m">Aucune définition due aujourd\'hui 🎉 Revenez demain ou lancez le QCM / Deviner le concept.</p></div>';
       return;
     }
     quiz = { m, dir: 'fr-fr', items: itD, wrong: [], i: 0, sc: 0, n: 0, matched: 0, startedAt: nowMs(), sessStart: nowMs() };
@@ -6243,11 +6658,11 @@ function quizFinishHtml(z) {
 act.revErr = () => {
   if (!quiz?.wrong?.length) return;
   const wrong = [...quiz.wrong];
-  const m = quiz.m === 'mix' ? 'mix' : quiz.m === 'c' ? 'c' : quiz.m === 'cl' ? 'cl' : (quiz.m === 'df' || quiz.m === 'dq') ? 'df' : 'f';
+  const m = quiz.m === 'mix' ? 'mix' : quiz.m === 'c' ? 'c' : quiz.m === 'cl' ? 'cl' : (quiz.m === 'df' || quiz.m === 'dq' || quiz.m === 'dg') ? (quiz.m === 'dg' ? 'dg' : 'df') : 'f';
   const items = m === 'mix' ? wrong.map(e => e.type ? e : ('definition' in e ? { type: 'def', sub: 'df', d: e } : { type: 'word', sub: 'f', w: e })) : wrong;
   quiz = { m, dir: quiz.dir || 'fr-ar', items, wrong: [], i: 0, sc: 0, n: 0, matched: 0, startedAt: nowMs(), sessStart: nowMs() };
   if (m === 'mix') nqMix();
-  else if (m === 'df' || m === 'dq') nqDef();
+  else if (m === 'df' || m === 'dq' || m === 'dg') nqDef();
   else if (m === 'c') nqConj();
   else if (m === 'cl') nqCloze();
   else nq();
@@ -6256,6 +6671,14 @@ act.revErr = () => {
 function currentWordItem() {
   const it = quiz?.items?.[quiz.i];
   return it && (it.type === 'word' || it.type === 'def') ? (it.w || it.d) : it;
+}
+
+function maskConceptWord(txt, mot) {
+  const s = String(txt || '');
+  const cleanMot = String(mot || '').trim();
+  if (!s || !cleanMot) return s;
+  const escRe = cleanMot.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return s.replace(new RegExp(escRe, 'gi'), '[…]');
 }
 
 function nqDef(forcedDef = null, forcedMode = '') {
@@ -6267,7 +6690,8 @@ function nqDef(forcedDef = null, forcedMode = '') {
   }
   const mode = forcedMode || z.m;
   const pct = Math.round(((z.i + 1) / z.items.length) * 100);
-  const h = `<div class="card fade-in"><div class="row" style="justify-content:space-between;margin-top:0"><span class="m">${z.i + 1} / ${z.items.length}</span><span class="tag acc">FR → FR</span></div><div class="pbar"><div style="width:${pct}%"></div></div>`;
+  const badgeLbl = mode === 'dg' ? '🧠 Explication → Mot' : 'FR → FR';
+  const h = `<div class="card fade-in"><div class="row" style="justify-content:space-between;margin-top:0"><span class="m">${z.i + 1} / ${z.items.length}</span><span class="tag acc">${badgeLbl}</span></div><div class="pbar"><div style="width:${pct}%"></div></div>`;
   const nx = '<div class="row"><button class="p" id="nx" data-a="nx" type="button" hidden>Suivant (Entrée)</button></div></div>';
   const promptHtml = `<h2>${esc(d.mot)} <button class="ico" data-a="spd" data-i="${esc(d.id)}" type="button" title="Écouter (R)">🔊</button></h2>`;
 
@@ -6275,7 +6699,9 @@ function nqDef(forcedDef = null, forcedMode = '') {
     const ex = A(d.exemples)[0] || '';
     R.innerHTML = h + promptHtml +
       `<div id="bk" class="fade-in" hidden>` +
-        `<p><b>Définition :</b> ${esc(d.definition)}</p>` +
+        `<div class="dsec-lead"><span class="dsec-lbl">📌 Définition</span>${esc(d.definition)}</div>` +
+        `${d.explication ? `<div class="dsec-box"><span class="dsec-lbl">🧠 Explication</span>${esc(d.explication)}</div>` : ''}` +
+        `${d.casConcret ? `<div class="dsec-mini" style="margin:6px 0"><span class="dsec-lbl">🌍 Cas concret</span>${esc(d.casConcret)}</div>` : ''}` +
         `${ex ? `<p class="m">• ${highlightWord(ex, d.mot)}</p>` : ''}` +
         `${A(d.synonymes).length ? `<p class="m">Synonymes : ${A(d.synonymes).map(esc).join(', ')}</p>` : ''}` +
       `</div>` +
@@ -6288,7 +6714,71 @@ function nqDef(forcedDef = null, forcedMode = '') {
     R.innerHTML = h + promptHtml +
       `<div style="display:grid;gap:8px">${z.opts.map((o, k) => `<button data-a="ch" data-i="${k}" type="button" style="text-align:left"><span class="m" style="font-size:.78em;margin-right:6px">[${k + 1}]</span>${esc(o.definition)}</button>`).join('')}</div>` + nx;
   }
+
+  if (mode === 'dg') {
+    const clueExpl = maskConceptWord(d.explication || d.definition, d.mot);
+    const clueDef = d.explication && d.definition ? maskConceptWord(d.definition, d.mot) : '';
+    const clueCas = d.casConcret ? maskConceptWord(d.casConcret, d.mot) : '';
+    R.innerHTML = h +
+      `<div class="wtags" style="margin-bottom:8px">${d.theme ? `<span class="tag">${esc(d.theme)}</span>` : ''}${d.nature ? `<span class="tag box">${esc(d.nature)}</span>` : ''}<span class="tag lvl-badge">${esc(normCecr(d.niveau))}</span></div>` +
+      `<div class="dsec-box"><span class="dsec-lbl">${d.explication ? '🧠 Explication' : '📌 Définition'}</span>${esc(clueExpl)}</div>` +
+      `${clueDef ? `<div class="dsec-mini" style="margin:6px 0"><span class="dsec-lbl">📌 Définition courte</span>${esc(clueDef)}</div>` : ''}` +
+      `${clueCas ? `<div class="dsec-mini" style="margin:6px 0"><span class="dsec-lbl">🌍 Cas concret</span>${esc(clueCas)}</div>` : ''}` +
+      `<div class="row" style="margin-top:10px">` +
+        `<input id="andg" placeholder="Quel est ce mot ou concept ?">` +
+        `<button class="p" data-a="vldg" id="vbdg" type="button">Valider</button>` +
+        `<button class="sm" data-a="hintDg" id="hntdg" type="button" title="Afficher la 1re lettre">💡 Indice</button>` +
+        `<button class="sm" data-a="rvDg" id="rvdg" type="button">🤷 Révéler</button>` +
+      `</div>` +
+      `<p id="fbdg"></p>` + nx;
+    $('#andg')?.focus();
+    if ($('#andg')) {
+      $('#andg').onkeydown = e => {
+        if (e.key === 'Enter') {
+          if (!$('#vbdg').disabled) act.vldg();
+          else if (!$('#nx').hidden) act.nx();
+        }
+      };
+    }
+  }
 }
+
+act.hintDg = () => {
+  const d = currentWordItem();
+  if (!d || !$('#fbdg')) return;
+  const clean = d.mot.trim();
+  $('#fbdg').innerHTML = `<span class="m">💡 Indice : commence par « <b>${esc(clean[0] || '')}</b> » · ${clean.length} caractères${d.registre ? ` · registre ${esc(d.registre)}` : ''}</span>`;
+  $('#andg')?.focus();
+};
+
+act.vldg = async () => {
+  const d = currentWordItem();
+  if (!d || $('#vbdg')?.disabled) return;
+  const ok = normAnswerFr($('#andg').value) === normAnswerFr(d.mot);
+  await grade(d, ok);
+  $('#fbdg').innerHTML =
+    `<span style="color:${ok ? 'var(--ok)' : 'var(--ko)'};font-weight:700">${ok ? '✓ Exact ! ' : '✗ Réponse : '}${esc(d.mot)}</span>` +
+    (d.confusion ? `<div class="dsec-mini warn" style="margin-top:6px"><span class="dsec-lbl">⚠️ Nuance</span>${esc(d.confusion)}</div>` : '');
+  $('#vbdg').disabled = true;
+  if ($('#rvdg')) $('#rvdg').disabled = true;
+  if ($('#hntdg')) $('#hntdg').disabled = true;
+  $('#nx').hidden = false;
+  $('#nx').focus();
+};
+
+act.rvDg = async () => {
+  const d = currentWordItem();
+  if (!d || $('#rvdg')?.disabled) return;
+  await grade(d, false);
+  $('#fbdg').innerHTML =
+    `<span style="color:var(--ko);font-weight:700">Réponse : ${esc(d.mot)}</span>` +
+    (d.definition ? `<p class="m" style="margin:4px 0 0">${esc(d.definition)}</p>` : '');
+  $('#vbdg').disabled = true;
+  $('#rvdg').disabled = true;
+  if ($('#hntdg')) $('#hntdg').disabled = true;
+  $('#nx').hidden = false;
+  $('#nx').focus();
+};
 
 function nq(forcedWord = null, forcedMode = '') {
   const z = quiz, w = forcedWord || currentWordItem(), R = $('#rv');
@@ -6349,13 +6839,13 @@ act.gr = async i => {
   if (w) await grade(w, i === '1');
   quiz.i++;
   if (quiz.m === 'mix') nqMix();
-  else if (quiz.m === 'df' || quiz.m === 'dq') nqDef();
+  else if (quiz.m === 'df' || quiz.m === 'dq' || quiz.m === 'dg') nqDef();
   else nq();
 };
 act.nx = () => {
   quiz.i++;
   if (quiz.m === 'mix') nqMix();
-  else if (quiz.m === 'df' || quiz.m === 'dq') nqDef();
+  else if (quiz.m === 'df' || quiz.m === 'dq' || quiz.m === 'dg') nqDef();
   else if (quiz.m === 'c') nqConj();
   else if (quiz.m === 'cl') nqCloze();
   else nq();
