@@ -940,12 +940,14 @@ h2,h3,h4{margin:.35em 0;letter-spacing:-.015em}
   .desk-only{display:none!important}
   .tmr-goal{display:none}
   header{padding:8px 10px;gap:6px;flex-wrap:nowrap}
-  .brand{gap:7px;font-size:.96em;white-space:nowrap;flex-shrink:0;padding-right:0}
+  .brand{gap:6px;font-size:.96em;white-space:nowrap;flex:0 1 auto;min-width:0;padding-right:0}
   .brand .logo-svg{width:28px;height:28px;border-radius:8px}
-  .brand .logo-wide{height:30px;max-width:128px;border-radius:9px}
+  .brand .logo-wide{height:27px;width:auto;max-width:110px;border-radius:8px}
   .brand span{display:inline}
-  .hactions{flex-wrap:nowrap;gap:4px;margin-left:auto;overflow:visible}
-  .hactions button.sm,.hactions .badge{padding:5px 8px;font-size:.82em;white-space:nowrap}
+  .hactions{flex-wrap:nowrap;gap:4px;margin-left:auto;flex-shrink:0;overflow:visible}
+  .hactions button.sm{padding:5px 7px;font-size:.8em;min-width:34px;min-height:34px;justify-content:center;white-space:nowrap;flex-shrink:0}
+  .hactions .badge{padding:4px 7px;font-size:.76em;white-space:nowrap;flex-shrink:0}
+  #menuBtn{background:var(--c2);font-weight:700}
   nav{
     display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
     position:fixed;bottom:0;left:0;right:0;
@@ -1087,7 +1089,7 @@ h2,h3,h4{margin:.35em 0;letter-spacing:-.015em}
 
 <header id="hd" hidden>
   <span class="brand" aria-label="Mes Mots">
-    <svg class="logo-wide" aria-hidden="true"><use href="#mm-logo-wide"/></svg>
+    <svg class="logo-wide" viewBox="0 0 154 38" aria-hidden="true"><use href="#mm-logo-wide"/></svg>
   </span>
   <nav id="nav"></nav>
   <div class="hactions">
@@ -5627,7 +5629,7 @@ act.readDefMode = i => {
         `<h1 style="font-size:2em;margin:10px 0 8px">${esc(d.mot)}</h1>` +
         `<p style="font-size:1.12em;line-height:1.65;margin:10px 0">${esc(d.definition)}</p>` +
       `</div>` +
-      `${d.explication ? `<div class="dsec-box"><span class="dsec-lbl">üß† Explication</span>${esc(d.explication)}</div>` : ''}` +
+      `${d.explication ? `<div class="dsec-box"><span class="dsec-lbl">Ì†æÌ∑† Explication</span>${esc(d.explication)}</div>` : ''}` +
       `${d.casConcret ? `<div class="dsec-mini" style="margin:8px 0"><span class="dsec-lbl">üåç Cas concret</span>${esc(d.casConcret)}</div>` : ''}` +
       `${A(d.exemples)[0] ? `<p class="m" style="text-align:center;margin:10px 0">¬´ ${esc(d.exemples[0])} ¬ª</p>` : ''}` +
       `<div class="row" style="justify-content:center;margin-top:16px"><button class="p" id="rmd_sp" type="button">üîä √âcouter</button><button id="rmd_ok" type="button">Fermer</button></div>` +
