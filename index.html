@@ -645,16 +645,14 @@ button.tag:hover{filter:brightness(.95)}
 .fam-chip{cursor:pointer;border:1px dashed color-mix(in srgb,var(--p) 45%,var(--b));background:var(--c2);color:var(--t);border-radius:999px;padding:2px 10px;font-size:.82em;font-weight:600}
 .fam-chip:hover{background:var(--ps);color:var(--p);border-style:solid}
 @media(max-width:600px){.rule-cmp{grid-template-columns:1fr}}
+.cor-diff{line-height:1.72;padding:12px 14px;border-radius:12px;background:var(--c2);border:1px solid var(--b);white-space:pre-wrap}
+.cor-del{background:color-mix(in srgb,var(--ko) 16%,transparent);color:var(--ko);text-decoration:line-through;padding:1px 4px;border-radius:4px}
+.cor-ins{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);text-decoration:none;font-weight:700;padding:1px 4px;border-radius:4px}
+.cor-err{padding:11px 13px;border-radius:12px;background:var(--c2);border:1px solid var(--b);margin:8px 0}
+.cor-err-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.cor-score-ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
 .exline{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px dashed color-mix(in srgb,var(--b) 70%,transparent)}
 .exline:last-child{border-bottom:none}
-.exline.karaoke{background:color-mix(in srgb,var(--accs) 65%,transparent);border-radius:10px;padding:7px 10px}
-.chat-wrap{display:flex;flex-direction:column;gap:10px;margin:8px 0}
-.bubble{display:flex;gap:10px;align-items:flex-start;max-width:90%}
-.bubble.right{align-self:flex-end;flex-direction:row-reverse}
-.av{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:.82em;color:#fff;flex:0 0 auto}
-.bmsg{background:var(--c2);border:1px solid var(--b);border-radius:14px;padding:10px 13px;flex:1}
-.bubble.right .bmsg{background:color-mix(in srgb,var(--ps) 55%,var(--c));border-color:color-mix(in srgb,var(--p) 30%,var(--b))}
-.bubble.karaoke .bmsg{outline:2px solid var(--acc);background:var(--accs)}
 .wlink{background:none;border:none;padding:0 2px;color:var(--p);font-weight:700;text-decoration:underline dotted;cursor:pointer;border-radius:4px}
 .mob-only{display:none}
 .qmenu-list{display:grid;gap:8px;margin-top:12px}
@@ -791,7 +789,7 @@ h2,h3,h4{margin:.35em 0;letter-spacing:-.015em}
   .card{break-inside:avoid}
 }
 </style>
-<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
+</head>
 <body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -933,7 +931,7 @@ let S, K, SALT, PIN_VAL = '', cur, curD, curV, quiz, fails = 0, via = '', idle, 
 let lastInteractionMs = nowMs(), timerPaused = false, unsavedTimerSecs = 0;
 let syncInFlight = false, syncPending = false, syncTimer = null, toastTimer = null;
 let allExpanded = false, showWordOpts = false, allDefExpanded = false, showDefOpts = false, chartMetric = 'mins', extractList = [], defExtractList = [], sugRules = [], backupBannerDismissed = false;
-let wordDensity = 'cozy', defDensity = 'cozy', defStyle = 'detail', rpState = null, lectureTab = 'daily', autoBookTriedToday = '', autoReadTriedToday = '';
+let wordDensity = 'cozy', defDensity = 'cozy', defStyle = 'detail', lectureTab = 'daily', rulesTab = 'correct', corMode = 'fautes', corDraftText = '', corCurrentResult = null, autoBookTriedToday = '', autoReadTriedToday = '';
 let verbSugg = [...SUGG_VERBES];
 
 const def = () => ({
@@ -945,6 +943,7 @@ const def = () => ({
   readings: [],
   dailyReading: { date: '', source: 'auto', level: 'B1-B2', data: null },
   notes: [],
+  corrections: [],
   queue: [],
   days: {},
   visits: {
@@ -969,6 +968,8 @@ const def = () => ({
     ttsRate: 1,
     ttsMode: 'both',
     revDir: 'fr-ar',
+    revLimit: 20,
+    revScope: 'due',
     theme: matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'emerald',
     dark: matchMedia('(prefers-color-scheme:dark)').matches,
     accent: '',
@@ -976,6 +977,7 @@ const def = () => ({
     colorblind: false,
     arSize: 1.38,
     density: 'cozy',
+    defDensity: 'cozy',
     haptic: true,
     sfx: false,
     startTab: 'w',
@@ -1173,6 +1175,7 @@ function applyPrefs() {
     root.style.removeProperty('--ps');
   }
   wordDensity = ['compact', 'cozy', 'grid'].includes(c.density) ? c.density : 'cozy';
+  defDensity = ['compact', 'cozy', 'grid'].includes(c.defDensity) ? c.defDensity : 'cozy';
 }
 
 function applyTheme(th) {
@@ -1235,6 +1238,7 @@ function ensureVisits() {
   if (!Array.isArray(S.readings)) S.readings = [];
   if (!S.dailyReading || typeof S.dailyReading !== 'object') S.dailyReading = { date: '', source: 'auto', level: 'B1-B2', data: null };
   if (!Array.isArray(S.notes)) S.notes = [];
+  if (!Array.isArray(S.corrections)) S.corrections = [];
 }
 
 function recordSession() {
@@ -1251,7 +1255,7 @@ function recordSession() {
 
 function isInActiveQuiz() {
   const curTab = document.querySelector('#nav button.on')?.dataset.i;
-  return curTab === 'r' && Boolean(quiz) && Boolean($('#rv')?.querySelector('button,input'));
+  return curTab === 'r' && Boolean(quiz) && !quiz.done && Boolean($('#rv')?.querySelector('button,input'));
 }
 
 function addActiveSec(sec, inQuiz = false) {
@@ -1503,6 +1507,29 @@ function normBook(b, fallbackTime = nowMs()) {
   };
 }
 
+function normCorrection(c, fallbackTime = nowMs()) {
+  return {
+    id: c.id || uid(),
+    date: String(c.date || today()),
+    mode: String(c.mode || 'fautes'),
+    original: String(c.original || ''),
+    corrected: String(c.corrected || ''),
+    summary: String(c.summary || ''),
+    advice: String(c.advice || ''),
+    errors: A(c.errors).map(e => ({
+      type: String(e?.type || 'Grammaire'),
+      before: String(e?.before || ''),
+      after: String(e?.after || ''),
+      explanation: String(e?.explanation || ''),
+      ruleTitle: String(e?.ruleTitle || ''),
+      ruleMemo: String(e?.ruleMemo || '')
+    })),
+    updatedAt: Number(c.updatedAt) || fallbackTime,
+    deleted: Boolean(c.deleted),
+    deletedAt: Number(c.deletedAt) || 0
+  };
+}
+
 function mergeHistory(h1, h2) {
   const seen = new Set();
   const out = [];
@@ -1653,6 +1680,7 @@ function mergeState(remote) {
   S.books = mergeByIdOrTitle(S.books, remote.books, normBook, x => x.id || x.title.toLowerCase());
   S.readings = mergeByIdOrTitle(S.readings, remote.readings, normReading, x => x.id || x.title.toLowerCase());
   S.notes = mergeByIdOrTitle(S.notes, remote.notes, normNote, x => (x.title || '').toLowerCase() || x.id);
+  S.corrections = mergeByIdOrTitle(S.corrections, remote.corrections, normCorrection, x => x.id);
 
   if (Array.isArray(remote.queue)) {
     const qSet = new Set([...S.queue, ...remote.queue].map(x => String(x || '').trim()).filter(Boolean));
@@ -1680,6 +1708,7 @@ const activeVerbs = () => A(S?.verbs).filter(v => !v.deleted);
 const activeBooks = () => A(S?.books).filter(b => !b.deleted);
 const activeReadings = () => A(S?.readings).filter(r => !r.deleted);
 const activeNotes = () => A(S?.notes).filter(n => !n.deleted);
+const activeCorrections = () => A(S?.corrections).filter(c => !c.deleted);
 
 function setSyncIndicator(state, title = '') {
   const dots = [$('#syncDot'), $('#syncDotMob')].filter(Boolean);
@@ -1725,7 +1754,7 @@ async function syncGist(silent = false) {
   try {
     let gistId = (gh.gistId || '').trim();
     if (!gistId) {
-      const payloadData = await encryptPayload({ words: S.words, defs: S.defs, verbs: S.verbs, books: S.books, readings: S.readings, notes: S.notes, queue: S.queue, days: S.days, visits: S.visits, cfg: { updatedAt: S.cfg.updatedAt } }, K, SALT);
+      const payloadData = await encryptPayload({ words: S.words, defs: S.defs, verbs: S.verbs, books: S.books, readings: S.readings, notes: S.notes, corrections: S.corrections, queue: S.queue, days: S.days, visits: S.visits, cfg: { updatedAt: S.cfg.updatedAt } }, K, SALT);
       const res = await fetch('https://api.github.com/gists', {
         method: 'POST',
         headers,
@@ -1754,7 +1783,7 @@ async function syncGist(silent = false) {
         }
         mergeState(remoteObj);
       }
-      const nextBlob = await encryptPayload({ words: S.words, defs: S.defs, verbs: S.verbs, books: S.books, readings: S.readings, notes: S.notes, queue: S.queue, days: S.days, visits: S.visits, cfg: { updatedAt: nowMs() } }, K, SALT);
+      const nextBlob = await encryptPayload({ words: S.words, defs: S.defs, verbs: S.verbs, books: S.books, readings: S.readings, notes: S.notes, corrections: S.corrections, queue: S.queue, days: S.days, visits: S.visits, cfg: { updatedAt: nowMs() } }, K, SALT);
       const patchRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(gistId), {
         method: 'PATCH',
         headers,
@@ -1776,7 +1805,7 @@ async function syncGist(silent = false) {
     if (curTab === 'd' && !$('#dres')?.innerHTML) rDL();
     if (curTab === 'v' && !$('#vr')?.innerHTML) vL();
     if (curTab === 'h') vH();
-    if (curTab === 'n') rN();
+    if (curTab === 'n') vN();
     if (curTab === 'r' && !quiz) vR();
     if (curTab === 's') vS();
     if ($('#st_gh')) $('#st_gh').textContent = '✅ Synchronisé (' + S.cfg.gh.lastSync + ')';
@@ -1834,6 +1863,7 @@ async function unlock() {
       S.books = A(S.books).map(bk => normBook(bk, baseTime));
       S.readings = A(S.readings).map(rd => normReading(rd, baseTime));
       S.notes = A(S.notes).map(nt => normNote(nt, baseTime));
+      S.corrections = A(S.corrections).map(cr => normCorrection(cr, baseTime));
       if ('stories' in S) delete S.stories;
       S.days = S.days && typeof S.days === 'object' ? S.days : {};
       ensureVisits();
@@ -1889,7 +1919,7 @@ $('#rst').onclick = async () => {
 
 function renderNav(activeTab = '') {
   const curTab = activeTab || document.querySelector('#nav button.on')?.dataset.i || ($('#setBtn')?.classList.contains('on') ? 's' : 'w');
-  const dueCnt = S ? (activeWords().filter(w => w.due <= today()).length + activeDefs().filter(d => d.due <= today()).length) : 0;
+  const dueCnt = S ? activeWords().filter(w => w.due <= today()).length : 0;
   $('#nav').innerHTML = Object.entries(TABS)
     .map(([k, [ic, lb]]) => {
       const badge = (k === 'r' && dueCnt > 0) ? `<span class="nav-cnt">${dueCnt > 99 ? '99+' : dueCnt}</span>` : '';
@@ -2015,6 +2045,7 @@ act.gsearch = () => {
             close(true);
             if (tab === 'b') { lectureTab = 'books'; go('h'); }
             else if (tab === 'h') { lectureTab = 'daily'; go('h'); }
+            else if (tab === 'n') { rulesTab = 'rules'; go('n'); }
             else go(tab);
             setTimeout(() => {
               if (tab === 'w' && $('#q')) { $('#q').value = qv; rL(); }
@@ -2059,29 +2090,21 @@ document.addEventListener('keydown', e => {
   }
 
   const curTab = document.querySelector('#nav button.on')?.dataset.i;
-  if (curTab === 'r' && quiz && quiz.items?.[quiz.i]) {
+  if (curTab === 'r' && quiz && !quiz.done && quiz.items?.[quiz.i]) {
     const curIt = quiz.items[quiz.i];
-    if (quiz.m === 'f' || quiz.m === 'df' || (quiz.m === 'mix' && (curIt?.type === 'word' || curIt?.type === 'def') && (curIt?.sub === 'f' || curIt?.sub === 'df' || curIt?.kind === 'f'))) {
-      if (e.code === 'Space') {
-        e.preventDefault();
-        if (!$('#b1')?.hidden) act.rv1();
-      } else if (e.key === '1' && !$('#bt')?.hidden) {
-        act.gr('0');
-      } else if (e.key === '2' && !$('#bt')?.hidden) {
-        act.gr('1');
-      } else if (e.key.toLowerCase() === 'r') {
-        const wObj = curIt?.w || curIt?.d || curIt;
-        if (quiz.m === 'df' || curIt?.type === 'def') act.spd(wObj.id);
-        else act.sp(wObj.id);
-      }
-    } else if (quiz.m === 'q' || quiz.m === 'dq' || (quiz.m === 'mix' && (curIt?.type === 'word' || curIt?.type === 'def') && (curIt?.sub === 'q' || curIt?.sub === 'dq' || curIt?.kind === 'q'))) {
-      const idx = ['1', '2', '3', '4'].indexOf(e.key);
-      if (idx !== -1) {
-        const btns = document.querySelectorAll('[data-a=ch]');
-        if (btns[idx] && !btns[idx].disabled) act.ch(String(idx), btns[idx]);
-      } else if (e.key === 'Enter' && !$('#nx')?.hidden) {
-        act.nx();
-      }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      act.stopQuiz();
+    } else if (e.code === 'Space') {
+      e.preventDefault();
+      if (!$('#b1')?.hidden) act.rv1();
+    } else if (e.key === '1' && !$('#bt')?.hidden) {
+      act.gr('0');
+    } else if (e.key === '2' && !$('#bt')?.hidden) {
+      act.gr('1');
+    } else if (e.key.toLowerCase() === 'r') {
+      const wObj = curIt?.w || curIt;
+      if (wObj?.id) act.sp(wObj.id);
     }
   }
 });
@@ -3227,6 +3250,12 @@ function tenseTimeSpan(tName) {
   return 'pres';
 }
 
+function splitPronoun(full) {
+  const m = String(full || '').match(/^(je|j'|tu|il\/elle\/on|il\/elle|il|elle|on|nous|vous|ils\/elles|ils|elles)\s+(.+)$/i);
+  if (m) return { pron: m[1], form: m[2] };
+  return { pron: '', form: String(full || '') };
+}
+
 function formatVerbFormHtml(raw, idx) {
   const txt = String(raw || '').trim();
   if (!txt) return '<span class="m">—</span>';
@@ -3891,6 +3920,8 @@ act.addReadToDef = async (_, el) => {
     const nd = sanitizeAiDef(j, mot);
     nd.updatedAt = nowMs();
     S.defs.unshift(nd);
+    ensureVisits();
+    S.visits.unsavedCount++;
     mark(false);
     await save();
     scheduleSync();
@@ -4263,11 +4294,13 @@ act.addBookWord = async (_, el) => {
   el.disabled = true;
   el.textContent = '⏳…';
   try {
-    const j = await ai(buildWordPrompt(mot), WORD_SCHEMA, '', 'word:' + mot.toLowerCase());
+    const j = await ai(buildWordPrompt(mot), WORD_SCHEMA, '', 'w:' + mot.toLowerCase());
     const nw = sanitizeAiWord(j, mot);
     if (ctx && !nw.note) nw.note = 'Vu dans une lecture : ' + ctx;
     nw.updatedAt = nowMs();
     S.words.unshift(nw);
+    ensureVisits();
+    S.visits.unsavedCount++;
     mark(false);
     await save();
     scheduleSync();
@@ -4482,8 +4515,10 @@ function vD() {
     $('#dstyle').onchange = () => { defStyle = $('#dstyle').value || 'detail'; };
   }
   if ($('#dfdens')) {
-    $('#dfdens').onchange = () => {
+    $('#dfdens').onchange = async () => {
       defDensity = $('#dfdens').value;
+      S.cfg.defDensity = defDensity;
+      await save();
       rDL();
     };
   }
@@ -4796,6 +4831,7 @@ act.openDefCompare = () => {
         scheduleSync();
         toast(`${items.length} fiche(s) ajoutée(s) à Définitions ✅`);
         renderNav();
+        streak();
         if (document.querySelector('#nav button.on')?.dataset.i === 'd') rDL();
       };
       const runCompare = async () => {
@@ -5409,6 +5445,345 @@ function noteCats() {
 }
 
 function vN() {
+  const notesCount = activeNotes().length;
+  $('#mn').innerHTML =
+    `<div class="row" style="margin-top:0">` +
+      `<button class="sm ${rulesTab === 'correct' ? 'on' : ''}" data-a="ruleTab" data-i="correct" type="button">✍️ Correcteur de texte</button>` +
+      `<button class="sm ${rulesTab === 'rules' ? 'on' : ''}" data-a="ruleTab" data-i="rules" type="button">📒 Mes Règles (${notesCount})</button>` +
+    `</div>` +
+    `<div id="rulesBody"></div>`;
+  if (rulesTab === 'rules') renderRulesNotebookView();
+  else renderCorrectorView();
+}
+
+act.ruleTab = t => {
+  act.stopTts();
+  rulesTab = t === 'rules' ? 'rules' : 'correct';
+  vN();
+};
+
+/* ---- Correcteur de texte grammatical (100 % français) ---- */
+const COR_MODE_LABELS = {
+  fautes: '🎯 Correction des fautes (fidèle)',
+  naturel: '💬 Naturel & fluide',
+  pro: '💼 Professionnel / Formel',
+  soutenu: '🎓 Soutenu / Académique'
+};
+
+function wordDiffHtml(orig, corr) {
+  const oStr = String(orig || ''), cStr = String(corr || '');
+  if (oStr.trim() === cStr.trim()) {
+    return `<div class="cor-diff">${esc(cStr)}</div>`;
+  }
+  const tok = s => s.match(/\S+\s*/g) || [];
+  const a = tok(oStr), b = tok(cStr);
+  if (a.length * b.length > 160000) {
+    return `<div class="rule-cmp"><div class="rule-bad"><b>Original</b><div style="white-space:pre-wrap;margin-top:4px">${esc(oStr)}</div></div><div class="rule-good"><b>Corrigé</b><div style="white-space:pre-wrap;margin-top:4px">${esc(cStr)}</div></div></div>`;
+  }
+  const n = a.length, m = b.length;
+  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      dp[i][j] = a[i] === b[j] ? 1 + dp[i + 1][j + 1] : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  const parts = [];
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (a[i] === b[j]) {
+      parts.push(esc(a[i]));
+      i++; j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      parts.push(`<del class="cor-del">${esc(a[i].trimEnd())}</del>${/\s+$/.test(a[i]) ? ' ' : ''}`);
+      i++;
+    } else {
+      parts.push(`<ins class="cor-ins">${esc(b[j].trimEnd())}</ins>${/\s+$/.test(b[j]) ? ' ' : ''}`);
+      j++;
+    }
+  }
+  while (i < n) {
+    parts.push(`<del class="cor-del">${esc(a[i].trimEnd())}</del>${/\s+$/.test(a[i]) ? ' ' : ''}`);
+    i++;
+  }
+  while (j < m) {
+    parts.push(`<ins class="cor-ins">${esc(b[j].trimEnd())}</ins>${/\s+$/.test(b[j]) ? ' ' : ''}`);
+    j++;
+  }
+  return `<div class="cor-diff">${parts.join('')}</div>`;
+}
+
+function mapCorCatToNoteCat(t) {
+  const s = String(t || '').toLowerCase();
+  if (s.includes('conjug')) return 'Conjugaison';
+  if (s.includes('ortho')) return 'Orthographe';
+  if (s.includes('synt') || s.includes('prépos') || s.includes('prepos') || s.includes('ponct')) return 'Syntaxe';
+  if (s.includes('style') || s.includes('vocab') || s.includes('lexi') || s.includes('nuance')) return 'Pièges & nuances';
+  return 'Grammaire';
+}
+
+function renderCorrectorResult() {
+  const box = $('#cor_res');
+  if (!box) return;
+  const res = corCurrentResult;
+  if (!res) { box.innerHTML = ''; return; }
+  const errs = A(res.errors);
+  const existingTitles = new Set(activeNotes().map(n => n.title.toLowerCase()));
+  const modeLbl = COR_MODE_LABELS[res.mode] || COR_MODE_LABELS.fautes;
+  const noDiff = res.corrected.trim() === res.original.trim() && !errs.length;
+
+  box.innerHTML =
+    `<div class="card fade-in" style="background:var(--c)">` +
+      `<div class="row" style="justify-content:space-between;margin-top:0">` +
+        `<div>` +
+          `<span class="tag ${noDiff ? 'cor-score-ok' : 'acc'}">${noDiff ? '✓ Aucune faute détectée' : `${errs.length || 1} point(s) corrigé(s)`}</span> ` +
+          `<span class="tag box">${esc(modeLbl)}</span>` +
+        `</div>` +
+        `<div class="row" style="margin:0">` +
+          `<button class="sm p" data-a="copy" data-c="${esc(res.corrected)}" type="button">📋 Copier le corrigé</button>` +
+          `<button class="sm" data-a="spCor" type="button">🔊 Écouter</button>` +
+          `<button class="sm" data-a="stopTts" type="button">⏹️</button>` +
+        `</div>` +
+      `</div>` +
+      (res.summary ? `<p class="m" style="margin:6px 0">${esc(res.summary)}</p>` : '') +
+      `<div style="margin-top:8px"><span class="dsec-lbl">✅ Texte corrigé</span><div class="dsec-lead" style="white-space:pre-wrap;margin-top:4px">${esc(res.corrected)}</div></div>` +
+      (!noDiff ? `<div style="margin-top:10px"><span class="dsec-lbl">🔍 Comparaison visuelle</span><div style="margin-top:4px">${wordDiffHtml(res.original, res.corrected)}</div></div>` : '') +
+      (errs.length ? `<div style="margin-top:12px"><span class="dsec-lbl">📚 Explications grammaticales (${errs.length})</span>` + errs.map((er, idx) => {
+        const ruleT = (er.ruleTitle || `${er.type} : ${er.after || er.before}`).trim();
+        const saved = existingTitles.has(ruleT.toLowerCase());
+        return `<div class="cor-err">` +
+          `<div class="cor-err-hdr">` +
+            `<div><span class="tag">${esc(er.type || 'Grammaire')}</span> ${er.before ? `<del class="cor-del">${esc(er.before)}</del> → ` : ''}<ins class="cor-ins">${esc(er.after)}</ins></div>` +
+            `<button class="sm ${saved ? '' : 'p'}" data-a="corAddRule" data-i="${idx}" type="button" ${saved ? 'disabled' : ''}>${saved ? '✓ Dans mes Règles' : '📒 + Ajouter à mes Règles'}</button>` +
+          `</div>` +
+          `<div style="font-size:.94em;line-height:1.5">${esc(er.explanation)}</div>` +
+          (er.ruleMemo ? `<div class="m" style="margin-top:4px">💡 ${esc(er.ruleMemo)}</div>` : '') +
+        `</div>`;
+      }).join('') + `</div>` : '') +
+      (res.advice ? `<div class="vnote" style="margin-top:10px">💡 <b>Conseil général :</b> ${esc(res.advice)}</div>` : '') +
+    `</div>`;
+}
+
+function renderCorrectorHistory() {
+  const box = $('#cor_hist');
+  if (!box) return;
+  const list = activeCorrections();
+  box.innerHTML = list.length ? list.map(c =>
+    `<div class="card" style="padding:13px 16px;margin:10px 0">` +
+      `<div class="row" style="justify-content:space-between;margin-top:0">` +
+        `<span><span class="tag">${esc(c.date)}</span> <span class="tag box">${esc(COR_MODE_LABELS[c.mode] || c.mode)}</span> <span class="m">${c.errors.length ? `${c.errors.length} correction(s)` : '✓ Parfait'}</span></span>` +
+        `<div class="row" style="margin:0">` +
+          `<button class="sm" data-a="loadCorHist" data-i="${esc(c.id)}" type="button">📂 Revoir</button>` +
+          `<button class="ico" data-a="copy" data-c="${esc(c.corrected)}" type="button" title="Copier le corrigé">📋</button>` +
+          `<button class="ico danger" data-a="delCorHist" data-i="${esc(c.id)}" type="button" title="Supprimer">🗑️</button>` +
+        `</div>` +
+      `</div>` +
+      `<p class="m" style="margin:6px 0 2px"><b>Texte :</b> ${esc(c.original.slice(0, 140))}${c.original.length > 140 ? '…' : ''}</p>` +
+      `<p style="margin:2px 0 0"><b>Corrigé :</b> ${esc(c.corrected.slice(0, 160))}${c.corrected.length > 160 ? '…' : ''}</p>` +
+    `</div>`
+  ).join('') : emptySvg('Aucune correction archivée', 'Vos textes corrigés apparaîtront ici automatiquement pour pouvoir les relire ou réviser vos fautes.');
+}
+
+function renderCorrectorView() {
+  const box = $('#rulesBody');
+  if (!box) return;
+  const histN = activeCorrections().length;
+  box.innerHTML =
+    `<div class="card hero-rev">` +
+      `<div class="row" style="justify-content:space-between;margin-top:0"><b>✍️ Correcteur de texte grammatical (FR)</b><span class="tag acc">Grammaire · Conjugaison · Style</span></div>` +
+      `<p class="m">Collez une phrase, un e-mail ou un paragraphe complet en français : l'IA corrige vos fautes, montre les modifications et explique chaque règle.</p>` +
+      `<textarea id="cor_in" style="min-height:135px" placeholder="Écrivez ou collez votre texte en français ici…">${esc(corDraftText)}</textarea>` +
+      `<div class="row" style="margin-top:10px">` +
+        `<select id="cor_mode">` +
+          Object.entries(COR_MODE_LABELS).map(([k, lbl]) => `<option value="${k}" ${corMode === k ? 'selected' : ''}>${lbl}</option>`).join('') +
+        `</select>` +
+        `<button class="p" data-a="runCorrect" type="button">✨ Corriger le texte</button>` +
+        `<button data-a="clrCorrect" type="button">🧹 Effacer</button>` +
+      `</div>` +
+      `<p id="st_cor" class="m"></p>` +
+      `<div id="cor_res"></div>` +
+    `</div>` +
+    `<div class="row" style="justify-content:space-between"><b>Historique des corrections (${histN})</b></div>` +
+    `<div id="cor_hist"></div>`;
+
+  if ($('#cor_in')) {
+    $('#cor_in').oninput = () => { corDraftText = $('#cor_in').value; };
+    $('#cor_in').onkeydown = e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        act.runCorrect();
+      }
+    };
+  }
+  if ($('#cor_mode')) {
+    $('#cor_mode').onchange = () => { corMode = $('#cor_mode').value || 'fautes'; };
+  }
+  renderCorrectorResult();
+  renderCorrectorHistory();
+}
+
+const CORRECTOR_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    corrected: { type: 'STRING' },
+    summary: { type: 'STRING' },
+    advice: { type: 'STRING' },
+    errors: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          type: { type: 'STRING' },
+          before: { type: 'STRING' },
+          after: { type: 'STRING' },
+          explanation: { type: 'STRING' },
+          ruleTitle: { type: 'STRING' },
+          ruleMemo: { type: 'STRING' }
+        },
+        required: ['type', 'before', 'after', 'explanation']
+      }
+    }
+  },
+  required: ['corrected', 'summary', 'errors']
+};
+
+act.runCorrect = async () => {
+  const txt = ($('#cor_in')?.value || '').trim();
+  if (!txt) { toast('Écrivez ou collez d\'abord un texte en français'); return; }
+  corDraftText = $('#cor_in').value;
+  corMode = $('#cor_mode')?.value || 'fautes';
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    if ($('#st_cor')) $('#st_cor').textContent = '📴 Connexion requise pour corriger un texte avec l\'IA.';
+    return;
+  }
+  if ($('#st_cor')) $('#st_cor').textContent = '⏳ Analyse grammaticale et orthographique en cours…';
+  if ($('#cor_res')) $('#cor_res').innerHTML = skelHtml(5);
+  try {
+    const modePrompt = corMode === 'naturel'
+      ? 'Corrige toutes les fautes et reformule légèrement les tournures maladroites pour que le texte sonne 100 % naturel en français courant.'
+      : corMode === 'pro'
+      ? 'Corrige toutes les fautes et adapte le texte pour un registre professionnel, poli et clair (e-mail, travail).'
+      : corMode === 'soutenu'
+      ? 'Corrige toutes les fautes et élève le texte vers un registre soutenu, précis et élégant.'
+      : 'Corrige STRICTEMENT toutes les fautes de grammaire, accords, conjugaison, orthographe, prépositions, syntaxe et ponctuation, tout en restant le plus fidèle possible aux mots et au style de l\'auteur.';
+    const prompt = `Tu es professeur de français expert en grammaire, orthographe, conjugaison et style.
+Analyse et corrige le texte suivant (100 % EN FRANÇAIS, aucun mot arabe) :
+${JSON.stringify(txt)}
+
+Consigne : ${modePrompt}
+Retourne :
+- "corrected" : le texte complet corrigé (conserve les sauts de ligne si utiles).
+- "summary" : court bilan en 1 phrase (ex : "3 fautes corrigées : accord du participe passé, conjugaison et préposition." ou "Texte déjà très correct.").
+- "errors" : liste détaillée de chaque erreur/amélioration importante (vide si aucune faute), avec :
+  - "type" : "Grammaire / Accord", "Conjugaison", "Orthographe", "Syntaxe / Préposition", "Ponctuation" ou "Style / Lexique"
+  - "before" : fragment erroné exact
+  - "after" : fragment corrigé exact
+  - "explanation" : explication pédagogique claire de la règle en français
+  - "ruleTitle" : titre court réutilisable pour une fiche de règle (ex : "Accord du participe passé avec avoir")
+  - "ruleMemo" : astuce mnémotechnique courte (1 phrase)
+- "advice" : 1 conseil général constructif pour progresser (optionnel).
+Réponds UNIQUEMENT en JSON.`;
+    const j = await ai(prompt, CORRECTOR_SCHEMA);
+    const savedItem = normCorrection({
+      id: uid(),
+      date: today(),
+      mode: corMode,
+      original: txt,
+      corrected: String(j.corrected || txt).trim(),
+      summary: String(j.summary || '').trim(),
+      advice: String(j.advice || '').trim(),
+      errors: A(j.errors).map(e => ({
+        type: String(e?.type || 'Grammaire').trim(),
+        before: String(e?.before || '').trim(),
+        after: String(e?.after || '').trim(),
+        explanation: String(e?.explanation || '').trim(),
+        ruleTitle: String(e?.ruleTitle || '').trim(),
+        ruleMemo: String(e?.ruleMemo || '').trim()
+      })).filter(e => e.before || e.after || e.explanation),
+      updatedAt: nowMs()
+    });
+    corCurrentResult = savedItem;
+    S.corrections = S.corrections.filter(x => !(x.original === savedItem.original && x.mode === savedItem.mode));
+    S.corrections.unshift(savedItem);
+    mark(false);
+    await save();
+    scheduleSync();
+    if ($('#st_cor')) $('#st_cor').textContent = `Analyse terminée via ${via}`;
+    renderCorrectorResult();
+    renderCorrectorHistory();
+    streak();
+  } catch (e) {
+    if ($('#cor_res')) $('#cor_res').innerHTML = '';
+    if ($('#st_cor')) $('#st_cor').textContent = '❌ ' + e.message;
+  }
+};
+
+act.clrCorrect = () => {
+  corDraftText = '';
+  corCurrentResult = null;
+  if ($('#cor_in')) $('#cor_in').value = '';
+  if ($('#st_cor')) $('#st_cor').textContent = '';
+  renderCorrectorResult();
+};
+
+act.spCor = () => {
+  if (corCurrentResult?.corrected) sayPair(corCurrentResult.corrected, '', 'fr');
+};
+
+act.corAddRule = async (idxStr, el) => {
+  const er = corCurrentResult?.errors?.[Number(idxStr)];
+  if (!er) return;
+  const title = (er.ruleTitle || `${er.type} : ${er.after || er.before}`).trim();
+  const note = normNote({
+    id: uid(),
+    title,
+    cat: mapCorCatToNoteCat(er.type),
+    memo: er.ruleMemo || (er.before && er.after ? `${er.before} → ${er.after}` : ''),
+    rule: er.explanation || `Remplacer « ${er.before} » par « ${er.after} ».`,
+    good: er.after ? [er.after] : [],
+    bad: er.before ? [er.before] : [],
+    updatedAt: nowMs()
+  });
+  S.notes = S.notes.filter(x => x.title.toLowerCase() !== note.title.toLowerCase());
+  S.notes.unshift(note);
+  mark(false);
+  await save();
+  scheduleSync();
+  if (el) { el.disabled = true; el.textContent = '✓ Dans mes Règles'; el.classList.remove('p'); }
+  const rBtn = document.querySelector('[data-a="ruleTab"][data-i="rules"]');
+  if (rBtn) rBtn.textContent = `📒 Mes Règles (${activeNotes().length})`;
+  toast(`Règle « ${title} » ajoutée à Mes Règles ✅`);
+  streak();
+};
+
+act.loadCorHist = i => {
+  const c = activeCorrections().find(x => x.id === i);
+  if (!c) return;
+  corDraftText = c.original;
+  corMode = c.mode || 'fautes';
+  corCurrentResult = c;
+  renderCorrectorView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+act.delCorHist = async i => {
+  const c = S.corrections.find(x => x.id === i);
+  if (!c) return;
+  if (await uiConfirm('Déplacer dans la corbeille ?', 'Supprimer cette correction de l\'historique ?', true)) {
+    const ts = nowMs();
+    c.deleted = true;
+    c.deletedAt = ts;
+    c.updatedAt = ts;
+    if (corCurrentResult?.id === c.id) corCurrentResult = null;
+    await save();
+    scheduleSync();
+    toast('Correction mise à la corbeille');
+    renderCorrectorView();
+  }
+};
+
+function renderRulesNotebookView() {
+  const box = $('#rulesBody');
+  if (!box) return;
   const wordsCount = activeWords().length;
   const notes = activeNotes();
   const mastCount = notes.filter(n => n.mastered).length;
@@ -5421,7 +5796,7 @@ function vN() {
     ? aiTopics.map(it => ({ label: it.label, topic: it.topic, isAi: true }))
     : RULE_TOPICS.map(([label, topic]) => ({ label, topic, isAi: false }));
 
-  $('#mn').innerHTML =
+  box.innerHTML =
     (showAutoPrompt ? `<div class="banner"><span>💡 <b>${newDelta} nouveaux mots</b> depuis la dernière analyse : proposer des règles de français ?</span><div><button class="sm p" data-a="sugN" type="button">✨ Voir les propositions</button> <button class="sm" data-a="skipAutoRule" type="button">Plus tard</button></div></div>` : '') +
     `<div class="card">` +
       `<div class="row" style="justify-content:space-between;margin-top:0"><b>📒 Carnet de règles de français</b><span class="tag">${notes.length} fiche(s) · ${mastCount} maîtrisée(s)</span></div>` +
@@ -5800,7 +6175,7 @@ act.dln = async i => {
     await save();
     scheduleSync();
     toast('Règle mise à la corbeille');
-    rN();
+    vN();
   }
 };
 
@@ -6062,11 +6437,9 @@ function vR() {
   const words = activeWords();
   const defs = activeDefs();
   const n = words.length;
-  const ok = words.reduce((a, w) => a + (Number(w.ok) || 0), 0) + defs.reduce((a, d) => a + (Number(d.ok) || 0), 0);
-  const ko = words.reduce((a, w) => a + (Number(w.ko) || 0), 0) + defs.reduce((a, d) => a + (Number(d.ko) || 0), 0);
+  const ok = words.reduce((a, w) => a + (Number(w.ok) || 0), 0);
+  const ko = words.reduce((a, w) => a + (Number(w.ko) || 0), 0);
   const dueToday = words.filter(w => w.due <= today()).length;
-  const dueDefsToday = defs.filter(d => d.due <= today()).length;
-  const totalDueToday = dueToday + dueDefsToday;
 
   const box1 = words.filter(w => (w.box || 1) === 1).length;
   const box23 = words.filter(w => w.box === 2 || w.box === 3).length;
@@ -6196,36 +6569,34 @@ function vR() {
     { ico: '📒', lbl: '5 règles', ok: activeNotes().length >= 5 },
     { ico: '🎯', lbl: '50 maîtrisés', ok: box45 >= 50 }
   ];
-  const allThemes = [...new Set([...tags(), ...defTags()])];
+  const wordThemes = tags();
+  const revLimit = S.cfg.revLimit == null ? 20 : Number(S.cfg.revLimit);
+  const revScope = S.cfg.revScope === 'all' ? 'all' : 'due';
 
   $('#mn').innerHTML =
     `<div class="card hero-rev">` +
-      `<div class="row" style="justify-content:space-between;margin-top:0"><b>🎯 Session de révision</b><span class="tag acc">${totalDueToday} dû(s) (${dueToday} mot(s) · ${dueDefsToday} déf.)</span></div>` +
-      `<div class="row" style="margin:8px 0">` +
-        `<button class="p" data-a="dailyMix" type="button">⚡ Ma séance du jour (mix)</button>` +
-        `<button data-a="openWrite" type="button">✍️ Corriger une phrase (IA)</button>` +
-        `<button data-a="openRoleplay" type="button">💬 Jeu de rôle guidé (IA)</button>` +
-      `</div>` +
+      `<div class="row" style="justify-content:space-between;margin-top:0"><b>🎯 Flashcards Mots (répétition espacée)</b><span class="tag acc">${dueToday} à réviser · ${n} au total</span></div>` +
+      `<p class="m">Choisissez le sens, le nombre de cartes et arrêtez à tout moment avec <b>⏹️ Arrêter</b>.</p>` +
       `<div class="row">` +
-        `<select id="rm">` +
-          `<option value="f">Flashcards Mots (répétition espacée)</option>` +
-          `<option value="q">QCM Mots</option>` +
-          `<option value="s">Saisie Mots</option>` +
-          `<option value="a">Association Mots</option>` +
-          `<option value="cl">Phrase à trous</option>` +
-          `<option value="df">Flashcards Définitions (FR→FR)</option>` +
-          `<option value="dq">QCM Définitions (FR→FR)</option>` +
-          `<option value="dg">Deviner le concept (Explication → Mot)</option>` +
-          `<option value="c">Quiz Conjugaison</option>` +
-        `</select>` +
-        `<select id="rdir">` +
+        `<select id="rdir" title="Sens de révision">` +
           `<option value="fr-ar" ${S.cfg.revDir === 'fr-ar' ? 'selected' : ''}>FR → AR</option>` +
           `<option value="ar-fr" ${S.cfg.revDir === 'ar-fr' ? 'selected' : ''}>AR → FR</option>` +
           `<option value="audio-fr" ${S.cfg.revDir === 'audio-fr' ? 'selected' : ''}>🔊 Audio → FR</option>` +
         `</select>` +
-        `<select id="rt"><option value="">Tous les thèmes</option>${allThemes.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select>` +
+        `<select id="rcnt" title="Nombre de cartes par session">` +
+          `<option value="10" ${revLimit === 10 ? 'selected' : ''}>10 cartes</option>` +
+          `<option value="20" ${revLimit === 20 ? 'selected' : ''}>20 cartes</option>` +
+          `<option value="30" ${revLimit === 30 ? 'selected' : ''}>30 cartes</option>` +
+          `<option value="50" ${revLimit === 50 ? 'selected' : ''}>50 cartes</option>` +
+          `<option value="0" ${revLimit === 0 ? 'selected' : ''}>♾️ Sans limite</option>` +
+        `</select>` +
+        `<select id="rscope" title="Cartes à inclure">` +
+          `<option value="due" ${revScope === 'due' ? 'selected' : ''}>À réviser aujourd'hui (${dueToday})</option>` +
+          `<option value="all" ${revScope === 'all' ? 'selected' : ''}>Tous mes mots (${n})</option>` +
+        `</select>` +
+        `<select id="rt"><option value="">Tous les thèmes</option>${wordThemes.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select>` +
         `<label class="chk"><input type="checkbox" id="rd"> ⭐ Difficiles</label>` +
-        `<button data-a="rs" type="button">▶ Démarrer ce mode</button>` +
+        `<button class="p" data-a="rs" type="button">▶ Démarrer les Flashcards</button>` +
       `</div>` +
     `</div>` +
     `<div id="rv"></div>` +
@@ -6314,288 +6685,57 @@ const addD = n => {
   return localDay(d);
 };
 
-/* ---- Séance du jour (mix 1 clic) ---- */
-act.dailyMix = () => {
-  const words = activeWords();
-  const defs = activeDefs();
-  const verbs = activeVerbs();
-  const due = words.filter(w => w.due <= today()).sort((a, b) => (a.box - b.box) || ((b.ko - b.ok) - (a.ko - a.ok)));
-  const pool = due.length ? due : shuf(words);
-  const wPick = pool.slice(0, 6);
-  const items = wPick.map((w, idx) => ({
-    type: 'word',
-    sub: (words.length >= 4 && idx % 2 === 1) ? 'q' : 'f',
-    w
-  }));
-  const dueDefs = defs.filter(d => d.due <= today()).sort((a, b) => (a.box - b.box) || ((b.ko - b.ok) - (a.ko - a.ok)));
-  const dPick = (dueDefs.length ? dueDefs : shuf(defs)).slice(0, 3);
-  dPick.forEach(d => items.push({ type: 'def', sub: 'df', d }));
-
-  const vForms = [];
-  verbs.forEach(v => Object.entries(v.temps || {}).forEach(([tempsName, forms]) => {
-    A(forms).forEach(f => { const c = String(f || '').trim(); if (c) vForms.push({ type: 'conj', verbe: v.verbe, ar: v.ar, temps: tempsName, full: c }); });
-  }));
-  if (vForms.length) items.push(...shuf(vForms).slice(0, 3));
-  if (!items.length) {
-    $('#rv').innerHTML = '<div class="card"><p class="m">Ajoutez d\'abord des mots, définitions ou verbes pour lancer votre séance du jour.</p></div>';
-    return;
-  }
-  quiz = { m: 'mix', dir: S.cfg.revDir || 'fr-ar', items: shuf(items), wrong: [], i: 0, sc: 0, n: 0, matched: 0, startedAt: nowMs(), sessStart: nowMs() };
-  nqMix();
-};
-
-function nqMix() {
-  const z = quiz, it = z.items[z.i], R = $('#rv');
-  if (!it) {
-    R.innerHTML = quizFinishHtml(z);
-    streak();
-    return;
-  }
-  if (it.type === 'conj') {
-    nqConj(it);
-    return;
-  }
-  if (it.type === 'def') {
-    nqDef(it.d, it.sub);
-    return;
-  }
-  nq(it.w, it.sub);
-}
-
-/* ---- Correction de phrases (IA) ---- */
-act.openWrite = () => {
-  const words = activeWords();
-  if (!words.length) { toast('Ajoutez d\'abord des mots'); return; }
-  const dueOrRand = [...words.filter(w => w.due <= today()), ...shuf(words)].slice(0, 20);
-  $('#rv').innerHTML =
-    `<div class="card fade-in">` +
-      `<div class="row" style="justify-content:space-between;margin-top:0"><b>✍️ Atelier d'écriture &amp; correction IA</b><button class="sm" data-a="closeRv" type="button">Fermer</button></div>` +
-      `<div class="row">` +
-        `<select id="wr_w">${dueOrRand.map(w => `<option value="${esc(w.id)}">${esc(w.mot)} (${esc(w.ar)})</option>`).join('')}</select>` +
-      `</div>` +
-      `<textarea id="wr_txt" placeholder="Écrivez une phrase en français ou en arabe utilisant ce mot…"></textarea>` +
-      `<div class="row"><button class="p" data-a="chkWrite" type="button">✨ Corriger avec l'IA</button></div>` +
-      `<div id="wr_res"></div>` +
-    `</div>`;
-  $('#wr_txt')?.focus();
-};
-
-act.closeRv = () => { if ($('#rv')) $('#rv').innerHTML = ''; };
-
-act.chkWrite = async () => {
-  const wid = $('#wr_w')?.value;
-  const txt = ($('#wr_txt')?.value || '').trim();
-  const w = activeWords().find(x => x.id === wid);
-  if (!w || !txt) { toast('Choisissez un mot et écrivez une phrase'); return; }
-  $('#wr_res').innerHTML = skelHtml(3);
-  try {
-    const schema = {
-      type: 'OBJECT',
-      properties: {
-        correct: { type: 'BOOLEAN' },
-        corrigee: { type: 'STRING' },
-        ar: { type: 'STRING' },
-        explication: { type: 'STRING' }
-      },
-      required: ['correct', 'corrigee', 'ar', 'explication']
-    };
-    const j = await ai(`Un apprenant francophone/arabophone a écrit la phrase suivante pour utiliser le mot "${w.mot}" (${w.ar}) : ${JSON.stringify(txt)}. Évalue la phrase, corrige-la si besoin, traduis la version corrigée en arabe standard SANS tashkeel (aucune voyelle), et explique brièvement en français. Réponds UNIQUEMENT en JSON : {"correct":true,"corrigee":"phrase naturelle","ar":"traduction arabe sans tashkeel","explication":"conseil clair et bienveillant"}`, schema);
-    const okMark = j.correct ? '✓ Phrase correcte' : '✏️ Proposition corrigée';
-    mark(true);
-    await save();
-    $('#wr_res').innerHTML =
-      `<div class="card fade-in" style="background:var(--c2)">` +
-        `<b style="color:${j.correct ? 'var(--ok)' : 'var(--acc)'}">${okMark}</b>` +
-        `<p><b>Version corrigée :</b> ${esc(j.corrigee)}</p>` +
-        `<p class="ar ex-ar">${esc(stripTashkeel(j.ar))}</p>` +
-        `<p class="m">${esc(j.explication)}</p>` +
-        `<p class="m">via ${esc(via)}</p>` +
-      `</div>`;
-  } catch (e) {
-    $('#wr_res').innerHTML = `<p style="color:var(--ko)">❌ ${esc(e.message)}</p>`;
-  }
-};
-
-/* ---- Conversation guidée (Jeu de rôle IA) ---- */
-act.openRoleplay = () => {
-  rpState = null;
-  $('#rv').innerHTML =
-    `<div class="card fade-in">` +
-      `<div class="row" style="justify-content:space-between;margin-top:0"><b>💬 Jeu de rôle guidé bilingue</b><button class="sm" data-a="closeRv" type="button">Fermer</button></div>` +
-      `<div class="row">` +
-        `<select id="rp_sc">` +
-          `<option value="Au restaurant">🍽️ Au restaurant</option>` +
-          `<option value="À l'administration">🏛️ À l'administration</option>` +
-          `<option value="Chez le médecin">🩺 Chez le médecin</option>` +
-          `<option value="Au marché / achats">🛒 Au marché / achats</option>` +
-          `<option value="À l'hôtel / voyage">🚆 Voyage &amp; hôtel</option>` +
-        `</select>` +
-        `<select id="rp_th"><option value="">Thème du lexique (aléatoire)</option>${tags().map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select>` +
-        `<button class="p" data-a="startRp" type="button">▶ Lancer le scénario</button>` +
-      `</div>` +
-      `<div id="rp_chat"></div>` +
-    `</div>`;
-};
-
-function renderRpChat() {
-  const box = $('#rp_chat');
-  if (!box || !rpState) return;
-  box.innerHTML =
-    `<p class="m">Scénario : <b>${esc(rpState.sc)}</b> · Mots cibles : ${rpState.words.map(w => `<span class="tag acc">${esc(w)}</span>`).join(' ')}</p>` +
-    `<div class="chat-wrap">${rpState.turns.map(t =>
-      `<div class="bubble ${t.role === 'user' ? 'right' : ''}">` +
-        `<div class="av" style="background:${t.role === 'user' ? '#2563eb' : '#0b6b62'}">${t.role === 'user' ? 'MOI' : 'IA'}</div>` +
-        `<div class="bmsg">` +
-          `<div>${esc(t.fr)}</div>` +
-          (t.ar ? `<div class="ar ex-ar">${esc(t.ar)}</div>` : '') +
-          (t.tip ? `<div class="vnote" style="margin-top:6px;padding:6px 10px;font-size:.86em">${esc(t.tip)}</div>` : '') +
-        `</div>` +
-      `</div>`
-    ).join('')}</div>` +
-    `<div class="row" style="margin-top:10px">` +
-      `<input id="rp_in" placeholder="Votre réplique (français ou arabe)…">` +
-      `<button class="p" data-a="sendRp" type="button">Envoyer</button>` +
-    `</div>`;
-  $('#rp_in')?.focus();
-  if ($('#rp_in')) $('#rp_in').onkeydown = e => { if (e.key === 'Enter') act.sendRp(); };
-}
-
-act.startRp = async () => {
-  const sc = $('#rp_sc')?.value || 'Au restaurant';
-  const th = $('#rp_th')?.value || '';
-  const all = activeWords();
-  const pool = th ? all.filter(w => w.theme === th) : all;
-  const words = shuf(pool.length ? pool : all).slice(0, 5).map(w => w.mot);
-  rpState = { sc, words, turns: [] };
-  $('#rp_chat').innerHTML = skelHtml(3);
-  try {
-    const j = await ai(`Tu joues un interlocuteur bienveillant dans le scénario "${sc}". Commence la conversation par une première réplique simple et naturelle en français (1-2 phrases) en intégrant si possible un mot parmi ${JSON.stringify(words)}, et donne la traduction arabe standard SANS tashkeel. Réponds UNIQUEMENT en JSON : {"fr":"réplique","ar":"arabe sans tashkeel","tip":""}`);
-    rpState.turns.push({ role: 'ai', fr: String(j.fr || 'Bonjour !'), ar: stripTashkeel(j.ar || ''), tip: String(j.tip || '') });
-    renderRpChat();
-  } catch (e) {
-    $('#rp_chat').innerHTML = `<p style="color:var(--ko)">❌ ${esc(e.message)}</p>`;
-  }
-};
-
-act.sendRp = async () => {
-  if (!rpState) return;
-  const txt = ($('#rp_in')?.value || '').trim();
-  if (!txt) return;
-  rpState.turns.push({ role: 'user', fr: txt, ar: '', tip: '' });
-  renderRpChat();
-  const box = $('#rp_chat');
-  box.insertAdjacentHTML('beforeend', skelHtml(2));
-  try {
-    const hist = rpState.turns.slice(-6).map(t => `${t.role === 'user' ? 'Apprenant' : 'Partenaire'}: ${t.fr}`).join('\n');
-    const j = await ai(`Jeu de rôle "${rpState.sc}" (mots cibles : ${JSON.stringify(rpState.words)}). Historique:\n${hist}\nRéponds naturellement en 1-2 phrases en français, traduis ta réponse en arabe standard SANS tashkeel, et dans "tip" donne une brève correction/astuce seulement si l'apprenant a fait une erreur (sinon chaîne vide). Réponds UNIQUEMENT en JSON : {"fr":"","ar":"","tip":""}`);
-    rpState.turns.push({ role: 'ai', fr: String(j.fr || ''), ar: stripTashkeel(j.ar || ''), tip: String(j.tip || '') });
-    mark(true);
-    await save();
-    renderRpChat();
-  } catch (e) {
-    renderRpChat();
-    toast('❌ ' + e.message, 3200);
-  }
-};
-
+/* ---- Flashcards Mots (répétition espacée) ---- */
 act.rhard = () => {
   const hard = [...activeWords()]
     .filter(w => w.diff || (Number(w.ko) || 0) > (Number(w.ok) || 0))
-    .sort((a, b) => ((Number(b.ko) || 0) - (Number(b.ok) || 0)) - ((Number(a.ko) || 0) - (Number(a.ok) || 0)))
-    .slice(0, 10);
+    .sort((a, b) => ((Number(b.ko) || 0) - (Number(b.ok) || 0)) - ((Number(a.ko) || 0) - (Number(a.ok) || 0)));
   if (!hard.length) return;
-  quiz = { m: 'f', dir: S.cfg.revDir || 'fr-ar', items: hard, wrong: [], i: 0, sc: 0, n: 0, matched: 0, startedAt: nowMs(), sessStart: nowMs() };
+  quiz = { m: 'f', dir: S.cfg.revDir || 'fr-ar', items: hard, wrong: [], i: 0, sc: 0, n: 0, done: false, stopped: false, startedAt: nowMs(), sessStart: nowMs() };
   nq();
 };
 
-act.rs = async () => {
-  const m = $('#rm').value, dir = $('#rdir').value, t = $('#rt').value, d = $('#rd').checked, R = $('#rv');
+async function startFlashcardsSession(forcedScope = '') {
+  const dir = $('#rdir')?.value || S.cfg.revDir || 'fr-ar';
+  const limit = Number($('#rcnt')?.value ?? S.cfg.revLimit ?? 20) || 0;
+  const scope = forcedScope || ($('#rscope')?.value === 'all' ? 'all' : 'due');
+  const t = $('#rt')?.value || '';
+  const d = Boolean($('#rd')?.checked);
+  const R = $('#rv');
+
   S.cfg.revDir = dir;
+  S.cfg.revLimit = limit;
+  S.cfg.revScope = scope;
   await save();
 
-  if (m === 'c') {
-    const vForms = [];
-    activeVerbs().forEach(v => {
-      Object.entries(v.temps || {}).forEach(([tempsName, forms]) => {
-        A(forms).forEach(f => {
-          const clean = String(f || '').trim();
-          if (clean) vForms.push({ verbe: v.verbe, ar: v.ar, temps: tempsName, full: clean });
-        });
-      });
-    });
-    if (!vForms.length) {
-      R.innerHTML = '<div class="card"><p class="m">Ajoutez d\'abord au moins un verbe dans l\'onglet Verbes.</p></div>';
-      return;
-    }
-    quiz = { m: 'c', items: shuf(vForms).slice(0, 10), wrong: [], i: 0, sc: 0, n: 0, startedAt: nowMs(), sessStart: nowMs() };
-    nqConj();
-    return;
-  }
-
-  if (m === 'df' || m === 'dq' || m === 'dg') {
-    const DP = activeDefs().filter(x => (!t || x.theme === t) && (!d || x.diff) && (m !== 'dg' || x.explication || x.definition || x.casConcret));
-    if (!DP.length) {
-      R.innerHTML = '<div class="card"><p class="m">Aucune fiche dans cette sélection. Ajoutez d\'abord des notions dans 📖 Définitions.</p></div>';
-      return;
-    }
-    if (m === 'dq' && DP.length < 4) {
-      R.innerHTML = '<div class="card"><p class="m">Le QCM Définitions demande au moins 4 définitions dans cette sélection.</p></div>';
-      return;
-    }
-    let itD;
-    if (m === 'df') {
-      itD = DP.filter(x => x.due <= today()).sort((a, b) => (a.box - b.box) || ((b.ko - b.ok) - (a.ko - a.ok))).slice(0, 10);
-    } else if (m === 'dg') {
-      const dueD = DP.filter(x => x.due <= today()).sort((a, b) => (a.box - b.box) || ((b.ko - b.ok) - (a.ko - a.ok)));
-      const restD = shuf(DP.filter(x => x.due > today()));
-      itD = [...dueD, ...restD].slice(0, 10);
-    } else {
-      itD = shuf(DP).slice(0, 10);
-    }
-    if (!itD.length) {
-      R.innerHTML = '<div class="card"><p class="m">Aucune définition due aujourd\'hui 🎉 Revenez demain ou lancez le QCM / Deviner le concept.</p></div>';
-      return;
-    }
-    quiz = { m, dir: 'fr-fr', items: itD, wrong: [], i: 0, sc: 0, n: 0, matched: 0, startedAt: nowMs(), sessStart: nowMs() };
-    nqDef();
-    return;
-  }
-
   const P = activeWords().filter(w => (!t || w.theme === t) && (!d || w.diff));
-
-  if (m === 'cl') {
-    const clozes = P.filter(w => A(w.exemples).some(e => e.fr && e.fr.toLowerCase().includes(w.mot.toLowerCase())));
-    if (!clozes.length) {
-      R.innerHTML = '<div class="card"><p class="m">Aucun mot avec une phrase d\'exemple contenant le mot exact dans cette sélection.</p></div>';
-      return;
-    }
-    quiz = { m: 'cl', dir, items: shuf(clozes).slice(0, 10), wrong: [], i: 0, sc: 0, n: 0, startedAt: nowMs(), sessStart: nowMs() };
-    nqCloze();
+  if (!P.length) {
+    R.innerHTML = '<div class="card"><p class="m">Aucun mot dans cette sélection. Ajoutez des mots ou modifiez vos filtres.</p></div>';
     return;
   }
 
-  let it = shuf(P).slice(0, 10);
-  if (m === 'f') {
-    const dueList = P.filter(w => w.due <= today()).sort((a, b) => (a.box - b.box) || ((b.ko - b.ok) - (a.ko - a.ok)));
-    it = dueList.slice(0, 10);
-  }
+  const dueList = P.filter(w => w.due <= today()).sort((a, b) => (a.box - b.box) || ((b.ko - b.ok) - (a.ko - a.ok)));
+  const restList = shuf(P.filter(w => w.due > today()));
+  const pool = scope === 'all' ? [...dueList, ...restList] : dueList;
+  const it = limit > 0 ? pool.slice(0, limit) : pool;
+
   if (!it.length) {
-    R.innerHTML = '<div class="card"><p class="m">Rien à réviser pour le moment 🎉 Ajoutez des mots ou revenez demain.</p></div>';
+    R.innerHTML =
+      `<div class="card">` +
+        `<p class="m">Aucun mot dû aujourd'hui dans cette sélection 🎉 (${P.length} mot(s) au total).</p>` +
+        `<div class="row"><button class="p sm" data-a="rsAll" type="button">▶ Réviser les ${P.length} mot(s) quand même</button></div>` +
+      `</div>`;
     return;
   }
-  if (m === 'q' && P.length < 4) {
-    R.innerHTML = '<div class="card"><p class="m">Le QCM demande au moins 4 mots dans cette sélection.</p></div>';
-    return;
-  }
-  if (m === 'a') {
-    if (P.length < 3) {
-      R.innerHTML = '<div class="card"><p class="m">L\'association demande au moins 3 mots.</p></div>';
-      return;
-    }
-    it = it.slice(0, 5);
-  }
-  quiz = { m, dir, items: it, wrong: [], i: 0, sc: 0, n: 0, matched: 0, startedAt: nowMs(), sessStart: nowMs() };
-  m === 'a' ? asso() : nq();
+
+  quiz = { m: 'f', dir, items: it, wrong: [], i: 0, sc: 0, n: 0, done: false, stopped: false, startedAt: nowMs(), sessStart: nowMs() };
+  nq();
+}
+
+act.rs = () => startFlashcardsSession('');
+act.rsAll = () => {
+  if ($('#rscope')) $('#rscope').value = 'all';
+  startFlashcardsSession('all');
 };
 
 async function grade(w, ok) {
@@ -6648,381 +6788,110 @@ function normAnswerAr(s) {
 }
 
 function quizFinishHtml(z) {
+  z.done = true;
   const dur = Math.max(1, Math.round((nowMs() - (z.sessStart || nowMs())) / 1000));
   const errBtn = z.wrong?.length
     ? `<button class="p" data-a="revErr" type="button">🔁 Revoir mes ${z.wrong.length} erreur(s)</button>`
     : '';
-  return `<div class="card fade-in"><h3>Terminé !</h3><p>${z.sc} bonne(s) réponse(s) sur ${z.n} · ⏱ ${fmtDur(dur)}</p><div class="row">${errBtn}<button data-a="go" data-i="r" type="button">Actualiser les stats</button></div></div>`;
+  const summaryTxt = z.n > 0
+    ? `${z.sc} bonne(s) réponse(s) sur ${z.n} · ⏱ ${fmtDur(dur)}`
+    : `Aucune carte évaluée · ⏱ ${fmtDur(dur)}`;
+  return `<div class="card fade-in">` +
+    `<h3>${z.stopped ? '⏹️ Session arrêtée' : '🎉 Session terminée !'}</h3>` +
+    `<p>${summaryTxt}</p>` +
+    `<div class="row">${errBtn}<button class="${errBtn ? '' : 'p'}" data-a="rs" type="button">🔄 Nouvelle série</button><button data-a="go" data-i="r" type="button">Actualiser les stats</button></div>` +
+  `</div>`;
 }
+
+act.stopQuiz = () => {
+  if (!quiz || quiz.done) return;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  quiz.stopped = true;
+  quiz.done = true;
+  const R = $('#rv');
+  if (R) R.innerHTML = quizFinishHtml(quiz);
+  streak();
+  renderNav('r');
+};
+
+act.togQuizDiff = async () => {
+  const w = currentWordItem();
+  if (!w) return;
+  w.diff = !w.diff;
+  w.updatedAt = nowMs();
+  buzz(14);
+  await save();
+  scheduleSync();
+  const btn = $('#qz_diff');
+  if (btn) btn.textContent = w.diff ? '⭐' : '☆';
+  toast(w.diff ? 'Marqué difficile ⭐' : 'Retiré des difficiles');
+};
 
 act.revErr = () => {
   if (!quiz?.wrong?.length) return;
   const wrong = [...quiz.wrong];
-  const m = quiz.m === 'mix' ? 'mix' : quiz.m === 'c' ? 'c' : quiz.m === 'cl' ? 'cl' : (quiz.m === 'df' || quiz.m === 'dq' || quiz.m === 'dg') ? (quiz.m === 'dg' ? 'dg' : 'df') : 'f';
-  const items = m === 'mix' ? wrong.map(e => e.type ? e : ('definition' in e ? { type: 'def', sub: 'df', d: e } : { type: 'word', sub: 'f', w: e })) : wrong;
-  quiz = { m, dir: quiz.dir || 'fr-ar', items, wrong: [], i: 0, sc: 0, n: 0, matched: 0, startedAt: nowMs(), sessStart: nowMs() };
-  if (m === 'mix') nqMix();
-  else if (m === 'df' || m === 'dq' || m === 'dg') nqDef();
-  else if (m === 'c') nqConj();
-  else if (m === 'cl') nqCloze();
-  else nq();
+  quiz = { m: 'f', dir: quiz.dir || 'fr-ar', items: wrong, wrong: [], i: 0, sc: 0, n: 0, done: false, stopped: false, startedAt: nowMs(), sessStart: nowMs() };
+  nq();
 };
 
 function currentWordItem() {
   const it = quiz?.items?.[quiz.i];
-  return it && (it.type === 'word' || it.type === 'def') ? (it.w || it.d) : it;
+  return it?.w || it;
 }
 
-function maskConceptWord(txt, mot) {
-  const s = String(txt || '');
-  const cleanMot = String(mot || '').trim();
-  if (!s || !cleanMot) return s;
-  const escRe = cleanMot.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return s.replace(new RegExp(escRe, 'gi'), '[…]');
-}
-
-function nqDef(forcedDef = null, forcedMode = '') {
-  const z = quiz, d = forcedDef || currentWordItem(), R = $('#rv');
-  if (!d) {
-    R.innerHTML = quizFinishHtml(z);
-    streak();
-    return;
-  }
-  const mode = forcedMode || z.m;
-  const pct = Math.round(((z.i + 1) / z.items.length) * 100);
-  const badgeLbl = mode === 'dg' ? '🧠 Explication → Mot' : 'FR → FR';
-  const h = `<div class="card fade-in"><div class="row" style="justify-content:space-between;margin-top:0"><span class="m">${z.i + 1} / ${z.items.length}</span><span class="tag acc">${badgeLbl}</span></div><div class="pbar"><div style="width:${pct}%"></div></div>`;
-  const nx = '<div class="row"><button class="p" id="nx" data-a="nx" type="button" hidden>Suivant (Entrée)</button></div></div>';
-  const promptHtml = `<h2>${esc(d.mot)} <button class="ico" data-a="spd" data-i="${esc(d.id)}" type="button" title="Écouter (R)">🔊</button></h2>`;
-
-  if (mode === 'df') {
-    const ex = A(d.exemples)[0] || '';
-    R.innerHTML = h + promptHtml +
-      `<div id="bk" class="fade-in" hidden>` +
-        `<div class="dsec-lead"><span class="dsec-lbl">📌 Définition</span>${esc(d.definition)}</div>` +
-        `${d.explication ? `<div class="dsec-box"><span class="dsec-lbl">🧠 Explication</span>${esc(d.explication)}</div>` : ''}` +
-        `${d.casConcret ? `<div class="dsec-mini" style="margin:6px 0"><span class="dsec-lbl">🌍 Cas concret</span>${esc(d.casConcret)}</div>` : ''}` +
-        `${ex ? `<p class="m">• ${highlightWord(ex, d.mot)}</p>` : ''}` +
-        `${A(d.synonymes).length ? `<p class="m">Synonymes : ${A(d.synonymes).map(esc).join(', ')}</p>` : ''}` +
-      `</div>` +
-      `<div class="row"><button data-a="rv1" id="b1" type="button">Voir la définition (Espace)</button><span id="bt" hidden><button class="p" data-a="gr" data-i="1" type="button">✅ Je savais (2)</button> <button data-a="gr" data-i="0" type="button">🔁 À revoir (1)</button></span></div></div>`;
-  }
-
-  if (mode === 'dq') {
-    const others = activeDefs().filter(x => x.id !== d.id);
-    z.opts = shuf([d, ...shuf(others).slice(0, 3)]);
-    R.innerHTML = h + promptHtml +
-      `<div style="display:grid;gap:8px">${z.opts.map((o, k) => `<button data-a="ch" data-i="${k}" type="button" style="text-align:left"><span class="m" style="font-size:.78em;margin-right:6px">[${k + 1}]</span>${esc(o.definition)}</button>`).join('')}</div>` + nx;
-  }
-
-  if (mode === 'dg') {
-    const clueExpl = maskConceptWord(d.explication || d.definition, d.mot);
-    const clueDef = d.explication && d.definition ? maskConceptWord(d.definition, d.mot) : '';
-    const clueCas = d.casConcret ? maskConceptWord(d.casConcret, d.mot) : '';
-    R.innerHTML = h +
-      `<div class="wtags" style="margin-bottom:8px">${d.theme ? `<span class="tag">${esc(d.theme)}</span>` : ''}${d.nature ? `<span class="tag box">${esc(d.nature)}</span>` : ''}<span class="tag lvl-badge">${esc(normCecr(d.niveau))}</span></div>` +
-      `<div class="dsec-box"><span class="dsec-lbl">${d.explication ? '🧠 Explication' : '📌 Définition'}</span>${esc(clueExpl)}</div>` +
-      `${clueDef ? `<div class="dsec-mini" style="margin:6px 0"><span class="dsec-lbl">📌 Définition courte</span>${esc(clueDef)}</div>` : ''}` +
-      `${clueCas ? `<div class="dsec-mini" style="margin:6px 0"><span class="dsec-lbl">🌍 Cas concret</span>${esc(clueCas)}</div>` : ''}` +
-      `<div class="row" style="margin-top:10px">` +
-        `<input id="andg" placeholder="Quel est ce mot ou concept ?">` +
-        `<button class="p" data-a="vldg" id="vbdg" type="button">Valider</button>` +
-        `<button class="sm" data-a="hintDg" id="hntdg" type="button" title="Afficher la 1re lettre">💡 Indice</button>` +
-        `<button class="sm" data-a="rvDg" id="rvdg" type="button">🤷 Révéler</button>` +
-      `</div>` +
-      `<p id="fbdg"></p>` + nx;
-    $('#andg')?.focus();
-    if ($('#andg')) {
-      $('#andg').onkeydown = e => {
-        if (e.key === 'Enter') {
-          if (!$('#vbdg').disabled) act.vldg();
-          else if (!$('#nx').hidden) act.nx();
-        }
-      };
-    }
-  }
-}
-
-act.hintDg = () => {
-  const d = currentWordItem();
-  if (!d || !$('#fbdg')) return;
-  const clean = d.mot.trim();
-  $('#fbdg').innerHTML = `<span class="m">💡 Indice : commence par « <b>${esc(clean[0] || '')}</b> » · ${clean.length} caractères${d.registre ? ` · registre ${esc(d.registre)}` : ''}</span>`;
-  $('#andg')?.focus();
-};
-
-act.vldg = async () => {
-  const d = currentWordItem();
-  if (!d || $('#vbdg')?.disabled) return;
-  const ok = normAnswerFr($('#andg').value) === normAnswerFr(d.mot);
-  await grade(d, ok);
-  $('#fbdg').innerHTML =
-    `<span style="color:${ok ? 'var(--ok)' : 'var(--ko)'};font-weight:700">${ok ? '✓ Exact ! ' : '✗ Réponse : '}${esc(d.mot)}</span>` +
-    (d.confusion ? `<div class="dsec-mini warn" style="margin-top:6px"><span class="dsec-lbl">⚠️ Nuance</span>${esc(d.confusion)}</div>` : '');
-  $('#vbdg').disabled = true;
-  if ($('#rvdg')) $('#rvdg').disabled = true;
-  if ($('#hntdg')) $('#hntdg').disabled = true;
-  $('#nx').hidden = false;
-  $('#nx').focus();
-};
-
-act.rvDg = async () => {
-  const d = currentWordItem();
-  if (!d || $('#rvdg')?.disabled) return;
-  await grade(d, false);
-  $('#fbdg').innerHTML =
-    `<span style="color:var(--ko);font-weight:700">Réponse : ${esc(d.mot)}</span>` +
-    (d.definition ? `<p class="m" style="margin:4px 0 0">${esc(d.definition)}</p>` : '');
-  $('#vbdg').disabled = true;
-  $('#rvdg').disabled = true;
-  if ($('#hntdg')) $('#hntdg').disabled = true;
-  $('#nx').hidden = false;
-  $('#nx').focus();
-};
-
-function nq(forcedWord = null, forcedMode = '') {
+function nq(forcedWord = null) {
   const z = quiz, w = forcedWord || currentWordItem(), R = $('#rv');
   if (!w) {
+    z.done = true;
     R.innerHTML = quizFinishHtml(z);
     streak();
     return;
   }
-  const mode = forcedMode || z.m;
   const pct = Math.round(((z.i + 1) / z.items.length) * 100);
-  const h = `<div class="card fade-in"><div class="row" style="justify-content:space-between;margin-top:0"><span class="m">${z.i + 1} / ${z.items.length}</span><span class="m">${z.dir.toUpperCase()}</span></div><div class="pbar"><div style="width:${pct}%"></div></div>`;
-  const nx = '<div class="row"><button class="p" id="nx" data-a="nx" type="button" hidden>Suivant (Entrée)</button></div></div>';
+  const dirLbl = z.dir === 'ar-fr' ? 'AR → FR' : z.dir === 'audio-fr' ? '🔊 AUDIO → FR' : 'FR → AR';
+  const meta = [w.nature, w.genre, w.theme].filter(Boolean).map(esc).join(' · ');
+  const h = `<div class="card fade-in">` +
+    `<div class="row" style="justify-content:space-between;margin-top:0">` +
+      `<div class="row" style="margin:0;gap:6px"><span class="m"><b>${z.i + 1}</b> / ${z.items.length}</span><span class="tag">${dirLbl}</span>${z.n ? `<span class="tag cor-score-ok">${z.sc}/${z.n} ✓</span>` : ''}</div>` +
+      `<div class="row" style="margin:0;gap:6px"><button class="ico" id="qz_diff" data-a="togQuizDiff" type="button" title="Marquer difficile">${w.diff ? '⭐' : '☆'}</button><button class="sm danger" data-a="stopQuiz" type="button" title="Arrêter la session maintenant (Échap)">⏹️ Arrêter</button></div>` +
+    `</div>` +
+    `<div class="pbar"><div style="width:${pct}%"></div></div>`;
 
   const promptHtml =
     z.dir === 'ar-fr'
       ? `<h2 class="ar" style="text-align:left">${esc(w.ar)}</h2>`
       : z.dir === 'audio-fr'
-      ? `<div class="row"><button class="p" data-a="sp" data-i="${w.id}" type="button">🔊 Écouter (R)</button><span class="m">Écoutez puis répondez en français</span></div>`
-      : `<h2>${esc(w.mot)} <button class="ico" data-a="sp" data-i="${w.id}" type="button" title="Écouter (R)">🔊</button></h2>`;
+      ? `<div class="row"><button class="p" data-a="sp" data-i="${w.id}" type="button">🔊 Écouter (R)</button><span class="m">Écoutez puis vérifiez la réponse</span></div>`
+      : `<h2>${esc(w.mot)} <button class="ico" data-a="sp" data-i="${w.id}" type="button" title="Écouter (R)">🔊</button></h2>${meta ? `<p class="m" style="margin:0 0 6px">${meta}</p>` : ''}`;
 
-  if (mode === 'f') {
-    const answerHtml = z.dir === 'fr-ar'
-      ? `<p class="ar">${esc(w.ar)}</p><p>${esc(w.explication)}</p>`
-      : `<p><b>${esc(w.mot)}</b> — <span class="ar" style="font-size:1.15em">${esc(w.ar)}</span></p><p>${esc(w.explication)}</p>`;
-    R.innerHTML = h + promptHtml +
-      `<div id="bk" class="fade-in" hidden>${answerHtml}${w.pluriel ? `<p class="m">Pluriel : <span class="ar" style="font-size:1.1em">${esc(w.pluriel)}</span></p>` : ''}${A(w.famille).length ? `<p class="m">Famille : ${A(w.famille).map(esc).join(', ')}</p>` : ''}</div>` +
-      `<div class="row"><button data-a="rv1" id="b1" type="button">Voir la réponse (Espace)</button><span id="bt" hidden><button class="p" data-a="gr" data-i="1" type="button">✅ Je savais (2)</button> <button data-a="gr" data-i="0" type="button">🔁 À revoir (1)</button></span></div></div>`;
-  }
+  const ex = A(w.exemples).find(e => e.fr);
+  const answerHtml = z.dir === 'fr-ar'
+    ? `<p class="ar">${esc(w.ar)}</p>${w.translit ? `<p class="m">${esc(w.translit)}</p>` : ''}<p>${esc(w.explication)}</p>`
+    : `<p><b>${esc(w.mot)}</b> — <span class="ar" style="font-size:1.15em">${esc(w.ar)}</span></p>${w.translit ? `<p class="m">${esc(w.translit)}</p>` : ''}<p>${esc(w.explication)}</p>`;
 
-  if (mode === 'q') {
-    const others = activeWords().filter(x => x.id !== w.id);
-    z.opts = shuf([w, ...shuf(others).slice(0, 3)]);
-    const isArOpts = z.dir === 'fr-ar';
-    R.innerHTML = h + promptHtml +
-      `<div style="display:grid;gap:8px">${z.opts.map((o, k) => `<button class="${isArOpts ? 'ar' : ''}" data-a="ch" data-i="${k}" type="button"><span class="m" style="font-size:.7em;margin-right:6px">[${k + 1}]</span>${esc(isArOpts ? o.ar : o.mot)}</button>`).join('')}</div>` + nx;
-  }
-
-  if (mode === 's') {
-    const askAr = z.dir === 'fr-ar';
-    const ph = askAr ? 'Écrivez en arabe…' : 'Le mot en français…';
-    R.innerHTML = h + promptHtml +
-      `<div class="row"><input id="an" class="${askAr ? 'ar' : ''}" style="${askAr ? 'font-size:1.15em' : ''}" placeholder="${ph}"><button class="p" data-a="vl" id="vb" type="button">Valider</button></div><p id="fb"></p>` + nx;
-    $('#an').focus();
-    $('#an').onkeydown = e => {
-      if (e.key === 'Enter') {
-        if (!$('#vb').disabled) act.vl();
-        else if (!$('#nx').hidden) act.nx();
-      }
-    };
-  }
+  R.innerHTML = h + promptHtml +
+    `<div id="bk" class="fade-in" hidden>` +
+      answerHtml +
+      `${w.pluriel ? `<p class="m">Pluriel : <span class="ar" style="font-size:1.1em">${esc(w.pluriel)}</span></p>` : ''}` +
+      `${A(w.famille).length ? `<p class="m">Famille : ${A(w.famille).map(esc).join(', ')}</p>` : ''}` +
+      `${ex ? `<p class="m">💬 ${highlightWord(ex.fr, w.mot)}${ex.ar ? ` <span class="ar" style="font-size:1em">${esc(ex.ar)}</span>` : ''}</p>` : ''}` +
+      `${w.note ? `<div class="vnote">💡 ${esc(w.note)}</div>` : ''}` +
+    `</div>` +
+    `<div class="row" style="margin-top:12px"><button class="p" data-a="rv1" id="b1" type="button">👁️ Voir la réponse (Espace)</button><span id="bt" hidden><button class="p" data-a="gr" data-i="1" type="button">✅ Je savais (2)</button> <button data-a="gr" data-i="0" type="button">🔁 À revoir (1)</button></span></div></div>`;
 
   if (z.dir === 'audio-fr') sayPair('', w.ar, 'ar');
 }
 
-act.rv1 = () => { $('#bk').hidden = $('#bt').hidden = false; $('#b1').hidden = true; };
+act.rv1 = () => {
+  if ($('#bk')) $('#bk').hidden = false;
+  if ($('#bt')) $('#bt').hidden = false;
+  if ($('#b1')) $('#b1').hidden = true;
+};
 act.gr = async i => {
   const w = currentWordItem();
   if (w) await grade(w, i === '1');
   quiz.i++;
-  if (quiz.m === 'mix') nqMix();
-  else if (quiz.m === 'df' || quiz.m === 'dq' || quiz.m === 'dg') nqDef();
-  else nq();
-};
-act.nx = () => {
-  quiz.i++;
-  if (quiz.m === 'mix') nqMix();
-  else if (quiz.m === 'df' || quiz.m === 'dq' || quiz.m === 'dg') nqDef();
-  else if (quiz.m === 'c') nqConj();
-  else if (quiz.m === 'cl') nqCloze();
-  else nq();
-};
-
-act.ch = async (i, el) => {
-  const z = quiz, w = currentWordItem(), chosen = z.opts[Number(i)];
-  const ok = chosen && chosen.id === w.id;
-  await grade(w, ok);
-  document.querySelectorAll('[data-a=ch]').forEach((b, k) => {
-    b.disabled = true;
-    if (z.opts[k].id === w.id) {
-      b.style.background = 'var(--ok)';
-      b.style.color = '#fff';
-      b.insertAdjacentText('afterbegin', '✓ ');
-    }
-  });
-  if (!ok) {
-    el.style.background = 'var(--ko)';
-    el.style.color = '#fff';
-    el.insertAdjacentText('afterbegin', '✗ ');
-  }
-  $('#nx').hidden = false;
-  $('#nx').focus();
-};
-
-act.vl = async () => {
-  const z = quiz, w = currentWordItem();
-  const val = $('#an').value;
-  const ok = z.dir === 'fr-ar'
-    ? normAnswerAr(val) === normAnswerAr(w.ar)
-    : normAnswerFr(val) === normAnswerFr(w.mot);
-  await grade(w, ok);
-  const expected = z.dir === 'fr-ar' ? w.ar : w.mot;
-  $('#fb').textContent = ok ? '✓ Correct !' : '✗ Réponse : ' + expected;
-  $('#fb').style.color = ok ? 'var(--ok)' : 'var(--ko)';
-  $('#vb').disabled = true;
-  $('#nx').hidden = false;
-  $('#nx').focus();
-};
-
-function asso() {
-  const z = quiz;
-  z.sel = null;
-  z.matched = 0;
-  $('#rv').innerHTML =
-    `<div class="card fade-in"><div class="row" style="align-items:flex-start"><div style="flex:1;display:grid;gap:8px">${z.items.map(w => `<button data-a="al" data-i="${w.id}" type="button">${esc(w.mot)}</button>`).join('')}</div><div style="flex:1;display:grid;gap:8px">${shuf(z.items).map(w => `<button class="ar" data-a="ar2" data-i="${w.id}" type="button">${esc(w.ar)}</button>`).join('')}</div></div><p id="as" class="m">Choisissez un mot, puis sa traduction.</p></div>`;
-}
-
-act.al = (i, el) => {
-  if (el.disabled) return;
-  quiz.sel = i;
-  document.querySelectorAll('[data-a=al]').forEach(b => b.classList.toggle('on', b === el));
-};
-
-act.ar2 = async (i, el) => {
-  const z = quiz;
-  if (!z.sel || el.disabled) return;
-  const ok = z.sel === i;
-  const l = document.querySelector(`[data-a=al][data-i="${z.sel}"]`);
-  await grade(z.items.find(x => x.id === z.sel), ok);
-  if (ok) {
-    [el, l].forEach(b => {
-      b.disabled = true;
-      b.classList.remove('on');
-      b.style.background = 'var(--ok)';
-      b.style.color = '#fff';
-      b.insertAdjacentText('afterbegin', '✓ ');
-    });
-    z.sel = null;
-    z.matched++;
-    if (z.matched === z.items.length) {
-      $('#as').textContent = `🎉 Bravo ! ${z.matched} paires trouvées en ${z.n} essais.`;
-      streak();
-    }
-  } else {
-    el.style.background = 'var(--ko)';
-    setTimeout(() => { el.style.background = ''; }, 500);
-  }
-};
-
-/* ---- Phrase à trous (hors-ligne) ---- */
-function nqCloze() {
-  const z = quiz, w = z.items[z.i], R = $('#rv');
-  if (!w) {
-    R.innerHTML = quizFinishHtml(z);
-    streak();
-    return;
-  }
-  const ex = A(w.exemples).find(e => e.fr && e.fr.toLowerCase().includes(w.mot.toLowerCase())) || w.exemples[0];
-  const re = new RegExp(w.mot.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
-  const masked = ex.fr.replace(re, '______');
-  const pct = Math.round(((z.i + 1) / z.items.length) * 100);
-  R.innerHTML =
-    `<div class="card fade-in">` +
-      `<div class="row" style="justify-content:space-between;margin-top:0"><span class="m">${z.i + 1} / ${z.items.length}</span><span class="tag acc">Phrase à trous</span></div>` +
-      `<div class="pbar"><div style="width:${pct}%"></div></div>` +
-      `<p style="font-size:1.12em"><b>${esc(masked)}</b></p>` +
-      (ex.ar ? `<p class="ar">${esc(ex.ar)}</p>` : '') +
-      `<div class="row"><input id="ancl" placeholder="Mot manquant en français…"><button class="p" data-a="vlcl" id="vbcl" type="button">Valider</button></div>` +
-      `<p id="fbcl"></p>` +
-      `<div class="row"><button class="p" id="nx" data-a="nx" type="button" hidden>Suivant (Entrée)</button></div>` +
-    `</div>`;
-  $('#ancl').focus();
-  $('#ancl').onkeydown = e => {
-    if (e.key === 'Enter') {
-      if (!$('#vbcl').disabled) act.vlcl();
-      else if (!$('#nx').hidden) act.nx();
-    }
-  };
-}
-
-act.vlcl = async () => {
-  const w = quiz.items[quiz.i];
-  const ok = normAnswerFr($('#ancl').value) === normAnswerFr(w.mot);
-  await grade(w, ok);
-  $('#fbcl').textContent = ok ? '✓ Correct !' : '✗ Réponse : ' + w.mot;
-  $('#fbcl').style.color = ok ? 'var(--ok)' : 'var(--ko)';
-  $('#vbcl').disabled = true;
-  $('#nx').hidden = false;
-  $('#nx').focus();
-};
-
-/* ---- Quiz de Conjugaison ---- */
-function splitPronoun(full) {
-  const m = String(full || '').match(/^(je|j'|tu|il\/elle\/on|il\/elle|il|elle|on|nous|vous|ils\/elles|ils|elles)\s+(.+)$/i);
-  if (m) return { pron: m[1], form: m[2] };
-  return { pron: '', form: String(full || '') };
-}
-
-function nqConj(forcedItem = null) {
-  const z = quiz, item = forcedItem || z.items[z.i], R = $('#rv');
-  if (!item) {
-    R.innerHTML = quizFinishHtml(z);
-    streak();
-    return;
-  }
-  const pct = Math.round(((z.i + 1) / z.items.length) * 100);
-  const sp = splitPronoun(item.full);
-  R.innerHTML =
-    `<div class="card fade-in">` +
-      `<div class="row" style="justify-content:space-between;margin-top:0"><span class="m">${z.i + 1} / ${z.items.length}</span><span class="tag">${esc(item.temps)}</span></div>` +
-      `<div class="pbar"><div style="width:${pct}%"></div></div>` +
-      `<h2>${esc(item.verbe)} ${sp.pron ? `— <span style="color:var(--p)">${esc(sp.pron)}</span>` : ''}</h2>` +
-      (item.ar ? `<p class="ar">${esc(item.ar)}</p>` : '') +
-      `<div class="row"><input id="anc" placeholder="Forme conjuguée…"><button class="p" data-a="vlc" id="vbc" type="button">Valider</button></div>` +
-      `<p id="fbc"></p>` +
-      `<div class="row"><button class="p" id="nx" data-a="nx" type="button" hidden>Suivant (Entrée)</button></div>` +
-    `</div>`;
-  $('#anc').focus();
-  $('#anc').onkeydown = e => {
-    if (e.key === 'Enter') {
-      if (!$('#vbc').disabled) act.vlc();
-      else if (!$('#nx').hidden) act.nx();
-    }
-  };
-}
-
-act.vlc = async () => {
-  const z = quiz, item = z.items[z.i];
-  const sp = splitPronoun(item.full);
-  const normC = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-  const ans = normC($('#anc').value);
-  const ok = ans === normC(item.full) || (sp.form && ans === normC(sp.form));
-  z.n++;
-  if (ok) z.sc++;
-  else z.wrong.push(item);
-  buzz(ok ? 16 : [35, 35, 35]);
-  playSfx(ok);
-  mark(true);
-  await save();
-  scheduleSync();
-  $('#fbc').textContent = ok ? '✓ Correct !' : '✗ Réponse : ' + item.full;
-  $('#fbc').style.color = ok ? 'var(--ok)' : 'var(--ko)';
-  $('#vbc').disabled = true;
-  $('#nx').hidden = false;
-  $('#nx').focus();
+  nq();
 };
 
 /* ---- Réglages, Corbeille & Sauvegardes ---- */
@@ -7033,7 +6902,8 @@ function trashCount() {
     A(S.verbs).filter(x => x.deleted).length +
     A(S.books).filter(x => x.deleted).length +
     A(S.readings).filter(x => x.deleted).length +
-    A(S.notes).filter(x => x.deleted).length;
+    A(S.notes).filter(x => x.deleted).length +
+    A(S.corrections).filter(x => x.deleted).length;
 }
 
 function vS() {
@@ -7155,7 +7025,8 @@ act.openTrash = () => {
     ['verb', 'Verbe', A(S.verbs).filter(x => x.deleted), x => x.verbe],
     ['book', 'Livre', A(S.books).filter(x => x.deleted), x => x.title],
     ['reading', 'Lecture', A(S.readings).filter(x => x.deleted), x => x.title],
-    ['note', 'Règle', A(S.notes).filter(x => x.deleted), x => x.title]
+    ['note', 'Règle', A(S.notes).filter(x => x.deleted), x => x.title],
+    ['cor', 'Correction', A(S.corrections).filter(x => x.deleted), x => x.original.slice(0, 60)]
   ];
   const rows = buckets.flatMap(([tp, lbl, list, labelFn]) =>
     list.map(it =>
@@ -7174,7 +7045,7 @@ act.openTrash = () => {
 };
 
 function trashBucket(tp) {
-  return tp === 'word' ? S.words : tp === 'def' ? S.defs : tp === 'verb' ? S.verbs : tp === 'book' ? S.books : tp === 'reading' ? S.readings : S.notes;
+  return tp === 'word' ? S.words : tp === 'def' ? S.defs : tp === 'verb' ? S.verbs : tp === 'book' ? S.books : tp === 'reading' ? S.readings : tp === 'cor' ? S.corrections : S.notes;
 }
 
 act.trRest = async (i, el) => {
@@ -7200,6 +7071,7 @@ act.trPurge = async (i, el) => {
   else if (tp === 'verb') S.verbs = S.verbs.filter(x => x.id !== i);
   else if (tp === 'book') S.books = S.books.filter(x => x.id !== i);
   else if (tp === 'reading') S.readings = S.readings.filter(x => x.id !== i);
+  else if (tp === 'cor') S.corrections = S.corrections.filter(x => x.id !== i);
   else S.notes = S.notes.filter(x => x.id !== i);
   await save();
   scheduleSync();
@@ -7216,6 +7088,7 @@ act.trPurgeAll = async () => {
   S.books = S.books.filter(x => !x.deleted);
   S.readings = S.readings.filter(x => !x.deleted);
   S.notes = S.notes.filter(x => !x.deleted);
+  S.corrections = S.corrections.filter(x => !x.deleted);
   await save();
   scheduleSync();
   closeModal(true);
@@ -7291,7 +7164,7 @@ act.ej = async () => {
   S.visits.unsavedCount = 0;
   S.visits.lastExportAt = today();
   await save();
-  dl('mes-mots.json', JSON.stringify({ words: activeWords(), defs: activeDefs(), verbs: activeVerbs(), books: activeBooks(), readings: activeReadings(), notes: activeNotes(), queue: S.queue, days: S.days, visits: S.visits }), 'application/json');
+  dl('mes-mots.json', JSON.stringify({ words: activeWords(), defs: activeDefs(), verbs: activeVerbs(), books: activeBooks(), readings: activeReadings(), notes: activeNotes(), corrections: activeCorrections(), queue: S.queue, days: S.days, visits: S.visits }), 'application/json');
   if ($('#st_data')) $('#st_data').textContent = '✅ Export JSON prêt';
   const b = $('.banner'); if (b) b.remove();
 };
